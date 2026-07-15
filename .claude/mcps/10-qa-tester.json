@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/data"
+      ]
+    },
+    "git": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-git",
+        "--repository",
+        "/Users/raphael.lima/Documents/Projetos/agente_cv"
+      ]
+    },
+    "factory-memory": {
+      "command": "python",
+      "args": [
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/scripts/mcp_memory_server.py",
+        "--agent",
+        "10-qa-tester"
+      ]
+    },
+    "qa-knowledge": {
+      "command": "python",
+      "args": [
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/scripts/mcp_qa_knowledge_server.py",
+        "--collection",
+        "kb-10-qa-tester"
+      ]
+    }
+  }
+}

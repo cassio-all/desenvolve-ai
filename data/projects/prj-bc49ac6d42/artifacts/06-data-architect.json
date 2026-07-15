@@ -1,0 +1,249 @@
+{
+  "sources": {
+    "internos": [
+      "seed sintético da fábrica"
+    ],
+    "externos": [],
+    "não_estruturados": []
+  },
+  "etl": [
+    "coleta",
+    "extração",
+    "limpeza",
+    "validação (qualidade)",
+    "chunking",
+    "embeddings",
+    "carga"
+  ],
+  "models": {
+    "transacional": "3FN (ER)",
+    "analítico": "star schema (dimensional)"
+  },
+  "medallion": [
+    "bronze (bruto)",
+    "silver (limpo/conformado)",
+    "gold (consumo)"
+  ],
+  "deployment": "híbrido (Postgres local + lakehouse/table format em nuvem)",
+  "entities": [
+    "colaborador",
+    "solicitacao",
+    "aprovacao",
+    "anexo"
+  ],
+  "seed": {
+    "project_id": "prj-bc49ac6d42",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "colaborador",
+      "solicitacao",
+      "aprovacao",
+      "anexo"
+    ],
+    "records_per_entity": 8,
+    "total_records": 32
+  },
+  "has_real_sources": false,
+  "governance": {
+    "ownership": "dono por domínio (data as a product)",
+    "quality": [
+      "completude",
+      "unicidade",
+      "validade",
+      "frescor"
+    ],
+    "lineage": "linhagem coluna a coluna + catálogo de metadados",
+    "privacy": "classificação de PII, LGPD, mascaramento e retenção",
+    "access": "menor privilégio por papel/coleção"
+  },
+  "ml_ai_lifecycle": [
+    "ingestão",
+    "chunking",
+    "embeddings",
+    "index (vector DB)",
+    "retrieval + reranking",
+    "avaliação (groundedness)",
+    "monitoramento de drift"
+  ],
+  "data_contracts": [
+    {
+      "dataset": "colaborador",
+      "owner": "domínio",
+      "sla": "frescor D+1",
+      "schema": "ver schema.sql"
+    },
+    {
+      "dataset": "solicitacao",
+      "owner": "domínio",
+      "sla": "frescor D+1",
+      "schema": "ver schema.sql"
+    },
+    {
+      "dataset": "aprovacao",
+      "owner": "domínio",
+      "sla": "frescor D+1",
+      "schema": "ver schema.sql"
+    },
+    {
+      "dataset": "anexo",
+      "owner": "domínio",
+      "sla": "frescor D+1",
+      "schema": "ver schema.sql"
+    }
+  ],
+  "applied_frameworks": [
+    "Chroma",
+    "DAMA DMBOK",
+    "Data Contracts",
+    "Delta",
+    "Dimensional Modeling",
+    "Lakehouse",
+    "MLOps",
+    "Metadata & Lineage",
+    "NIST AI RMF",
+    "OpenMetadata",
+    "RAG"
+  ],
+  "references": [
+    {
+      "source": "DAMA-DMBOK",
+      "owner": "DAMA International",
+      "framework": "DAMA DMBOK",
+      "url": "https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/",
+      "locator": "p. 1",
+      "snippet": "O DAMA-DMBOK descreve a gestão de dados em áreas de conhecimento ao redor da Governança de Dados (o eixo central): Arquitetura de Dados, Modelagem e Design, Armazenamento e Operações, Segurança de Dad",
+      "query": "arquitetura de dados, modelagem e ETL para # Business Case — Ideia vaga\n\n## Detalhamento completo para avaliação\n\n### Problema / oportunidade\nO problema que queremos resolver é Fazer um app.: h"
+    },
+    {
+      "source": "Contratos de dados (data as a product)",
+      "owner": "comunidade",
+      "framework": "Data Contracts",
+      "url": "https://martinfowler.com/articles/data-mesh-principles.html",
+      "locator": "p. 1",
+      "snippet": "Um contrato de dados formaliza a interface entre produtor e consumidores: schema (campos, tipos, semântica), garantias de qualidade e SLAs (frescor, completude), política de versionamento/compatibilid",
+      "query": "arquitetura de dados, modelagem e ETL para # Business Case — Ideia vaga\n\n## Detalhamento completo para avaliação\n\n### Problema / oportunidade\nO problema que queremos resolver é Fazer um app.: h"
+    },
+    {
+      "source": "docs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Os 12 agentes\n\nCada agente é definido em `.claude/agents/` (papel, entradas/saídas, comunicação, memória,\nMCP) e implementado como nó do grafo em `src/factory/orchestration/agents/registry.py`.\n\n| #",
+      "query": "arquitetura de dados, modelagem e ETL para # Business Case — Ideia vaga\n\n## Detalhamento completo para avaliação\n\n### Problema / oportunidade\nO problema que queremos resolver é Fazer um app.: h"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Business Case — {{nome_do_projeto}}\n\n## Problema\n{{Qual dor/ineficiência queremos resolver?}}\n\n## Público / usuários\n{{Quem são os usuários e stakeholders?}}\n\n## Proposta de valor\n{{Como a solução g",
+      "query": "arquitetura de dados, modelagem e ETL para # Business Case — Ideia vaga\n\n## Detalhamento completo para avaliação\n\n### Problema / oportunidade\nO problema que queremos resolver é Fazer um app.: h"
+    },
+    {
+      "source": "Modelagem: Kimball (dimensional) e Inmon (3NF)",
+      "owner": "Kimball / Inmon",
+      "framework": "Dimensional Modeling",
+      "url": "https://www.kimballgroup.com",
+      "locator": "p. 1",
+      "snippet": "Para OLTP, normalize (3FN) para integridade e escrita eficiente. Para analítico, o modelo dimensional de Kimball (star schema) organiza tabelas-fato (métricas, grão bem definido) e dimensões (contexto",
+      "query": "modelagem dimensional star schema versus 3FN normalização"
+    },
+    {
+      "source": "(fonte)",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "4 entidades; ETL de 7 etapas; seed sintético · 4 entidades · 32 registros; 14 refs RAG · frameworks: Chroma, DAMA DMBOK, Data Contracts, Delta, Dimensional Modeling, Lakehouse, MLOps, Metadata & Linea",
+      "query": "modelagem dimensional star schema versus 3FN normalização"
+    },
+    {
+      "source": "Catálogo e linhagem: DataHub, OpenMetadata, OpenLineage",
+      "owner": "DataHub / OpenMetadata / OpenLineage",
+      "framework": "Metadata & Lineage",
+      "url": "https://github.com/OpenLineage/openlineage/",
+      "locator": "p. 1",
+      "snippet": "Descoberta e confiança em dados exigem metadados ativos. DataHub e OpenMetadata são plataformas de catálogo (busca, glossário de negócio, classificação/PII, linhagem, qualidade, ownership). OpenLineag",
+      "query": "governança de dados qualidade linhagem metadados DAMA"
+    },
+    {
+      "source": "Delta Lake",
+      "owner": "Delta Lake (Linux Foundation)",
+      "framework": "Delta",
+      "url": "https://github.com/delta-io/delta/",
+      "locator": "Fonte recomendada (referência)",
+      "snippet": "Delta Lake — Delta Lake (Linux Foundation). Referência de arquitetura (Delta). Tópicos: table-format, acid, transaction-log, z-order.  Fonte: https://github.com/delta-io/delta/",
+      "query": "lakehouse table formats ingestão batch e streaming"
+    },
+    {
+      "source": "Data Lakehouse",
+      "owner": "Databricks",
+      "framework": "Lakehouse",
+      "url": "https://www.databricks.com/product/data-lakehouse",
+      "locator": "p. 1",
+      "snippet": "O Lakehouse unifica data lake (armazenamento barato de arquivos, dados brutos, ML) e data warehouse (SQL, ACID, BI) usando formatos de tabela transacionais (Delta, Iceberg, Hudi) sobre object storage.",
+      "query": "lakehouse table formats ingestão batch e streaming"
+    },
+    {
+      "source": "Retrieval-Augmented Generation (RAG)",
+      "owner": "Gao et al.",
+      "framework": "RAG",
+      "url": "https://arxiv.org/abs/2309.15217",
+      "locator": "p. 1",
+      "snippet": "RAG combina recuperação de contexto (de uma base vetorial/documental) com geração por LLM para respostas fundamentadas e citáveis. Evolui de Naive RAG (indexar → recuperar → gerar) para Advanced RAG (",
+      "query": "seed de dados sintéticos bootstrap de aplicação sem fontes reais"
+    },
+    {
+      "source": "OpenMetadata",
+      "owner": "OpenMetadata",
+      "framework": "OpenMetadata",
+      "url": "https://github.com/open-metadata/openmetadata/",
+      "locator": "Fonte recomendada (referência)",
+      "snippet": "OpenMetadata — OpenMetadata. Referência de arquitetura (OpenMetadata). Tópicos: metadata, catalog, quality, lineage.  Fonte: https://github.com/open-metadata/openmetadata/",
+      "query": "seed de dados sintéticos bootstrap de aplicação sem fontes reais"
+    },
+    {
+      "source": "Chroma (vector DB)",
+      "owner": "Chroma",
+      "framework": "Chroma",
+      "url": "https://github.com/chroma-core/chroma",
+      "locator": "Fonte recomendada (referência)",
+      "snippet": "Chroma (vector DB) — Chroma. Referência de arquitetura (Chroma). Tópicos: embeddings, collections, ann, metadata-filter.  Fonte: https://github.com/chroma-core/chroma",
+      "query": "RAG chunking embeddings vector database avaliação de recuperação"
+    },
+    {
+      "source": "MLOps e LLMOps",
+      "owner": "Google / comunidade",
+      "framework": "MLOps",
+      "url": "https://github.com/DataTalksClub/machine-learning-zoomcamp/",
+      "locator": "p. 1",
+      "snippet": "MLOps industrializa o ciclo de ML: versionamento de dados/features/modelos, feature store, pipelines de treino reprodutíveis, model registry, deploy (online/batch), monitoramento de drift e qualidade,",
+      "query": "MLOps ciclo de vida de modelo e IA responsável NIST"
+    },
+    {
+      "source": "NIST AI Risk Management Framework (AI 100-1)",
+      "owner": "NIST",
+      "framework": "NIST AI RMF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+      "locator": "p. 1",
+      "snippet": "O NIST AI RMF (AI 100-1) gere risco de IA em quatro funções: GOVERN (cultura, papéis, políticas transversais), MAP (contexto, uso pretendido, riscos), MEASURE (avaliar/monitorar com métricas) e MANAGE",
+      "query": "MLOps ciclo de vida de modelo e IA responsável NIST"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-D01",
+      "title": "Modelagem híbrida (3FN transacional + star schema analítico) com lakehouse e RAG",
+      "status": "aceito",
+      "context": "Necessidade de OLTP consistente e analítico performático; mais RAG sobre conhecimento não estruturado.",
+      "decision": "Postgres (3FN) para transacional; camadas medallion e star schema para analítico; ChromaDB para busca vetorial (RAG). Seed sintético quando não houver fontes reais.",
+      "consequences": "Clareza de contratos e governança; custo de manter dois modelos, mitigado por pipelines de qualidade e linhagem. App sobe navegável mesmo sem dataset do cliente."
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Projete a arquitetura de dados (fontes, ETL/ELT, modelagem ER e dimensional, disponibilização, governança e — quando houver IA — o ciclo de RAG/MLOps). Garanta seed de dados (sintético se não houver fontes reais) para a app funcionar. Fundamente as decisões nas referências recupe Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

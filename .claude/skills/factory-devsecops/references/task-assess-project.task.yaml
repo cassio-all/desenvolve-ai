@@ -1,0 +1,22 @@
+task_id: DST-0001
+objective: Assess repository DevSecOps posture and produce a prioritized roadmap.
+authorized_scope: [repository_root]
+out_of_scope: [production_systems, third_party_targets]
+environment: LOCAL
+requested_outputs:
+  - executive_posture
+  - findings
+  - quick_wins
+  - thirty_sixty_ninety_day_roadmap
+  - agent_handoffs
+  - recommended_gate_status
+constraints:
+  - no_secret_access
+  - non_destructive_commands_only
+  - verify_findings_before_reporting
+receiving_agents:
+  - solution-architect
+  - backend-developer
+  - frontend-developer
+  - qa-specialist
+  - sre-platform

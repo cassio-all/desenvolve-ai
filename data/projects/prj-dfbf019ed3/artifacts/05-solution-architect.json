@@ -1,0 +1,182 @@
+{
+  "architecture_style": "camadas (apresentação, aplicação, dados) + eventos assíncronos",
+  "components": [
+    "Frontend SPA",
+    "API Gateway",
+    "Serviço de Aplicação",
+    "Banco de Dados",
+    "Observabilidade",
+    "Fila de Eventos"
+  ],
+  "process_view": [
+    "Tela 1: Login/Cadastro",
+    "Ações: entrar com Google, LinkedIn, Microsoft, e-mail.",
+    "Próxima: Dashboard.",
+    "Tela 2: Dashboard de Carreira",
+    "Mostra: score geral, vagas recomendadas, últimos currículos",
+    "Ações: analisar nova vaga, otimizar currículo, iniciar entre",
+    "Tela 3: Perfil Profissional",
+    "Campos: nome, cargo alvo, senioridade, localização, skills,",
+    "Tela 4: Upload/Importação de Currículo",
+    "Ações: upload PDF/DOCX, importar LinkedIn, revisar dados ext",
+    "Erros: arquivo inválido, currículo ilegível, campos obrigató",
+    "Tela 5: Cadastro/Importação de Vaga",
+    "Campos: URL da vaga ou descrição colada, empresa, cargo, sen",
+    "Ações: analisar vaga.",
+    "Tela 6: ATS Match Score",
+    "Mostra: score de aderência, hard skills presentes, skills au",
+    "Ações: otimizar currículo, salvar análise.",
+    "Tela 7: Otimizador de Currículo",
+    "Mostra: sugestões de reescrita sem inventar informações.",
+    "Ações: gerar PDF, Word, versão LinkedIn.",
+    "Tela 8: Simulador de Entrevista",
+    "Ações: iniciar entrevista técnica, comportamental ou executi",
+    "Mostra: nota, feedback, clareza, assertividade.",
+    "Tela 9: Roadmap de Carreira",
+    "Mostra: plano de evolução, cursos recomendados, certificaçõe",
+    "Tela 10: Acompanhamento de Candidaturas",
+    "Mostra: vagas aplicadas, status, score, histórico e próximos"
+  ],
+  "tech_stack": {
+    "frontend": "HTML + JS (SPA leve)",
+    "backend": "FastAPI (Python 3.11)",
+    "database": "PostgreSQL",
+    "integration": "REST/JSON",
+    "deploy": "Docker + CI/CD"
+  },
+  "non_functional": [
+    "segurança (auth, menor privilégio)",
+    "escalabilidade horizontal",
+    "observabilidade (logs, métricas, traces)",
+    "custo controlado (FinOps)",
+    "resiliência (retry, circuit breaker)"
+  ],
+  "kpis_traced": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Apro",
+    "Score de aderência\nExemplo\n83%\nMostrando:",
+    "\"Você possui 72% de aderência comparado aos profissionais contratados.\"\nTambém responde:",
+    "melhor custo-benefício\nmaior aderência\ntempo necessário\nretorno esperado\nMódulo 8\nSimulado"
+  ],
+  "applied_frameworks": [
+    "AWS WAF",
+    "AWS WAF ML Lens",
+    "Cloud Patterns",
+    "MLOps",
+    "NIST AI RMF",
+    "SRE"
+  ],
+  "references": [
+    {
+      "source": "AWS Well-Architected Machine Learning Lens",
+      "owner": "Amazon Web Services",
+      "framework": "AWS WAF ML Lens",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html",
+      "locator": "p. 1",
+      "snippet": "A ML Lens estende os pilares do Well-Architected ao ciclo de vida de machine learning: definição do problema de negócio, coleta e preparação de dados, engenharia de features, treino e tuning, avaliaçã",
+      "query": "drivers arquiteturais e quality attributes para CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundia"
+    },
+    {
+      "source": "Practitioners Guide to MLOps (whitepaper)",
+      "owner": "Google Cloud",
+      "framework": "MLOps",
+      "url": "https://services.google.com/fh/files/misc/practitioners_guide_to_mlops_whitepaper.pdf",
+      "locator": "p. 4",
+      "snippet": "ents and\neffective operations are a bottleneck for getting value from AI. Only one in two organizations has moved beyond\npilots and proofs of concept. Moreover, 72% of a cohort of organizations that b",
+      "query": "drivers arquiteturais e quality attributes para CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundia"
+    },
+    {
+      "source": "docs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Os 12 agentes\n\nCada agente é definido em `.claude/agents/` (papel, entradas/saídas, comunicação, memória,\nMCP) e implementado como nó do grafo em `src/factory/orchestration/agents/registry.py`.\n\n| #",
+      "query": "drivers arquiteturais e quality attributes para CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundia"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Spec: Multi-Agent Collaboration\n\n## Objetivo\n\nDefinir como o Solution Architect coordena agentes especialistas sem gerar caos, duplicidade ou recomendações conflitantes.\n\n## Papéis\n\n| Agente | Respo",
+      "query": "drivers arquiteturais e quality attributes para CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundia"
+    },
+    {
+      "source": "AWS Well-Architected Framework",
+      "owner": "Amazon Web Services",
+      "framework": "AWS WAF",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "locator": "p. 1",
+      "snippet": "O AWS Well-Architected Framework organiza a avaliação de uma arquitetura em seis pilares: Excelência Operacional (operar e evoluir cargas com automação e melhoria contínua), Segurança (proteger dados,",
+      "query": "pilares well-architected segurança confiabilidade custo performance"
+    },
+    {
+      "source": "NIST AI Risk Management Framework",
+      "owner": "NIST",
+      "framework": "NIST AI RMF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "locator": "p. 1",
+      "snippet": "O NIST AI RMF organiza a gestão de risco de IA em quatro funções: GOVERN (cultura, papéis, políticas e responsabilização que permeiam as demais), MAP (contextualizar o sistema, seus usos e riscos), ME",
+      "query": "pilares well-architected segurança confiabilidade custo performance"
+    },
+    {
+      "source": "Cloud Design Patterns",
+      "owner": "Microsoft patterns & practices",
+      "framework": "Cloud Patterns",
+      "url": "https://github.com/mspnp/cloud-design-patterns",
+      "locator": "p. 1",
+      "snippet": "Catálogo de padrões de nuvem essenciais para resiliência e integração: Circuit Breaker (interromper chamadas a dependências falhas), Retry com backoff e jitter, Bulkhead (isolar recursos para conter f",
+      "query": "padrões de resiliência circuit breaker retry escalabilidade"
+    },
+    {
+      "source": "NIST AI Risk Management Framework (AI RMF 1.0)",
+      "owner": "NIST (U.S. Dept. of Commerce)",
+      "framework": "NIST AI RMF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "locator": "p. 27–29",
+      "snippet": "response plan is executed once initiated\nfrom the incident response process NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024 23\no RC.RP-02: Recovery actions are selected, scop",
+      "query": "padrões de resiliência circuit breaker retry escalabilidade"
+    },
+    {
+      "source": "Google SRE — SLIs, SLOs e Error Budgets",
+      "owner": "Google",
+      "framework": "SRE",
+      "url": "https://sre.google/books/",
+      "locator": "p. 1",
+      "snippet": "SRE trata confiabilidade como uma feature governada por dados. Define SLIs (indicadores de nível de serviço: latência, disponibilidade, taxa de erro, throughput, frescor), SLOs (metas sobre esses indi",
+      "query": "SLO error budget observabilidade operação"
+    },
+    {
+      "source": "Practitioners Guide to MLOps (whitepaper)",
+      "owner": "Google Cloud",
+      "framework": "MLOps",
+      "url": "https://services.google.com/fh/files/misc/practitioners_guide_to_mlops_whitepaper.pdf",
+      "locator": "p. 27–28",
+      "snippet": "skews,\nFigure 11. The continuous monitoring process 28\nand compares the computed statistics to baseline statistics to\nidentify distribution skews. 4. If the true labels (ground truth) for the serving",
+      "query": "gestão de risco de IA confiável MLOps monitoramento drift"
+    },
+    {
+      "source": "Practitioners Guide to MLOps (whitepaper)",
+      "owner": "Google Cloud",
+      "framework": "MLOps",
+      "url": "https://services.google.com/fh/files/misc/practitioners_guide_to_mlops_whitepaper.pdf",
+      "locator": "p. 26–28",
+      "snippet": "ads stored\nin the serving logs store\n• Feature attributions of the\npredictions\nCore MLOps capabilities:\n• Dataset & feature repository\n• Model serving 27\nto deviate from the properties data that was u",
+      "query": "gestão de risco de IA confiável MLOps monitoramento drift"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-001",
+      "title": "Arquitetura em camadas com API FastAPI e Postgres para o MVP",
+      "status": "aceito",
+      "context": "Solução local/híbrida, offline-first, equipe enxuta e time-to-market curto.",
+      "decision": "HTML + JS (SPA leve) + FastAPI (Python 3.11) + PostgreSQL, integração REST/JSON, deploy em Docker.",
+      "consequences": "Simplicidade operacional e portabilidade; escala vertical primeiro, com caminho para eventos/serviços quando a volumetria exigir."
+    }
+  ],
+  "analysis": "# Arquitetura Corporativa — CareerMatch AI\n\n## 1. Visão Geral e Método\n\nA arquitetura foi definida seguindo o **TOGAF ADM** (camadas Negócio → Dados → Aplicação → Tecnologia), com decisões de qualidade fundamentadas no **AWS Well-Architected Framework** (6 pilares) e sua **ML Lens**, governança de IA pelo **NIST AI RMF**, operação pelo **SRE** e ciclo de modelos pelo **MLOps (Practitioners Guide)**. A documentação usa **C4** (níveis Contexto/Container) e **arc42** para estrutura.\n\n---\n\n## 2. Arquitetura de Processos (Business Layer)\n\nMapeamento dos processos de negócio à jornada (Telas 1–10):\n\n| Processo | Telas | Regra de negócio crítica |\n|----------|-------|--------------------------|\n| Onboarding & Identidade | 1, 3 | SSO federado (Google/LinkedIn/Microsoft/e-mail) |\n| Ingestão de Perfil | 4 | Extração de currículo **sem inventar dados** |\n| Análise de Aderência (ATS Match) | 5, 6 | Score de aderência (ex.: 83%, 72% vs. contratados) |\n| Otimização de Currículo | 7 | Reescrita **fiel** — nunca fabricar experiência |\n| Preparação (Simulador) | 8 | Feedback objetivo: nota, clareza, assertividade |\n| Planejamento de Carreira | 9 | Roadmap com custo-benefício/tempo/retorno |\n| Acompanhamento | 10, 2 | Rastreio de candidaturas e histórico de scores |\n\n**Fundamentação NIST AI RMF (p.1):** a função **GOVERN** exige papéis e KPIs definidos. A regra \"não inventar informações\" (Telas 4 e 7) é um controle direto das funções **MAP/MEASURE** (identificar e medir risco de conteúdo fabricado — *hallucination*), essencial em domínio de empregabilidade onde dado falso gera risco reputacional/legal.\n\n---\n\n## 3. Arquitetura de Dados (Data Layer)\n\n**Domínios de dados:**\n- **Identidade & Consentimento** — usuários, provedores OAuth, opt-ins (LGPD).\n- **Perfil Profissional** — currículos brutos (PDF/DOCX), dados extraídos estruturados, skills.\n- **Vagas** — descrições, hard/soft skills requeridas, senioridade.\n- **Analytics/ML** — features de matching, scores, embeddings, feedback de entrevistas.\n- **Candidaturas** — status, histórico, timeline.\n\n**Decisões:**\n- **PII isolada** em store cifrado (at-rest/in-transit) — pilar **Segurança** (AWS WAF, p.1).\n- **Feature Store versionado** e **rastreabilidade currículo→score** — exigência da **ML Lens (p.1)** que estende os pilares ao *ciclo de vida de ML* (lineage de dados/modelos).\n- **Data retention** e direito ao esquecimento (NIST GOVERN + Segurança/Privacidade).\n- Separação **OLTP** (transacional) x **OLAP/Feature** (ML) para não acoplar treino a produção.\n\n---\n\n## 4. Arquitetura de Aplicações (Application Layer)\n\n**Modelo C4 — Nível ",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

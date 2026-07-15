@@ -1,0 +1,142 @@
+{
+  "test_plan": [
+    "unidade/componente",
+    "integração/contrato de API (vs OpenAPI do 07)",
+    "sistema/E2E (jornada do 03)",
+    "aceitação (regras do 04)"
+  ],
+  "non_functional": [
+    "acessibilidade (WCAG)",
+    "performance (SLOs do 05)",
+    "segurança (OWASP)",
+    "qualidade de IA/LLM (groundedness, alucinação, viés)"
+  ],
+  "test_design_techniques": [
+    "partição de equivalência",
+    "valor limite",
+    "tabela de decisão",
+    "transição de estados"
+  ],
+  "risk_based": {
+    "approach": "probabilidade × impacto",
+    "high_risk_first": [
+      "autenticação",
+      "dados sensíveis",
+      "pagamento/mutação"
+    ]
+  },
+  "automation": {
+    "pyramid": "unidade > integração/contrato > E2E",
+    "flakiness": "esperas explícitas, dados isolados, quarentena"
+  },
+  "cases_total": 21,
+  "cases_passed": 21,
+  "cases_failed": 0,
+  "cases": [
+    {
+      "name": "contrato: GET /health → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/colaboradors → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/colaboradors/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar colaborador válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: colaborador sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: colaborador valor>0 → 422",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/solicitacaos → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/solicitacaos/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar solicitacao válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: solicitacao sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: solicitacao valor>0 → 422",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/aprovacaos → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/aprovacaos/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar aprovacao válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: aprovacao sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: aprovacao valor>0 → 422",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/anexos → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/anexos/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar anexo válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: anexo sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: anexo valor>0 → 422",
+      "ok": true
+    }
+  ],
+  "coverage_pct": 100,
+  "exit_criteria": [
+    "contrato de API validado (executado)",
+    "regras de negócio verificadas",
+    "sem casos falhando",
+    "risco residual explícito"
+  ],
+  "verdict": "passed",
+  "executed": true,
+  "screens_covered": [
+    "Entrar e acesso",
+    "Buscar especialidade",
+    "Escolher horário",
+    "Confirmar consulta",
+    "Menu, botão, voltar e próximo entre telas e páginas com nave"
+  ],
+  "applied_frameworks": [],
+  "references": [],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Elabore e execute a estratégia de teste **baseada em risco** (níveis: unidade, contrato de API, E2E, aceitação; não-funcionais: ['acessibilidade (WCAG)', 'performance (SLOs do 05)', 'segurança (OWASP)', 'qualidade de IA/LLM (groundedness, alucinação, viés)']) para os endpoints [' Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

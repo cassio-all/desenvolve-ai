@@ -1,0 +1,57 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Login",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 2,
+      "screen": "Nova solicitacao",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 3,
+      "screen": "Aprovacao",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 4,
+      "screen": "Saldo",
+      "interaction": "click/submit"
+    }
+  ],
+  "interaction_map": {
+    "Login": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Nova solicitacao": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Aprovacao": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Saldo": [
+      "hover",
+      "click",
+      "validate"
+    ]
+  },
+  "ui_sketches_ref": [
+    "input/x.png"
+  ],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Mapeie a jornada do usuário e as interações de interface a partir da especificação de navegação: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

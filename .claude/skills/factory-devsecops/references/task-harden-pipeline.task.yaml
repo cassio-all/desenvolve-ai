@@ -1,0 +1,23 @@
+task_id: DST-0003
+objective: Harden the CI/CD pipeline and software supply chain.
+authorized_scope:
+  - pipeline_files
+  - build_scripts
+  - dependency_manifests
+  - artifact_configuration
+environment: DEV
+requested_outputs:
+  - trust_model
+  - pipeline_changes
+  - control_coverage
+  - sbom_provenance_signing_design
+  - validation_results
+  - rollback_guidance
+constraints:
+  - no_production_deploy
+  - no_real_secret_values
+  - pin_external_components
+receiving_agents:
+  - sre-platform
+  - solution-architect
+  - qa-specialist

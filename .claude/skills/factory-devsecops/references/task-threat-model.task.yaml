@@ -1,0 +1,18 @@
+task_id: DST-0002
+objective: Create or update the threat model for a feature or system.
+authorized_scope: [architecture_documents, relevant_source_paths]
+environment: UNKNOWN
+requested_outputs:
+  - assets_and_security_objectives
+  - data_flows_and_trust_boundaries
+  - threats_and_abuse_cases
+  - control_plan
+  - verification_plan
+  - unresolved_risk_handoffs
+constraints:
+  - mark_assumptions
+  - do_not_invent_missing_components
+receiving_agents:
+  - solution-architect
+  - business-analyst
+  - qa-specialist

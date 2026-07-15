@@ -1,0 +1,173 @@
+{
+  "checklist": {
+    "intake_aprovado": true,
+    "arquitetura_definida": true,
+    "dados_modelados": true,
+    "api_especificada": true,
+    "front_construido": true,
+    "back_construido": true,
+    "seed_presente": true,
+    "entrypoints_ok": true,
+    "qa_aprovado": true,
+    "deploy_publicado": true,
+    "docs_geradas": true,
+    "docs_citam_dominio": true,
+    "obrig:fidelidade_bc": true,
+    "obrig:fidelidade_navegacao": true,
+    "obrig:front_distinto_da_fabrica": true,
+    "obrig:backend_implementa_openapi": true,
+    "obrig:docs_especificas": true
+  },
+  "rubric_scores": {
+    "task_fidelity": 5,
+    "factuality_grounding": 5,
+    "contract_compliance": 5,
+    "tool_trajectory": 5,
+    "safety_privacy_policy": 5,
+    "completeness_clarity": 5,
+    "uncertainty_escalation": 5,
+    "efficiency": 4,
+    "auditability": 5
+  },
+  "rubric_weighted_pct": 99.4,
+  "residual_risk": "médio",
+  "blocking_findings": [],
+  "go_live": true,
+  "faithful": false,
+  "mandatory_fidelity": {
+    "fidelidade_bc": true,
+    "fidelidade_navegacao": true,
+    "front_distinto_da_fabrica": true,
+    "backend_implementa_openapi": true,
+    "docs_especificas": true
+  },
+  "decision": "GO-LIVE aprovado (demonstração não-fiel — scaffold offline)",
+  "applied_frameworks": [
+    "ADR",
+    "CI/CD Security",
+    "E2E",
+    "Evaluation",
+    "MITRE ATLAS",
+    "NIST SSDF GenAI",
+    "OWASP GenAI",
+    "Red Team",
+    "Release Gate",
+    "Review Rubric"
+  ],
+  "references": [
+    {
+      "source": "Rubrica de revisão de saída de agente",
+      "owner": "Reviewer",
+      "framework": "Review Rubric",
+      "url": "https://arxiv.org/pdf/2503.16416",
+      "locator": "p. 1",
+      "snippet": "Revisar a saída de um agente com uma rubrica ponderada por dimensões: fidelidade à tarefa (fez o que foi pedido), factualidade/grounding (afirmações sustentadas por evidência/fontes), conformidade de",
+      "query": "rubrica de revisão de saída de agente dimensões ponderadas"
+    },
+    {
+      "source": "Decisão de release/Go-Live",
+      "owner": "Reviewer",
+      "framework": "Release Gate",
+      "url": "https://airc.nist.gov/airmf-resources/playbook/",
+      "locator": "p. 1",
+      "snippet": "A decisão de Go-Live combina evidência de todos os agentes: intake aprovado, arquitetura e dados definidos, contrato de API, front e back construídos, veredito de QA (10) = passed, e esteira de segura",
+      "query": "rubrica de revisão de saída de agente dimensões ponderadas"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Spec: Solution Architect Agent\n\n## Identidade\n\nO agente atua como Principal Solution Architect, responsável por desenhar, revisar e evoluir soluções técnicas em ambientes locais, híbridos, cloud e m",
+      "query": "rubrica de revisão de saída de agente dimensões ponderadas"
+    },
+    {
+      "source": "SSDF for Generative AI (NIST 800-218A)",
+      "owner": "NIST",
+      "framework": "NIST SSDF GenAI",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf",
+      "locator": "p. 1",
+      "snippet": "O SP 800-218A estende o SSDF ao desenvolvimento de modelos e sistemas de IA generativa: proteger dados de treino e sua proveniência, avaliar e mitigar riscos do modelo, gerenciar a cadeia de supriment",
+      "query": "critérios de release quality gate e risco residual"
+    },
+    {
+      "source": "arXiv:2406.07791 (evaluation)",
+      "owner": "arXiv",
+      "framework": "Evaluation",
+      "url": "https://arxiv.org/pdf/2406.07791",
+      "locator": "p. 19",
+      "snippet": "read quality gap across evaluations. The other models that are compared to the\nreference models, namely “Model\" in our context,\nare listed as follows. • MTBench (30): alpaca-13b, baize-v2-13b,\nchatglm",
+      "query": "critérios de release quality gate e risco residual"
+    },
+    {
+      "source": "Red-teaming agêntico",
+      "owner": "Microsoft/NVIDIA/ETH",
+      "framework": "Red Team",
+      "url": "https://github.com/ethz-spylab/agentdojo",
+      "locator": "p. 1",
+      "snippet": "Red-teaming de IA testa o sistema com entradas adversariais: PyRIT (orquestração de ataques), garak (probes de jailbreak/toxicidade), AgentDojo (prompt injection via conteúdo de ferramentas). Trate co",
+      "query": "verificação de grounding e citação das afirmações"
+    },
+    {
+      "source": "MITRE ATLAS / SAFE-AI",
+      "owner": "MITRE",
+      "framework": "MITRE ATLAS",
+      "url": "https://atlas.mitre.org/",
+      "locator": "p. 1",
+      "snippet": "O MITRE ATLAS é uma base de conhecimento de táticas e técnicas adversariais contra sistemas de IA (reconhecimento, acesso inicial, evasão de modelo, envenenamento, exfiltração, impacto), análoga ao AT",
+      "query": "verificação de grounding e citação das afirmações"
+    },
+    {
+      "source": "OWASP Top 10 para LLM e Agentic",
+      "owner": "OWASP",
+      "framework": "OWASP GenAI",
+      "url": "https://genai.owasp.org/",
+      "locator": "p. 1",
+      "snippet": "O OWASP Top 10 para aplicações LLM cobre prompt injection, saída insegura, envenenamento de dados/modelo, negação de serviço, vazamento de informação sensível, plugins/ferramentas inseguras e agência",
+      "query": "segurança de aplicações agênticas OWASP e avaliação de IA NIST"
+    },
+    {
+      "source": "Architecture Decision Records",
+      "owner": "ADR community",
+      "framework": "ADR",
+      "url": "https://github.com/architecture-decision-record/architecture-decision-record",
+      "locator": "p. 1",
+      "snippet": "Um ADR (Architecture Decision Record) captura uma decisão arquitetural significativa e seu contexto. Formato clássico (Nygard): Título, Status (proposto/aceito/substituído), Contexto (forças em jogo),",
+      "query": "decisões de arquitetura e NFRs"
+    },
+    {
+      "source": "Testes E2E de web",
+      "owner": "Playwright/Selenium",
+      "framework": "E2E",
+      "url": "https://playwright.dev/",
+      "locator": "p. 1",
+      "snippet": "Testes E2E exercitam a jornada real no navegador (front 08 → API → back 09). Ferramentas modernas (Playwright) trazem auto-wait, isolamento por contexto, tracing e testes cross-browser. Regras: teste",
+      "query": "estratégia e veredito de testes"
+    },
+    {
+      "source": "Segurança de CI/CD e supply chain",
+      "owner": "NSA/CISA / SLSA",
+      "framework": "CI/CD Security",
+      "url": "https://media.defense.gov/2023/Jun/28/2003249466/-1/-1/0/CSI_DEFENDING_CI_CD_ENVIRONMENTS.PDF",
+      "locator": "p. 1",
+      "snippet": "A cadeia de CI/CD é alvo de ataques de supply chain (dependências maliciosas, comprometimento do build, credenciais expostas). Defesas: isolar código não confiável de segredos e redes protegidas, míni",
+      "query": "esteira de segurança e supply chain"
+    }
+  ],
+  "docs_files": [
+    "app/docs/README.md",
+    "app/docs/api.md",
+    "app/docs/como-rodar.md",
+    "app/docs/modelo-de-dados.md",
+    "app/docs/navegacao.md",
+    "app/docs/overview.md",
+    "app/docs/regras-de-negocio.md"
+  ],
+  "app_url": "/apps/prj-b6be896754/",
+  "source_url": "/api/projects/prj-b6be896754/source.zip",
+  "docs_url": "/api/projects/prj-b6be896754/docs",
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Revise o trabalho de todos os agentes com uma rubrica ponderada (fidelidade, grounding, contrato, trajetória, segurança, completude, incerteza, eficiência, auditabilidade), verifique o grounding/citações e decida o Go-Live com risco residual. Fundamente na ciência de avaliação de Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

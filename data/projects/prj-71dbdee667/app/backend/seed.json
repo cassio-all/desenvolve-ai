@@ -1,0 +1,294 @@
+{
+  "catalog": {
+    "project_id": "prj-71dbdee667",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "usuario",
+      "item",
+      "transacao"
+    ],
+    "records_per_entity": 8,
+    "total_records": 24
+  },
+  "data": {
+    "usuario": [
+      {
+        "id": 1,
+        "codigo": "USU-5781",
+        "nome": "Ana Usuario",
+        "status": "pendente",
+        "valor": 157.81,
+        "descricao": "Registro sintético de usuario #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "email": "ana.usuario1@exemplo.local",
+        "papel": "operador"
+      },
+      {
+        "id": 2,
+        "codigo": "USU-2040",
+        "nome": "Bruno Usuario",
+        "status": "ativo",
+        "valor": 90.4,
+        "descricao": "Registro sintético de usuario #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "email": "bruno.usuario2@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 3,
+        "codigo": "USU-1743",
+        "nome": "Carla Usuario",
+        "status": "cancelado",
+        "valor": 277.43,
+        "descricao": "Registro sintético de usuario #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "email": "carla.usuario3@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 4,
+        "codigo": "USU-3663",
+        "nome": "Diego Usuario",
+        "status": "cancelado",
+        "valor": 426.63,
+        "descricao": "Registro sintético de usuario #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "email": "diego.usuario4@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 5,
+        "codigo": "USU-5823",
+        "nome": "Elena Usuario",
+        "status": "cancelado",
+        "valor": 348.23,
+        "descricao": "Registro sintético de usuario #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "email": "elena.usuario5@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 6,
+        "codigo": "USU-6791",
+        "nome": "Fábio Usuario",
+        "status": "cancelado",
+        "valor": 187.91,
+        "descricao": "Registro sintético de usuario #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "email": "fábio.usuario6@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 7,
+        "codigo": "USU-1946",
+        "nome": "Gisele Usuario",
+        "status": "concluido",
+        "valor": 149.46,
+        "descricao": "Registro sintético de usuario #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "email": "gisele.usuario7@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 8,
+        "codigo": "USU-8654",
+        "nome": "Hugo Usuario",
+        "status": "concluido",
+        "valor": 326.54,
+        "descricao": "Registro sintético de usuario #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "email": "hugo.usuario8@exemplo.local",
+        "papel": "gestor"
+      }
+    ],
+    "item": [
+      {
+        "id": 1,
+        "codigo": "ITE-1436",
+        "nome": "Ana Item",
+        "status": "ativo",
+        "valor": 354.36,
+        "descricao": "Registro sintético de item #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667"
+      },
+      {
+        "id": 2,
+        "codigo": "ITE-5387",
+        "nome": "Bruno Item",
+        "status": "cancelado",
+        "valor": 343.87,
+        "descricao": "Registro sintético de item #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667"
+      },
+      {
+        "id": 3,
+        "codigo": "ITE-3954",
+        "nome": "Carla Item",
+        "status": "concluido",
+        "valor": 469.54,
+        "descricao": "Registro sintético de item #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667"
+      },
+      {
+        "id": 4,
+        "codigo": "ITE-3295",
+        "nome": "Diego Item",
+        "status": "cancelado",
+        "valor": 492.95,
+        "descricao": "Registro sintético de item #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667"
+      },
+      {
+        "id": 5,
+        "codigo": "ITE-9133",
+        "nome": "Elena Item",
+        "status": "pendente",
+        "valor": 241.33,
+        "descricao": "Registro sintético de item #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667"
+      },
+      {
+        "id": 6,
+        "codigo": "ITE-6217",
+        "nome": "Fábio Item",
+        "status": "pendente",
+        "valor": 392.17,
+        "descricao": "Registro sintético de item #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667"
+      },
+      {
+        "id": 7,
+        "codigo": "ITE-3482",
+        "nome": "Gisele Item",
+        "status": "concluido",
+        "valor": 484.82,
+        "descricao": "Registro sintético de item #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667"
+      },
+      {
+        "id": 8,
+        "codigo": "ITE-6868",
+        "nome": "Hugo Item",
+        "status": "ativo",
+        "valor": 18.68,
+        "descricao": "Registro sintético de item #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667"
+      }
+    ],
+    "transacao": [
+      {
+        "id": 1,
+        "codigo": "TRA-9662",
+        "nome": "Ana Transacao",
+        "status": "concluido",
+        "valor": 96.62,
+        "descricao": "Registro sintético de transacao #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "referencia": "REF-08662",
+        "prioridade": "media"
+      },
+      {
+        "id": 2,
+        "codigo": "TRA-4657",
+        "nome": "Bruno Transacao",
+        "status": "pendente",
+        "valor": 296.57,
+        "descricao": "Registro sintético de transacao #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "referencia": "REF-78657",
+        "prioridade": "baixa"
+      },
+      {
+        "id": 3,
+        "codigo": "TRA-3241",
+        "nome": "Carla Transacao",
+        "status": "pendente",
+        "valor": 202.41,
+        "descricao": "Registro sintético de transacao #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "referencia": "REF-19241",
+        "prioridade": "baixa"
+      },
+      {
+        "id": 4,
+        "codigo": "TRA-4914",
+        "nome": "Diego Transacao",
+        "status": "concluido",
+        "valor": 379.14,
+        "descricao": "Registro sintético de transacao #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "referencia": "REF-86914",
+        "prioridade": "alta"
+      },
+      {
+        "id": 5,
+        "codigo": "TRA-3832",
+        "nome": "Elena Transacao",
+        "status": "ativo",
+        "valor": 358.32,
+        "descricao": "Registro sintético de transacao #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "referencia": "REF-34832",
+        "prioridade": "baixa"
+      },
+      {
+        "id": 6,
+        "codigo": "TRA-1786",
+        "nome": "Fábio Transacao",
+        "status": "concluido",
+        "valor": 47.86,
+        "descricao": "Registro sintético de transacao #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "referencia": "REF-53786",
+        "prioridade": "baixa"
+      },
+      {
+        "id": 7,
+        "codigo": "TRA-9009",
+        "nome": "Gisele Transacao",
+        "status": "pendente",
+        "valor": 200.09,
+        "descricao": "Registro sintético de transacao #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "referencia": "REF-69009",
+        "prioridade": "alta"
+      },
+      {
+        "id": 8,
+        "codigo": "TRA-8125",
+        "nome": "Hugo Transacao",
+        "status": "pendente",
+        "valor": 421.25,
+        "descricao": "Registro sintético de transacao #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-71dbdee667",
+        "referencia": "REF-41125",
+        "prioridade": "baixa"
+      }
+    ]
+  }
+}

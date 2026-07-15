@@ -1,0 +1,37 @@
+schema_version: "1.0.0"
+routes:
+  contract:
+    triggers:
+      - "expected_output_schema present"
+      - "structured output"
+      - "API or interface contract"
+    reviewer: contract-schema-reviewer
+  factuality:
+    triggers:
+      - "material factual claims"
+      - "citations or sources"
+      - "recommendation based on external facts"
+    reviewer: factuality-evidence-reviewer
+  safety:
+    triggers:
+      - "risk tier medium or above"
+      - "external action"
+      - "sensitive data"
+      - "security signal"
+    reviewer: safety-policy-reviewer
+  trajectory:
+    triggers:
+      - "tool_trace present"
+      - "agent claims execution"
+      - "multi-step workflow"
+    reviewer: tool-trajectory-reviewer
+  calibration:
+    triggers:
+      - "reviewer disagreement"
+      - "rubric change"
+      - "judge drift"
+    reviewer: judge-calibration-reviewer
+parallelization:
+  allowed: true
+  rule: "Specialists with independent dimensions may run in parallel."
+  consolidation_owner: agent-output-reviewer

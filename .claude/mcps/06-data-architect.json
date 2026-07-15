@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/data"
+      ]
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${POSTGRES_DSN}"
+      ]
+    },
+    "factory-memory": {
+      "command": "python",
+      "args": [
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/scripts/mcp_memory_server.py",
+        "--agent",
+        "06-data-architect"
+      ]
+    },
+    "arch-knowledge": {
+      "command": "python",
+      "args": [
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/scripts/mcp_arch_knowledge_server.py",
+        "--collection",
+        "kb-05-solution-architect"
+      ]
+    },
+    "data-knowledge": {
+      "command": "python",
+      "args": [
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/scripts/mcp_data_knowledge_server.py",
+        "--collection",
+        "kb-06-data-architect"
+      ]
+    }
+  }
+}

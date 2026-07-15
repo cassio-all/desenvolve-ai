@@ -1,0 +1,11 @@
+{
+  "project_id": "prj-7f3fba3e39",
+  "synthetic": true,
+  "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+  "entities": [
+    "nome",
+    "statu"
+  ],
+  "records_per_entity": 8,
+  "total_records": 16
+}

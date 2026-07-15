@@ -1,0 +1,19 @@
+{
+  "suggested_name": "Onboarding de Fornecedores: reduzir o cadastro de",
+  "is_business_case": true,
+  "value_score": 54,
+  "clarity_score": 70,
+  "has_additional_specs": true,
+  "decision": "approved",
+  "gaps": [
+    "exemplos de interface ausentes"
+  ],
+  "extracted": {
+    "objetivo": "Onboarding de Fornecedores: reduzir o cadastro de semanas para dias com checklist, documentos e aprovacao, aumentando eficiencia e reduzindo retrabalho do time de compras de forma mensuravel.",
+    "resumo": "Onboarding de Fornecedores: reduzir o cadastro de semanas para dias com checklist, documentos e aprovacao, aumentando eficiencia e reduzindo retrabalho do time de compras de forma mensuravel.",
+    "palavras": 27
+  },
+  "analysis": "[simulado:llama-3.1-70b-instruct] Análise concluída. Foco: Avalie a demanda a seguir. Diga se é um BUSINESS CASE válido, sugira um NOME curto para o projeto e avalie: (a) valor de negócio real, (b) clareza de navegação/UX, (c) presença de especificações adicionais. Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "llama-3.1-70b-instruct",
+  "route_status": "ok"
+}

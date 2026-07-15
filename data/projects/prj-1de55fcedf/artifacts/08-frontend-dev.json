@@ -1,0 +1,71 @@
+{
+  "screens": [
+    "Login e acesso",
+    "Escolher, selecionar e preencher formulário",
+    "Confirmar e acompanhar status",
+    "Menu, botão, voltar e próximo entre telas e páginas com navegação. Produto/app/plataforma simples, com foco, MVP mínimo, intuitivo, claro e rápido. MVP viável na primeira versão com escopo; futuro em fase 2/backlog. Campos: nome, status, preço, documento, histórico. Trata erro, exceção, campo incompleto, sem acesso e recusado, com validação e feedback. Usuário: cliente, gestor, operador, admin (persona). Métrica: conversão, tempo economizado, satisfação e sucesso."
+  ],
+  "framework": "vanilla SPA (design premium self-contained)",
+  "entrypoint": "app/frontend/index.html",
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "component_taxonomy": [
+    "ui (átomos)",
+    "layout",
+    "domain (features)",
+    "feedback"
+  ],
+  "accessibility": [
+    "HTML semântico",
+    "navegação por teclado + foco visível",
+    "contraste ≥ 4.5:1",
+    "prefers-reduced-motion"
+  ],
+  "performance": [
+    "Core Web Vitals (LCP/CLS/INP)",
+    "assets self-contained (sem CDN)",
+    "transform/opacity nas animações"
+  ],
+  "motion": [
+    "blur-fade na entrada",
+    "gradiente animado",
+    "easing ease-out 150–300ms"
+  ],
+  "api_integration": [
+    "/health",
+    "/v1/usuarios",
+    "/v1/usuarios/{usuarioId}",
+    "/v1/transacaos",
+    "/v1/transacaos/{transacaoId}",
+    "/v1/produtos",
+    "/v1/produtos/{produtoId}"
+  ],
+  "applied_frameworks": [],
+  "references": [],
+  "adrs": [
+    {
+      "id": "ADR-FE01",
+      "title": "SPA premium self-contained com efeitos em CSS/JS puro e a11y por padrão",
+      "status": "aceito",
+      "context": "Entrega estática servida pelo portal, offline-first, sem dependência de CDN em runtime; estética ancorada em Magic UI/shadcn.",
+      "decision": "HTML/CSS/JS self-contained, HTML semântico, tokens de tema claro/escuro, efeitos (blur-fade/dot-pattern) reproduzidos sem CDN e respeitando prefers-reduced-motion.",
+      "consequences": "Portabilidade e performance; menos ergonomia que um framework — mitigado por taxonomia de componentes e padrões documentados."
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Construa o front-end premium de 'Portal de Reembolsos. Problema: colaboradores perdem horas' cobrindo as telas ['Login e acesso', 'Escolher, selecionar e preencher formulário', 'Confirmar e acompanhar status', 'Menu, botão, voltar e próximo entre telas e páginas com navegação. Pr Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

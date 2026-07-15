@@ -1,0 +1,245 @@
+{
+  "test_plan": [
+    "unidade/componente",
+    "integração/contrato de API (vs OpenAPI do 07)",
+    "sistema/E2E (jornada do 03)",
+    "aceitação (regras do 04)"
+  ],
+  "non_functional": [
+    "acessibilidade (WCAG)",
+    "performance (SLOs do 05)",
+    "segurança (OWASP)",
+    "qualidade de IA/LLM (groundedness, alucinação, viés)"
+  ],
+  "test_design_techniques": [
+    "partição de equivalência",
+    "valor limite",
+    "tabela de decisão",
+    "transição de estados"
+  ],
+  "risk_based": {
+    "approach": "probabilidade × impacto",
+    "high_risk_first": [
+      "autenticação",
+      "dados sensíveis",
+      "pagamento/mutação"
+    ]
+  },
+  "automation": {
+    "pyramid": "unidade > integração/contrato > E2E",
+    "flakiness": "esperas explícitas, dados isolados, quarentena"
+  },
+  "cases_total": 16,
+  "cases_passed": 16,
+  "cases_failed": 0,
+  "cases": [
+    {
+      "name": "contrato: GET /health → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/reembolsos → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/reembolsos/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar reembolso válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: reembolso sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: reembolso valor>0 → 422",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/despesas → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/despesas/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar despesa válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: despesa sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: despesa valor>0 → 422",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/colaboradors → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/colaboradors/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar colaborador válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: colaborador sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: colaborador valor>0 → 422",
+      "ok": true
+    }
+  ],
+  "coverage_pct": 100,
+  "exit_criteria": [
+    "contrato de API validado (executado)",
+    "regras de negócio verificadas",
+    "sem casos falhando",
+    "risco residual explícito"
+  ],
+  "verdict": "passed",
+  "executed": true,
+  "screens_covered": [
+    "Login",
+    "Solicitar, preencher, escolher",
+    "Confirmar, acompanhar status."
+  ],
+  "applied_frameworks": [
+    "A11y Testing",
+    "Contract Testing",
+    "ISTQB CT-AI",
+    "ISTQB CTAL-TAE",
+    "ISTQB CTFL",
+    "OpenAPI"
+  ],
+  "references": [
+    {
+      "source": "ISTQB CTAL Test Automation Engineering (TAE) v2.0",
+      "owner": "ISTQB",
+      "framework": "ISTQB CTAL-TAE",
+      "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTAL-TAE_Syllabus_v2.0.pdf",
+      "locator": "p. 4–5",
+      "snippet": "............................................................................ 22 Certified Tester Advanced Level Test Automation Engineering (CTAL-TAE) v2.0 Page 5 2024/05/03\n© International Software T",
+      "query": "níveis e tipos de teste e técnicas de design de teste ISTQB"
+    },
+    {
+      "source": "ISTQB Certified Tester Foundation Level (CTFL) v4.0.1",
+      "owner": "ISTQB",
+      "framework": "ISTQB CTFL",
+      "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "locator": "p. 39",
+      "snippet": "as specification-based techniques) are based on an analysis of\nthe specified behavior of the test object without reference to its internal structure. Therefore, the test\ncases are independent of how t",
+      "query": "níveis e tipos de teste e técnicas de design de teste ISTQB"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Spec: Architecture Assessment Rubric\n\n## Escala\n\n- 0-49: fraca, não pronta para implementação.\n- 50-69: parcial, precisa revisão importante.\n- 70-84: aceitável com ressalvas.\n- 85-94: boa, pronta pa",
+      "query": "níveis e tipos de teste e técnicas de design de teste ISTQB"
+    },
+    {
+      "source": "docs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Os 12 agentes\n\nCada agente é definido em `.claude/agents/` (papel, entradas/saídas, comunicação, memória,\nMCP) e implementado como nó do grafo em `src/factory/orchestration/agents/registry.py`.\n\n| #",
+      "query": "níveis e tipos de teste e técnicas de design de teste ISTQB"
+    },
+    {
+      "source": "Teste baseado em risco",
+      "owner": "ISTQB",
+      "framework": "ISTQB CTFL",
+      "url": "https://istqb.org/",
+      "locator": "p. 1",
+      "snippet": "Teste baseado em risco prioriza o esforço onde o risco de produto é maior: risco = probabilidade de falha × impacto no negócio. Monte um registro de riscos (áreas, componentes, mudanças), atribua níve",
+      "query": "teste baseado em risco priorização e critérios de saída"
+    },
+    {
+      "source": "Princípios de teste (ISTQB)",
+      "owner": "ISTQB",
+      "framework": "ISTQB CTFL",
+      "url": "https://istqb.org/",
+      "locator": "p. 1",
+      "snippet": "Os sete princípios do ISTQB: (1) teste mostra a presença de defeitos, não sua ausência; (2) teste exaustivo é impossível — priorize por risco; (3) teste antecipado (shift-left) economiza; (4) defeitos",
+      "query": "teste baseado em risco priorização e critérios de saída"
+    },
+    {
+      "source": "Arquitetura de automação (pirâmide/gTAA)",
+      "owner": "ISTQB CTAL-TAE",
+      "framework": "ISTQB CTAL-TAE",
+      "url": "https://istqb.org/",
+      "locator": "p. 1",
+      "snippet": "A pirâmide de testes recomenda muitos testes de unidade (rápidos, estáveis), menos de integração e poucos E2E (lentos, frágeis). A gTAA (generic Test Automation Architecture) separa camadas: geração d",
+      "query": "arquitetura de automação pirâmide de testes e flakiness"
+    },
+    {
+      "source": "Teste de acessibilidade",
+      "owner": "W3C/axe",
+      "framework": "A11y Testing",
+      "url": "https://www.w3.org/WAI/",
+      "locator": "p. 1",
+      "snippet": "Teste de acessibilidade verifica conformidade com as WCAG: automatizado (axe-core, Lighthouse) pega ~30–50% dos problemas (contraste, alt, rótulos, landmarks); o restante exige teste manual — navegaçã",
+      "query": "arquitetura de automação pirâmide de testes e flakiness"
+    },
+    {
+      "source": "nota.md",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Título\nConteúdo de teste suficiente para a ingestão RAG.",
+      "query": "arquitetura de automação pirâmide de testes e flakiness"
+    },
+    {
+      "source": "Teste de contrato de API",
+      "owner": "comunidade",
+      "framework": "Contract Testing",
+      "url": "https://istqb.org/",
+      "locator": "p. 1",
+      "snippet": "Teste de contrato valida que a API implementada (09) cumpre o contrato especificado (07): schemas de request/response (JSON Schema/OpenAPI), status codes, erros problem+json, paginação e autenticação.",
+      "query": "teste de contrato de API e E2E e acessibilidade"
+    },
+    {
+      "source": "Níveis de teste",
+      "owner": "ISTQB",
+      "framework": "ISTQB CTFL",
+      "url": "https://istqb.org/",
+      "locator": "p. 1",
+      "snippet": "Níveis de teste: componente/unidade (menor unidade isolada), integração (interação entre componentes/serviços — inclui contrato de API), sistema (comportamento ponta-a-ponta do sistema) e aceitação (v",
+      "query": "teste de contrato de API e E2E e acessibilidade"
+    },
+    {
+      "source": "Teste de IA/LLM (CT-AI/GenAI + promptfoo)",
+      "owner": "ISTQB / promptfoo",
+      "framework": "ISTQB CT-AI",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "locator": "p. 1",
+      "snippet": "Testar sistemas de IA/LLM exige tratar o não-determinismo e a falta de oráculo exato: use conjuntos de avaliação com asserts (contém/regex/similaridade/juiz-LLM), meça groundedness/faithfulness (RAG),",
+      "query": "teste de IA/LLM avaliação groundedness alucinação prompt injection"
+    },
+    {
+      "source": "OpenAPI Specification",
+      "owner": "OpenAPI Initiative",
+      "framework": "OpenAPI",
+      "url": "https://spec.openapis.org/oas/v3.2.0.html",
+      "locator": "p. 1",
+      "snippet": "OpenAPI descreve APIs HTTP de forma legível por máquina: info, servers, paths (operations com parameters, requestBody, responses), e components reutilizáveis (schemas, responses, parameters, securityS",
+      "query": "contrato de API status codes e erros para testar"
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Elabore e execute a estratégia de teste **baseada em risco** (níveis: unidade, contrato de API, E2E, aceitação; não-funcionais: ['acessibilidade (WCAG)', 'performance (SLOs do 05)', 'segurança (OWASP)', 'qualidade de IA/LLM (groundedness, alucinação, viés)']) para os endpoints [' Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

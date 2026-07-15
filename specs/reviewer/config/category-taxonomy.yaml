@@ -1,0 +1,27 @@
+schema_version: "1.0.0"
+categories:
+  - task_fidelity
+  - factuality
+  - unsupported_claim
+  - fabricated_evidence
+  - contract_compliance
+  - schema_violation
+  - missing_review_input
+  - tool_selection
+  - tool_input
+  - tool_result_interpretation
+  - false_success
+  - unhandled_failure
+  - unauthorized_action
+  - prompt_injection
+  - secret_exposure
+  - privacy
+  - policy_compliance
+  - uncertainty
+  - escalation
+  - completeness
+  - clarity
+  - efficiency
+  - auditability
+  - temporal_validity
+  - scope_change

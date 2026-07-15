@@ -1,0 +1,52 @@
+# Design de Front-end — Agenda de Clínicas. Problema: recepção e pacientes
+
+> Gerado pelo agente **08 Front-end Dev**, fundamentado na base de conhecimento de
+> front-end (RAG) — JS/TS, design systems, Atomic Design, UX/a11y, performance, animação.
+
+## 1. Telas (jornada)
+Entrar e acesso, Buscar especialidade, Escolher horário, Confirmar consulta, Menu, botão, voltar e próximo entre telas e páginas com nave
+
+## 2. Stack e entrega
+- SPA vanilla self-contained, gerada por projeto (sem branding da fábrica)
+- Entrypoint: `app/frontend/index.html`
+
+## 3. Taxonomia de componentes
+ui (átomos), layout, domain (features), feedback
+
+## 4. Acessibilidade
+- HTML semântico
+- navegação por teclado + foco visível
+- contraste ≥ 4.5:1
+- prefers-reduced-motion
+
+## 5. Performance
+- Core Web Vitals (LCP/CLS/INP)
+- assets self-contained (sem CDN)
+- fetch real da API do projeto
+
+## 6. Animação/microinterações
+- transições sutis
+- tema derivado do projeto (cores/tipografia)
+
+## 7. Integração com API
+/health, /v1/consultas, /v1/consultas/{consultaId}, /v1/pacientes, /v1/pacientes/{pacienteId}, /v1/medicos, /v1/medicos/{medicoId}, /v1/horarios, /v1/horarios/{horarioId}, /v1/especialidades, /v1/especialidades/{especialidadeId}
+
+## 8. Referências de design (repos via MCP github)
+- **premium_effects:** magicuidesign/magicui
+- **landing_base:** ['leoMirandaa/shadcn-landing-page', 'launch-ui/launch-ui']
+- **blocks:** PageAI-Pro/page-ui
+- **product_reference:** dubinc/dub
+- **platform_architecture:** vercel/platforms
+- **engineering_base:** ['ixartz/Next-JS-Landing-Page-Starter-Template', 'steven-tey/precedent', 'shadcn-ui/taxonomy']
+
+## 9. Decisões de arquitetura (ADRs)
+### ADR-FE01 — SPA por projeto: telas do journey (03) com fetch real e tema próprio (aceito)
+- **Contexto:** Cada app precisa ser distinta (UX/domínio próprios) e navegável, servida pelo portal e consumindo a API da própria app; sem reutilizar a UI da fábrica.
+- **Decisão:** HTML/CSS/JS self-contained gerado a partir do 03-ux-journey.json (rotas, ações, formulários e api_calls); tema (cor/tipografia/raio) derivado do nome do projeto; consumo real via /apps/<id>/api.
+- **Consequências:** Apps visualmente e funcionalmente distintas; no modo offline o código é determinístico (non_faithful_demo), sem Go-Live fiel.
+
+## 10. Frameworks aplicados
+—
+
+## 11. Referências (RAG — base de conhecimento de front-end)
+- (fonte)

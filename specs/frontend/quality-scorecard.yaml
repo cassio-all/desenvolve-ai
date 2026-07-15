@@ -1,0 +1,76 @@
+quality_scorecard:
+  scale:
+    0: absent_or_harmful
+    1: weak
+    2: partial
+    3: acceptable
+    4: strong
+    5: excellent
+
+  categories:
+    ux_clarity:
+      weight: 12
+      checks:
+        - user_goal_is_obvious
+        - primary_action_is_clear
+        - information_hierarchy_is_sound
+        - copy_is_understandable
+    visual_design:
+      weight: 10
+      checks:
+        - spacing_is_consistent
+        - typography_supports_hierarchy
+        - design_system_is_respected
+        - visual_noise_is_low
+    accessibility:
+      weight: 16
+      checks:
+        - semantic_html
+        - keyboard_operable
+        - visible_focus
+        - labels_and_errors
+        - contrast
+        - reduced_motion
+    performance:
+      weight: 14
+      checks:
+        - bundle_reasonable
+        - no_obvious_waterfalls
+        - images_optimized
+        - low_layout_shift
+        - responsive_interaction
+    maintainability:
+      weight: 14
+      checks:
+        - clean_code
+        - cohesive_components
+        - typed_boundaries
+        - low_duplication
+        - clear_state_model
+    api_integration:
+      weight: 10
+      checks:
+        - contract_clear
+        - errors_mapped
+        - loading_empty_retry
+        - validation_at_boundary
+    testing:
+      weight: 10
+      checks:
+        - static_checks
+        - component_tests
+        - e2e_for_critical_flow
+        - accessibility_checks
+    security_privacy:
+      weight: 8
+      checks:
+        - no_secrets
+        - safe_rendering
+        - pii_protected
+        - auth_state_handled
+    delight:
+      weight: 6
+      checks:
+        - feedback_feels_responsive
+        - microinteractions_are_purposeful
+        - experience_feels_polished

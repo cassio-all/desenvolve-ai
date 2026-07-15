@@ -1,0 +1,1 @@
+Onboarding de Fornecedores: reduzir o cadastro de semanas para dias com checklist, documentos e aprovacao, aumentando eficiencia e reduzindo retrabalho do time de compras de forma mensuravel.

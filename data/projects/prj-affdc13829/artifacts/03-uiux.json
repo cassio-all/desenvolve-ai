@@ -1,0 +1,72 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Tratamento de erros: validação de campo incompleto, anexo in",
+      "interaction": "click/submit"
+    }
+  ],
+  "screens": [
+    {
+      "id": "tratamento-de-erros-valida-o-de-campo-incompleto-anexo-in",
+      "name": "Tratamento de erros: validação de campo incompleto, anexo in",
+      "kind": "generic",
+      "route": "/",
+      "purpose": "Etapa 'Tratamento de erros: validação de campo incompleto, anexo in' do fluxo do usuário.",
+      "primary_actions": [
+        "tratamento"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listSolicitantes",
+          "method": "GET",
+          "path": "/v1/solicitantes"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "Nenhum solicitante ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "tratamento-de-erros-valida-o-de-campo-incompleto-anexo-in"
+      ]
+    }
+  ],
+  "interaction_map": {
+    "Tratamento de erros: validação de campo incompleto, anexo in": [
+      "tratamento"
+    ]
+  },
+  "ui_sketches_ref": [
+    "projects/prj-affdc13829/input/interface/Fluxo de navegação V2.png"
+  ],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "# Mapeamento de Jornada e Interações — Tratamento de Erros\n\n## 1. Escopo\n\nFoco em 5 estados de erro definidos na especificação, mapeados por jornada, com feedback de interface e referências de design (MCP).\n\n---\n\n## 2. Jornada do Usuário (fluxo principal)\n\n```\n[Acesso] → [Autenticação/Permissão] → [Preenchimento] → [Anexos]\n   → [Submissão] → [Integração/Processamento] → [Resultado]\n```\n\nCada etapa possui gatilhos de erro que interrompem ou desviam o fluxo.\n\n---\n\n## 3. Mapa de Estados de Erro × Interface\n\n| # | Erro | Etapa | Gatilho | Feedback de UI | Componente ref. |\n|---|------|-------|---------|----------------|-----------------|\n| 1 | **Campo incompleto** | Preenchimento | `blur`/`submit` | Inline abaixo do campo + borda `destructive` + foco automático no 1º erro | `shadcn/form` + `Input aria-invalid` |\n| 2 | **Anexo inválido** | Anexos | Upload (tipo/tamanho) | Feedback no dropzone + toast persistente + linha do arquivo em estado erro | `page-ui` upload block + `Sonner` |\n| 3 | **Sem acesso** | Autenticação | Load da rota | Página/estado bloqueante `403` com CTA de solicitação de acesso | `precedent` empty-state + `platforms` guard |\n| 4 | **Solicitação recusada** | Resultado | Retorno negócio | Banner de status + timeline com motivo + ações de reenvio | `dub` status badge + `MagicUI` |\n| 5 | **Falha de integração** | Integração | Timeout/5xx | Toast + retry automático (backoff) + fallback manual | `Sonner` + skeleton retry |\n\n---\n\n## 4. Padrões de Feedback por Severidade\n\n**Validação inline (erros #1)**\n- Validação em tempo real após primeiro `blur`, não a cada tecla.\n- Mensagem específica (\"CPF inválido\"), nunca genérica.\n- Scroll + foco no primeiro campo com erro no submit.\n\n**Bloqueante de contexto (erros #2, #4)**\n- Mantém dados preenchidos (nunca limpar formulário).\n- Motivo explícito + ação de correção visível.\n\n**Bloqueante de acesso (erro #3)**\n- Estado dedicado, sem expor a interface protegida.\n- CTA claro: \"Solicitar acesso\" / \"Voltar\".\n\n**Sistêmico (erro #5)**\n- Diferenciar falha temporária (retry) de permanente (suporte).\n- Preservar estado local para reenvio sem retrabalho.\n\n---\n\n## 5. Aplicação das Referências (MCP)\n\n| Camada | Repositório | Uso |\n|--------|-------------|-----|\n| Efeito premium | `magicuidesign/magicui` | Shimmer em loading de integração, transição de status, animação de banner de resultado |\n| Blocos de tela | `PageAI-Pro/page-ui` | Dropzone de anexos, cards de estado |\n| Referência de produto | `dubinc/dub` | Badges de status, empty/error states, densidade de UI |\n| Arquitetura multi-tenant | `vercel/platforms` | Guard de permissão (erro #3) por tenant |\n| Base de engenharia | `precedent`, `taxonomy`, `sh",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

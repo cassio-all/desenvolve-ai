@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Construa seu Software com InteligêncI.A.</title>
+  <meta name="description" content="Transforme seu sonho em software. Submeta seu business case e acompanhe sua construção" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Camadas de fundo (efeito premium, self-contained) -->
+  <div class="bg" aria-hidden="true">
+    <div class="dot-pattern"></div>
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="topbar blur-fade">
+    <a class="brand" href="#">
+      <span class="logo">⬡</span>
+      <span class="brand-text">Desenvolve <b class="gradient-text">A.I.</b></span>
+    </a>
+
+    <!-- Medidor de consumo de tokens — discreto, canto superior direito -->
+    <div class="token-meter" id="tokenMeter" title="Consumo de tokens desta demonstração">
+      <span class="tm-dot" id="tmDot"></span>
+      <span class="tm-value"><span id="tmTokens">0</span> <small>tokens</small></span>
+      <span class="tm-sep">·</span>
+      <span class="tm-cost">$<span id="tmCost">0.00</span></span>
+    </div>
+  </header>
+
+  <nav class="tabs blur-fade" style="--d:.05s">
+    <button class="tab active" data-tab="submit">Submissão</button>
+    <button class="tab" data-tab="track">Acompanhamento</button>
+    <button class="tab" data-tab="consume">Consumo</button>
+    <button class="tab" data-tab="monitoring">Monitoramento</button>
+    <button class="tab" data-tab="admin">Administração</button>
+  </nav>
+
+  <main>
+    <!-- ===================== SUBMISSÃO ===================== -->
+    <section id="submit" class="panel active">
+      <div class="hero blur-fade" style="--d:.08s">
+        <span class="eyebrow">✦ Inteligência · Governança de custos · Entrega Automática</span>
+        <h1>Transforme uma <span class="gradient-text">boa ideia</span> em software.</h1>
+        <p>Envie sua ideia através de business case, exemplos com desenho de como imagina a interface com navegação e restrições. Deixe que cuidamos de tudo desde o
+          discovery, arquitetura, engenharia, testes até deploy, e devolvemos a sua aplicação publicada,
+          o código-fonte e a sua documentação.</p>
+      </div>
+
+      <form id="submitForm" class="submit-card border-beam blur-fade" style="--d:.12s">
+        <div class="dropzones">
+          <label class="dropzone" data-cat="business_case_files">
+            <input type="file" multiple hidden
+              accept=".pptx,.ppt,.docx,.doc,.txt,.md,.pdf,.rtf,.odt,.csv" />
+            <div class="dz-icon">📄</div>
+            <div class="dz-title">Business Case</div>
+            <div class="dz-hint">PPTX, DOCX, TXT, PDF…</div>
+            <ul class="dz-files"></ul>
+          </label>
+
+          <label class="dropzone" data-cat="interface_files">
+            <input type="file" multiple hidden accept="image/*,.pdf,.pptx,.ppt,.fig,.sketch" />
+            <div class="dz-icon">🎨</div>
+            <div class="dz-title">Exemplos de Interface</div>
+            <div class="dz-hint">Imagens, PDF, PPT</div>
+            <ul class="dz-files"></ul>
+          </label>
+
+          <label class="dropzone" data-cat="constraint_files">
+            <input type="file" multiple hidden accept="*/*" />
+            <div class="dz-icon">📐</div>
+            <div class="dz-title">Informações adicionais, Restrições & Especificações</div>
+            <div class="dz-hint">Qualquer arquivo: docs, specs, código-fonte, ZIP…</div>
+            <ul class="dz-files"></ul>
+          </label>
+        </div>
+
+        <div class="fields">
+          <label class="field">
+            <span>Business case em texto <em>(opcional, complementa os arquivos)</em></span>
+            <textarea name="business_case_text" rows="4"
+              placeholder="Descreva o problema, o público, o valor esperado e o resultado."></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Navegação / UX <em>(opcional — se deixar em branco, o Design desenha o fluxo a partir do seu business case)</em></span>
+              <textarea name="navigation_spec" rows="3"
+                placeholder="- Login&#10;- Nova solicitação&#10;- Acompanhamento&#10;(ou deixe vazio e nós desenhamos)"></textarea>
+            </label>
+            <label class="field">
+              <span>Referências — links, vídeos, áudios <em>(um por linha)</em></span>
+              <textarea name="references" rows="3"
+                placeholder="https://figma.com/...&#10;https://youtu.be/...&#10;https://docs..."></textarea>
+            </label>
+          </div>
+        </div>
+
+        <label class="option-check">
+          <input type="checkbox" name="auto_cutoff" checked />
+          <span class="oc-box" aria-hidden="true"></span>
+          <span class="oc-text">
+            <b>Nota de corte automática (80%)</b>. A Nossa solução avalia a relevância do
+            <b>Business Case</b> e a <b>Jornada do usuário</b>. Se marcado, nossa inteligência
+            segue e complementam as experiências quando ambos atingem 80%. Se desmarcado,
+            o Intake apresenta a análise e <b>você decide</b> se o desenvolvimento continua.
+          </span>
+        </label>
+
+        <div class="submit-row">
+
+          <p class="privacy">🔒 Texto TBD de termos e condições</p>
+
+          <button type="submit" class="btn-primary shine">
+            <span>Submeter à sua ideia</span> <span class="arrow">→</span>
+          </button>
+        </div>
+        <div id="submitResult" class="result"></div>
+      </form>
+    </section>
+
+    <!-- ===================== ACOMPANHAMENTO ===================== -->
+    <section id="track" class="panel">
+      <h2 class="section-title">Acompanhamento</h2>
+      <p class="section-sub">Avaliação do Caso de uso fornecido e experiência, estágio do pipeline e consumo em tempo real.</p>
+      <div class="track-layout">
+        <div id="projectList" class="list"></div>
+        <div id="projectDetail" class="detail"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONSUMO ===================== -->
+    <section id="consume" class="panel">
+      <h2 class="section-title">Consumo</h2>
+      <p class="section-sub">Vitrine das aplicações publicadas: abra a app (runtime sob demanda),
+        baixe o ZIP do código e leia a documentação.</p>
+
+      <!-- Zona A: Vitrine (sempre visível ao visitante) -->
+      <div id="catalogShowcase" class="cards"></div>
+
+      <!-- Zona B: Administrar vitrine (curadoria persistida no backend) -->
+      <div class="catalog-adminbar">
+        <label class="mon-toggle">
+          <input type="checkbox" id="catalogAdminToggle" />
+          <span>Modo admin — <b>gerenciar vitrine</b></span>
+        </label>
+        <span class="catalog-adminbar-hint">Ligue/desligue visibilidade, destaque e ordem.</span>
+      </div>
+      <div id="catalogAdmin" class="catalog-admin" hidden></div>
+    </section>
+
+    <!-- ===================== MONITORAMENTO ===================== -->
+    <section id="monitoring" class="panel">
+      <h2 class="section-title">Monitoramento</h2>
+      <p class="section-sub">Observabilidade dos agentes: consumo (FinOps), dashboard de métricas
+        e catálogo completo — escopo global ou por solução.</p>
+
+      <div class="mon-controls">
+        <label class="mon-field">Escopo
+          <select id="monScope">
+            <option value="global">Global</option>
+            <option value="project">Por solução</option>
+          </select>
+        </label>
+        <label class="mon-field" id="monProjectWrap" hidden>Solução
+          <select id="monProject"></select>
+        </label>
+        <label class="mon-field">Intervalo
+          <select id="monPeriod">
+            <option value="all">Tudo</option>
+            <option value="today">Hoje</option>
+            <option value="7d">7 dias</option>
+            <option value="30d">30 dias</option>
+          </select>
+        </label>
+        <label class="mon-toggle">
+          <input type="checkbox" id="monLiveOnly" />
+          <span>Somente métricas <b>live</b></span>
+        </label>
+      </div>
+
+      <h3 class="mon-h">Consumo (FinOps)</h3>
+      <div id="monConsumption" class="cards"></div>
+
+      <h3 class="mon-h">Consumo por agente</h3>
+      <div id="monAgents" class="mon-table-wrap"></div>
+
+      <h3 class="mon-h">Dashboard mínimo <small class="mon-legend">
+        <span class="mbadge live">live</span>
+        <span class="mbadge instrumented">instrumented</span>
+        <span class="mbadge planned">planned</span></small></h3>
+      <div id="monDashboard" class="metric-grid"></div>
+
+      <h3 class="mon-h">Catálogo de métricas</h3>
+      <div id="monCatalog" class="mon-catalog"></div>
+    </section>
+
+    <!-- ===================== ADMINISTRAÇÃO ===================== -->
+    <section id="admin" class="panel">
+      <h2 class="section-title">Administração</h2>
+      <p class="section-sub">Manutenção do conteúdo das bases de conhecimento (RAG) dos agentes —
+        criar, editar, excluir e ingerir documentos.</p>
+
+      <div class="admin-layout">
+        <aside class="admin-side">
+          <label class="mon-field">Coleção
+            <select id="admCollection"></select>
+          </label>
+          <div id="admCount" class="kv mono"></div>
+          <input id="admSearch" class="admin-search" type="search"
+            placeholder="Buscar no texto…" />
+          <div class="admin-side-actions">
+            <button type="button" id="admRefresh" class="link-btn">↻ Atualizar</button>
+            <button type="button" id="admNew" class="link-btn primary">＋ Novo</button>
+          </div>
+          <p class="admin-hint">Ingerir arquivo (.md, .txt, .pdf, .docx…):</p>
+          <label class="admin-upload">
+            <input type="file" id="admFile" multiple hidden
+              accept=".md,.txt,.pdf,.docx,.pptx,.rst,.csv,.json,.yaml,.yml" />
+            <span>📎 Selecionar arquivo(s)</span>
+          </label>
+          <div id="admUploadName" class="admin-hint"></div>
+        </aside>
+
+        <div class="admin-main">
+          <div id="admDocs" class="mon-table-wrap"></div>
+          <div id="admPager" class="admin-pager"></div>
+        </div>
+      </div>
+
+      <div id="admForm" class="admin-form" hidden></div>
+      <div id="admResult" class="result"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Desenvolve A.I. · Verumnex LTDA · modo <span id="modeTag">…</span></footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

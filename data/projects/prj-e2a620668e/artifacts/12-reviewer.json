@@ -1,0 +1,20 @@
+{
+  "checklist": {
+    "intake_aprovado": true,
+    "arquitetura_definida": true,
+    "dados_modelados": true,
+    "api_especificada": true,
+    "front_construido": true,
+    "back_construido": true,
+    "qa_aprovado": true,
+    "deploy_publicado": true
+  },
+  "go_live": true,
+  "decision": "GO-LIVE aprovado",
+  "app_url": "/apps/prj-e2a620668e/",
+  "source_url": "/api/projects/prj-e2a620668e/source",
+  "docs_url": "/api/projects/prj-e2a620668e/docs",
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Revise o trabalho de todos os agentes com base no checklist e decida o Go-Live. Checklist: {\"intake_aprovado\": true, \"arquitetura_definida\": true, \"dados_modelados\": true, \"api_especificada\": true, \"front_construido\": true, \"back_construido\": true, \"qa_aprovado\": true, \"deploy_pu Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

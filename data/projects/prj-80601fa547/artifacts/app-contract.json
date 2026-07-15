@@ -1,0 +1,143 @@
+{
+  "project_id": "prj-80601fa547",
+  "base_path": "/apps/prj-80601fa547",
+  "api_prefix": "/apps/prj-80601fa547/api",
+  "entry_screen": "acesso-e-entrada",
+  "primary_entity": "reembolso",
+  "screens": [
+    {
+      "id": "acesso-e-entrada",
+      "title": "Acesso e entrada",
+      "type": "hub",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "binds": []
+    },
+    {
+      "id": "meus-reembolsos",
+      "title": "Meus reembolsos",
+      "type": "list",
+      "purpose": "Listar e acompanhar os reembolsos do usuário.",
+      "binds": [
+        {
+          "on": "mount",
+          "method": "GET",
+          "path": "/v1/reembolsos",
+          "map_to": "rows"
+        }
+      ]
+    },
+    {
+      "id": "novo-reembolso",
+      "title": "Novo reembolso",
+      "type": "form",
+      "purpose": "Registrar um novo reembolso com os dados necessários.",
+      "binds": [
+        {
+          "on": "submit",
+          "method": "POST",
+          "path": "/v1/reembolsos",
+          "body_from": "form",
+          "success_to": "confirm",
+          "error_to": "error"
+        }
+      ],
+      "fields": [
+        {
+          "name": "nome",
+          "label": "Nome",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "valor",
+          "label": "Valor",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "codigo",
+          "label": "Codigo",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "descricao",
+          "label": "Descricao",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "acompanhar-reembolso",
+      "title": "Acompanhar reembolso",
+      "type": "list",
+      "purpose": "Listar e acompanhar os reembolsos do usuário.",
+      "binds": [
+        {
+          "on": "mount",
+          "method": "GET",
+          "path": "/v1/reembolsos",
+          "map_to": "rows"
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "title": "Tudo certo",
+      "type": "confirm",
+      "purpose": "Reembolso registrado com sucesso.",
+      "binds": []
+    },
+    {
+      "id": "error",
+      "title": "Algo deu errado",
+      "type": "error",
+      "purpose": "Revise os dados e tente novamente.",
+      "binds": []
+    }
+  ],
+  "transitions": [
+    {
+      "from": "acesso-e-entrada",
+      "to": "meus-reembolsos",
+      "trigger": "cta_next"
+    },
+    {
+      "from": "meus-reembolsos",
+      "to": "novo-reembolso",
+      "trigger": "cta_next"
+    },
+    {
+      "from": "novo-reembolso",
+      "to": "acompanhar-reembolso",
+      "trigger": "cta_next"
+    },
+    {
+      "from": "confirm",
+      "to": "meus-reembolsos",
+      "trigger": "cta_back"
+    },
+    {
+      "from": "error",
+      "to": "novo-reembolso",
+      "trigger": "cta_retry"
+    },
+    {
+      "from": "acesso-e-entrada",
+      "to": "novo-reembolso",
+      "trigger": "cta_create"
+    },
+    {
+      "from": "*",
+      "to": "acesso-e-entrada",
+      "trigger": "brand"
+    }
+  ]
+}

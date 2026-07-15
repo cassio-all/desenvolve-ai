@@ -1,0 +1,31 @@
+{
+  "jobs_to_be_done": [
+    "Quando <situação>, quero <motivação>, para <resultado esperado>."
+  ],
+  "pain_points": [
+    "processo manual",
+    "falta de visibilidade",
+    "retrabalho"
+  ],
+  "business_rules": [
+    [
+      "texto",
+      ""
+    ],
+    [
+      "referencias",
+      [
+        "https://figma.com/reembolsos",
+        "https://youtu.be/demo-reembolso"
+      ]
+    ]
+  ],
+  "kpis": [
+    "tempo de ciclo",
+    "taxa de conversão",
+    "custo por transação"
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Extraia jornada de negócio, Jobs To Be Done, pain points e regras de negócio deste business case: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

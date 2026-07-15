@@ -1,0 +1,197 @@
+{
+  "screens": [
+    "Acesso e entrada",
+    "Meus alunos",
+    "Novo aluno",
+    "Acompanhar aluno"
+  ],
+  "entry_screen": "acesso-e-entrada",
+  "framework": "SPA vanilla self-contained, gerada por projeto (sem branding da fábrica)",
+  "entrypoint": "app/frontend/index.html",
+  "generation_mode": "scaffold",
+  "non_faithful_demo": true,
+  "demo_scaffold": true,
+  "faithful": false,
+  "primary_entity": "aluno",
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "component_taxonomy": [
+    "ui (átomos)",
+    "layout",
+    "domain (features)",
+    "feedback"
+  ],
+  "accessibility": [
+    "HTML semântico",
+    "navegação por teclado + foco visível",
+    "contraste ≥ 4.5:1",
+    "prefers-reduced-motion"
+  ],
+  "performance": [
+    "Core Web Vitals (LCP/CLS/INP)",
+    "assets self-contained (sem CDN)",
+    "fetch real da API do projeto"
+  ],
+  "motion": [
+    "transições sutis",
+    "tema derivado do projeto (cores/tipografia)"
+  ],
+  "api_integration": [
+    "/health",
+    "/v1/alunos",
+    "/v1/alunos/{alunoId}",
+    "/v1/cursos",
+    "/v1/cursos/{cursoId}",
+    "/v1/matriculas",
+    "/v1/matriculas/{matriculaId}",
+    "/v1/avaliacaos",
+    "/v1/avaliacaos/{avaliacaoId}"
+  ],
+  "applied_frameworks": [
+    "Animation",
+    "Carbon",
+    "Design Systems",
+    "JavaScript",
+    "Laws of UX",
+    "Motion",
+    "Patterns.dev",
+    "Usability",
+    "WCAG/ARIA"
+  ],
+  "references": [
+    {
+      "source": "Design systems e tokens",
+      "owner": "shadcn / Radix / IBM Carbon / GOV.UK",
+      "framework": "Design Systems",
+      "url": "https://github.com/shadcn-ui/ui/",
+      "locator": "p. 1",
+      "snippet": "Um design system entrega tokens (cor, tipografia, espaçamento, raio, sombra, motion), componentes acessíveis e diretrizes de uso. Abordagens: primitivos acessíveis e sem estilo (Radix) estilizados com",
+      "query": "arquitetura de componentes e design system tokens"
+    },
+    {
+      "source": "Carbon Design System (IBM)",
+      "owner": "IBM",
+      "framework": "Carbon",
+      "url": "https://github.com/carbon-design-system/carbon/",
+      "locator": "Fonte recomendada (referência)",
+      "snippet": "Carbon Design System (IBM) — IBM. Referência de arquitetura (Carbon). Tópicos: design-tokens, components, guidelines, accessibility.  Fonte: https://github.com/carbon-design-system/carbon/",
+      "query": "arquitetura de componentes e design system tokens"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Spec: Architecture Assessment Rubric\n\n## Escala\n\n- 0-49: fraca, não pronta para implementação.\n- 50-69: parcial, precisa revisão importante.\n- 70-84: aceitável com ressalvas.\n- 85-94: boa, pronta pa",
+      "query": "arquitetura de componentes e design system tokens"
+    },
+    {
+      "source": "Acessibilidade (WCAG/ARIA)",
+      "owner": "Mozilla (MDN) / W3C",
+      "framework": "WCAG/ARIA",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+      "locator": "p. 1",
+      "snippet": "Acessibilidade (a11y) segue as WCAG (perceptível, operável, compreensível, robusto). Base: HTML semântico (nav, main, button, label) — a maioria da a11y vem de graça do elemento certo. Garanta navegaç",
+      "query": "acessibilidade WCAG HTML semântico navegação por teclado"
+    },
+    {
+      "source": "Eloquent JavaScript (3rd ed.)",
+      "owner": "Marijn Haverbeke",
+      "framework": "JavaScript",
+      "url": "https://eloquentjavascript.net/Eloquent_JavaScript.pdf",
+      "locator": "p. 221",
+      "snippet": ">, which tells the browser to interpret the page asmodern HTML, as opposed to obsolete styles used in the\npast. HTML documents have a head and a body. The head contains information\nabout the document,",
+      "query": "acessibilidade WCAG HTML semântico navegação por teclado"
+    },
+    {
+      "source": "Learning Patterns (patterns.dev)",
+      "owner": "Lydia Hallie & Addy Osmani",
+      "framework": "Patterns.dev",
+      "url": "https://archive.org/download/learning-patterns/learning-patterns-final-v1.1.pdf",
+      "locator": "p. 326–327",
+      "snippet": "very successful web page load, some critical components and resources\nbecome available at just the right time to give you a smooth loading\nexperience. This ensures users perceive the performance of th",
+      "query": "performance web core web vitals lazy loading"
+    },
+    {
+      "source": "docs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Agente 05 — Solution Architect: conhecimento, ingestão e MCP\n\nEste documento descreve o **aprimoramento do arquiteto de soluções** da fábrica: a base de\nconhecimento de arquitetura (RAG), o pipeline",
+      "query": "performance web core web vitals lazy loading"
+    },
+    {
+      "source": "Animação e microinterações",
+      "owner": "Motion / GSAP",
+      "framework": "Animation",
+      "url": "https://motion.dev/",
+      "locator": "p. 1",
+      "snippet": "Anime com propósito: microinterações dão feedback e continuidade, não distração. Use durações curtas (150–300ms) e easing natural (ease-out para entrada); anime transform e opacity (baratos na GPU), e",
+      "query": "animação e microinterações com propósito reduced-motion"
+    },
+    {
+      "source": "Motion (Framer Motion / Motion One)",
+      "owner": "Motion",
+      "framework": "Motion",
+      "url": "https://motion.dev/",
+      "locator": "Fonte recomendada (referência)",
+      "snippet": "Motion (Framer Motion / Motion One) — Motion. Referência de arquitetura (Motion). Tópicos: animation, gestures, layout-animation, spring.  Fonte: https://motion.dev/",
+      "query": "animação e microinterações com propósito reduced-motion"
+    },
+    {
+      "source": "nota.md",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Título\nConteúdo de teste suficiente para a ingestão RAG.",
+      "query": "animação e microinterações com propósito reduced-motion"
+    },
+    {
+      "source": "Laws of UX",
+      "owner": "Jon Yablonski",
+      "framework": "Laws of UX",
+      "url": "https://lawsofux.com/",
+      "locator": "p. 1",
+      "snippet": "Heurísticas de UX úteis no design de telas: Lei de Hick (mais opções aumentam o tempo de decisão — reduza escolhas), Lei de Fitts (alvos maiores e mais próximos são mais rápidos de acionar), Lei de Ja",
+      "query": "telas e usabilidade para \"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidad"
+    },
+    {
+      "source": "Usabilidade (Don't Make Me Think)",
+      "owner": "Steve Krug",
+      "framework": "Usability",
+      "url": "https://sensible.com/dont-make-me-think/",
+      "locator": "p. 1",
+      "snippet": "Princípio central: não faça o usuário pensar — a interface deve ser óbvia. Torne clicável o que parece clicável, use convenções conhecidas, hierarquia visual clara, rótulos diretos e feedback imediato",
+      "query": "telas e usabilidade para \"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidad"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-FE01",
+      "title": "SPA por projeto: telas do journey (03) com fetch real e tema próprio",
+      "status": "aceito",
+      "context": "Cada app precisa ser distinta (UX/domínio próprios) e navegável, servida pelo portal e consumindo a API da própria app; sem reutilizar a UI da fábrica.",
+      "decision": "HTML/CSS/JS self-contained gerado a partir do 03-ux-journey.json (rotas, ações, formulários e api_calls); tema (cor/tipografia/raio) derivado do nome do projeto; consumo real via /apps/<id>/api.",
+      "consequences": "Apps visualmente e funcionalmente distintas; no modo offline o código é determinístico (non_faithful_demo), sem Go-Live fiel."
+    }
+  ],
+  "analysis": "# CareerMatch AI — Front-end\n\nVou estruturar a aplicação com foco em **acessibilidade (WCAG/ARIA)**, **performance** e **design tokens**, conforme as referências recuperadas.\n\n---\n\n## Fundamentação (referências)\n\n- **Design tokens** (cor, tipografia, espaçamento, raio): centralizados em CSS custom properties. — *Carbon Design System (IBM)*, p.1 (design-tokens).\n- **Acessibilidade WCAG/ARIA**: perceptível, operável, compreensível, robusto — foco visível, labels, `aria-live`, navegação por teclado. — *Acessibilidade (WCAG/ARIA)*, p.1.\n- **HTML moderno / semântica**: `<!doctype html>` e elementos semânticos. — *Eloquent JavaScript (3rd ed.)*, p.221.\n- **Performance / carregamento crítico**: componentes e recursos críticos disponíveis primeiro (code-splitting, lazy). — *patterns.dev — Learning Patterns*, p.326–327.\n\n---\n\n## 1. Design Tokens (`tokens.css`)\n\n```css\n/* tokens.css — baseado em Carbon Design System (IBM), p.1 */\n:root {\n  /* Cor */\n  --cm-color-bg: #ffffff;\n  --cm-color-surface: #f4f4f4;\n  --cm-color-text: #161616;\n  --cm-color-text-muted: #525252;\n  --cm-color-primary: #0f62fe;\n  --cm-color-primary-hover: #0353e9;\n  --cm-color-danger: #da1e28;\n  --cm-color-success: #24a148;\n  --cm-color-border: #8d8d8d;\n  --cm-color-focus: #0f62fe;\n\n  /* Tipografia */\n  --cm-font-family: 'IBM Plex Sans', system-ui, sans-serif;\n  --cm-font-size-sm: 0.875rem;\n  --cm-font-size-md: 1rem;\n  --cm-font-size-lg: 1.25rem;\n  --cm-font-size-xl: 1.75rem;\n\n  /* Espaçamento (escala Carbon) */\n  --cm-space-2: 0.25rem;\n  --cm-space-3: 0.5rem;\n  --cm-space-4: 0.75rem;\n  --cm-space-5: 1rem;\n  --cm-space-6: 1.5rem;\n  --cm-space-7: 2rem;\n\n  /* Raio / sombra / motion */\n  --cm-radius: 4px;\n  --cm-shadow: 0 2px 6px rgba(0,0,0,.12);\n  --cm-motion-fast: 110ms cubic-bezier(0,0,.38,.9);\n}\n\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font-family: var(--cm-font-family);\n  color: var(--cm-color-text);\n  background: var(--cm-color-bg);\n  font-size: var(--cm-font-size-md);\n}\n\n/* Foco visível — WCAG 2.4.7 */\n:focus-visible {\n  outline: 2px solid var(--cm-color-focus);\n  outline-offset: 2px;\n}\n\n/* Utilitário para leitores de tela */\n.visually-hidden {\n  position: absolute; width: 1px; height: 1px;\n  padding: 0; margin: -1px; overflow: hidden;\n  clip: rect(0,0,0,0); border: 0;\n}\n```\n\n---\n\n## 2. Cam",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

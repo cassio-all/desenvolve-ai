@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/test-strategy.schema.json",
+  "title": "Risk-Based Test Strategy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "strategy_id",
+    "objective",
+    "scope",
+    "test_basis",
+    "assumptions",
+    "risks",
+    "coverage",
+    "environments",
+    "data_strategy",
+    "entry_criteria",
+    "exit_criteria",
+    "suspension_criteria",
+    "evidence_plan",
+    "owners",
+    "residual_risks"
+  ],
+  "properties": {
+    "strategy_id": { "type": "string" },
+    "objective": { "type": "string" },
+    "scope": { "type": "array", "items": { "type": "string" } },
+    "test_basis": { "type": "array", "items": { "type": "string" } },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk_or_requirement", "test_level", "technique", "oracle", "status"],
+        "properties": {
+          "risk_or_requirement": { "type": "string" },
+          "test_level": { "type": "string" },
+          "technique": { "type": "string" },
+          "oracle": { "type": "string" },
+          "automation": { "enum": ["AUTOMATE", "MANUAL", "MIXED", "NOT_PLANNED"] },
+          "status": { "enum": ["PLANNED", "IMPLEMENTED", "EXECUTED", "BLOCKED", "NOT_APPLICABLE"] },
+          "owner": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "environments": { "type": "array", "items": { "type": "string" } },
+    "data_strategy": { "type": "string" },
+    "entry_criteria": { "type": "array", "items": { "type": "string" } },
+    "exit_criteria": { "type": "array", "items": { "type": "string" } },
+    "suspension_criteria": { "type": "array", "items": { "type": "string" } },
+    "evidence_plan": { "type": "array", "items": { "type": "string" } },
+    "owners": { "type": "array", "items": { "type": "string" } },
+    "residual_risks": { "type": "array", "items": { "type": "string" } }
+  }
+}

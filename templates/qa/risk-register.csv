@@ -1,0 +1,2 @@
+risk_id,title,failure_mode,affected_scope,impact,likelihood,exposure,detectability,calculated_score,tier,prevention_controls,detection_controls,test_coverage,evidence,owner,residual_risk,decision
+R-001,,,,,,,,,,,,,,,,

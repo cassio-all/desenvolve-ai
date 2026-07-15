@@ -1,0 +1,57 @@
+{
+  "required_skills": [
+    "generate-spec",
+    "scaffold-frontend",
+    "scaffold-backend",
+    "design-api-contract",
+    "author-tests",
+    "provision-cicd",
+    "seed-app-data",
+    "model-data"
+  ],
+  "existing_skills": [
+    "generate-spec",
+    "scaffold-frontend",
+    "scaffold-backend",
+    "design-api-contract",
+    "author-tests",
+    "provision-cicd",
+    "seed-app-data"
+  ],
+  "created_skills": [
+    "model-data"
+  ],
+  "navigation_mode": "user_provided",
+  "design_must_emit": "artifacts/navigation-graph.json",
+  "spec_validation": {
+    "ok": false,
+    "needs_input": true,
+    "missing": [
+      "navegacao"
+    ]
+  },
+  "pipeline_plan": [
+    "discovery (03 UX, 04 BA)",
+    "arquitetura (05 Solução, 06 Dados, 07 API)",
+    "engenharia (08 Front, 09 Back)",
+    "qualidade (10 QA)",
+    "entrega (11 DevSecOps, 12 Reviewer)"
+  ],
+  "handoff_notes": [
+    "01→02: intake aprovado",
+    "02→03: navegação fornecida (user_provided) — o Design normaliza o fluxo em artifacts/navigation-graph.json sem alterar a intenção"
+  ],
+  "generate_spec": {
+    "files": [
+      "specs/api-contract.md",
+      "specs/business-case.md",
+      "specs/data-spec.md",
+      "specs/ui-navigation.md"
+    ],
+    "gaps": [],
+    "project_name": "Business case incompleto"
+  },
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Como Project Manager, confirme que todas as skills necessárias existem; para as que faltam, justifique a criação. Skills necessárias: ['generate-spec', 'scaffold-frontend', 'scaffold-backend', 'design-api-contract', 'author-tests', 'provision-cicd', 'seed-app-data', 'model-data'] Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

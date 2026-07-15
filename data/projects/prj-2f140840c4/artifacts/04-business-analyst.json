@@ -1,0 +1,42 @@
+{
+  "jobs_to_be_done": [
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:",
+    "Plano Estratégico de Carreira\nMódulo 5\nRoadmap de Evolução\nExemplo\nObjetivo:",
+    "Qual empresa quero trabalhar?"
+  ],
+  "pain_points": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundial encontra-se desempregada, representando aproximadamente 230 milhões de pessoas.",
+    "por que foi rejeitado\nquais competências estavam faltando\nse o currículo estava mal escrito\nse o ATS sequer conseguiu interpretar seu currículo\nExiste uma enorme assimetria de informação entre empresas e candidatos.",
+    "Problema de Mercado\nO candidato não conhece as regras do jogo.",
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:"
+  ],
+  "kpis": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Apro",
+    "Score de aderência\nExemplo\n83%\nMostrando:",
+    "\"Você possui 72% de aderência comparado aos profissionais contratados.\"\nTambém responde:",
+    "melhor custo-benefício\nmaior aderência\ntempo necessário\nretorno esperado\nMódulo 8\nSimulado"
+  ],
+  "actors": [
+    "cliente",
+    "usuário"
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "há dados pessoais no fluxo",
+      "then": "texto: ",
+      "entity": "aluno",
+      "testable": false
+    },
+    {
+      "id": "BR-02",
+      "when": "há dados pessoais no fluxo",
+      "then": "referencias: ['fluxo_de navegação.png (anexo de restrição, sem texto extraível)']",
+      "entity": "aluno",
+      "testable": false
+    }
+  ],
+  "analysis": "# Análise de Negócio — CareerMatch AI\n\n## 1. Jornada de Negócio (Business Journey)\n\n**Fluxo principal do candidato:**\n\n| Etapa | Descrição | Módulos envolvidos |\n|-------|-----------|-------------------|\n| 1. Onboarding | Cadastro via SSO (Google/Microsoft/LinkedIn/Indeed/GitHub) | — |\n| 2. Importação | Consolidação de currículo, LinkedIn, GitHub, certificações → Perfil Unificado | — |\n| 3. Seleção da vaga | Input via URL (LinkedIn/Indeed/Workday) ou PDF | — |\n| 4. Parsing da vaga | Extração de hard/soft skills, senioridade, keywords ATS | — |\n| 5. Diagnóstico | Cálculo de aderência e gap analysis | M1 (ATS Match Score) |\n| 6. Otimização | Reescrita do currículo em múltiplos formatos | M2 (Resume Optimizer) |\n| 7. Inteligência | Benchmark contra contratados, SWOT, salário | M3, M4, M9 |\n| 8. Planejamento | Roadmap de carreira, coach, cursos | M5, M6, M7 |\n| 9. Preparação | Simulação de entrevistas | M8 |\n| 10. Aplicação | Busca de vagas + decisão automatizada | M10, M11 (Digital Twin) |\n| 11. Acompanhamento | Monitoramento contínuo (Career OS) | M11 |\n\n**Jornada de negócio (empresa):**\n- Aquisição PLG (freemium viral) → Conversão Premium/Executive → Expansão B2B (white-label, licenciamento).\n\n---\n\n## 2. Jobs To Be Done (JTBD)\n\n**Funcionais**\n- JTBD-1: \"Quando aplico para uma vaga, quero saber se meu currículo passa no ATS, para não ser descartado silenciosamente.\"\n- JTBD-2: \"Quando meu currículo tem gaps, quero saber exatamente o que falta, para corrigir antes de aplicar.\"\n- JTBD-3: \"Quando não sei como me comparar aos aprovados, quero um benchmark, para entender minha competitividade real.\"\n- JTBD-4: \"Quando quero evoluir na carreira, quero um plano de X anos, para atingir um cargo-alvo.\"\n- JTBD-5: \"Quando tenho entrevista marcada, quero treinar com feedback, para aumentar minha performance.\"\n- JTBD-6: \"Quando vou negociar salário, quero dados de mercado, para não subvalorizar.\"\n\n**Emocionais**\n- JTBD-7: \"Quero entender por que fui rejeitado, para reduzir frustração e recuperar autoestima.\"\n\n**Sociais**\n- JTBD-8: \"Quero compartilhar meu score/evolução, para demonstrar progresso profissional.\"\n\n**B2B**\n- JTBD-9 (Universidade): \"Quero acompanhar a empregabilidade dos meus alunos, para comprovar valor institucional.\"\n- JTBD-10 (Consultoria RH): \"Quero uma ferramenta white-label, para escalar meu serviço de recolocação.\"\n\n---\n\n## 3. Pain Points\n\n| ID | Pain Point | Ator afetado |\n|----|-----------|--------------|\n| PP-1 | Rejeição sem feedback / motivo desconhecido | Candidato |\n| PP-2 | Currículo não interp",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

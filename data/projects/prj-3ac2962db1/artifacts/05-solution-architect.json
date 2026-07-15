@@ -1,0 +1,157 @@
+{
+  "architecture_style": "camadas (apresentação, aplicação, dados) + eventos assíncronos",
+  "components": [
+    "Frontend SPA",
+    "API Gateway",
+    "Serviço de Aplicação",
+    "Banco de Dados",
+    "Observabilidade",
+    "Fila de Eventos"
+  ],
+  "process_view": [
+    "Entrada",
+    "Ação principal",
+    "Confirmação"
+  ],
+  "tech_stack": {
+    "frontend": "HTML + JS (SPA leve)",
+    "backend": "FastAPI (Python 3.11)",
+    "database": "PostgreSQL",
+    "integration": "REST/JSON",
+    "deploy": "Docker + CI/CD"
+  },
+  "non_functional": [
+    "segurança (auth, menor privilégio)",
+    "escalabilidade horizontal",
+    "observabilidade (logs, métricas, traces)",
+    "custo controlado (FinOps)",
+    "resiliência (retry, circuit breaker)"
+  ],
+  "kpis_traced": [
+    "tempo de ciclo",
+    "taxa de conversão",
+    "custo por transação"
+  ],
+  "applied_frameworks": [
+    "AWS WAF",
+    "AWS WAF ML Lens",
+    "Cloud Patterns",
+    "MLOps",
+    "NIST AI RMF",
+    "SRE"
+  ],
+  "references": [
+    {
+      "source": "AWS Well-Architected Machine Learning Lens",
+      "owner": "Amazon Web Services",
+      "framework": "AWS WAF ML Lens",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html",
+      "locator": "p. 1",
+      "snippet": "A ML Lens estende os pilares do Well-Architected ao ciclo de vida de machine learning: definição do problema de negócio, coleta e preparação de dados, engenharia de features, treino e tuning, avaliaçã",
+      "query": "drivers arquiteturais e quality attributes para CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundia"
+    },
+    {
+      "source": "Practitioners Guide to MLOps (whitepaper)",
+      "owner": "Google Cloud",
+      "framework": "MLOps",
+      "url": "https://services.google.com/fh/files/misc/practitioners_guide_to_mlops_whitepaper.pdf",
+      "locator": "p. 4",
+      "snippet": "ents and\neffective operations are a bottleneck for getting value from AI. Only one in two organizations has moved beyond\npilots and proofs of concept. Moreover, 72% of a cohort of organizations that b",
+      "query": "drivers arquiteturais e quality attributes para CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundia"
+    },
+    {
+      "source": "docs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Os 12 agentes\n\nCada agente é definido em `.claude/agents/` (papel, entradas/saídas, comunicação, memória,\nMCP) e implementado como nó do grafo em `src/factory/orchestration/agents/registry.py`.\n\n| #",
+      "query": "drivers arquiteturais e quality attributes para CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundia"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Spec: Multi-Agent Collaboration\n\n## Objetivo\n\nDefinir como o Solution Architect coordena agentes especialistas sem gerar caos, duplicidade ou recomendações conflitantes.\n\n## Papéis\n\n| Agente | Respo",
+      "query": "drivers arquiteturais e quality attributes para CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundia"
+    },
+    {
+      "source": "AWS Well-Architected Framework",
+      "owner": "Amazon Web Services",
+      "framework": "AWS WAF",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "locator": "p. 1",
+      "snippet": "O AWS Well-Architected Framework organiza a avaliação de uma arquitetura em seis pilares: Excelência Operacional (operar e evoluir cargas com automação e melhoria contínua), Segurança (proteger dados,",
+      "query": "pilares well-architected segurança confiabilidade custo performance"
+    },
+    {
+      "source": "NIST AI Risk Management Framework",
+      "owner": "NIST",
+      "framework": "NIST AI RMF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "locator": "p. 1",
+      "snippet": "O NIST AI RMF organiza a gestão de risco de IA em quatro funções: GOVERN (cultura, papéis, políticas e responsabilização que permeiam as demais), MAP (contextualizar o sistema, seus usos e riscos), ME",
+      "query": "pilares well-architected segurança confiabilidade custo performance"
+    },
+    {
+      "source": "Cloud Design Patterns",
+      "owner": "Microsoft patterns & practices",
+      "framework": "Cloud Patterns",
+      "url": "https://github.com/mspnp/cloud-design-patterns",
+      "locator": "p. 1",
+      "snippet": "Catálogo de padrões de nuvem essenciais para resiliência e integração: Circuit Breaker (interromper chamadas a dependências falhas), Retry com backoff e jitter, Bulkhead (isolar recursos para conter f",
+      "query": "padrões de resiliência circuit breaker retry escalabilidade"
+    },
+    {
+      "source": "NIST AI Risk Management Framework (AI RMF 1.0)",
+      "owner": "NIST (U.S. Dept. of Commerce)",
+      "framework": "NIST AI RMF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "locator": "p. 27–29",
+      "snippet": "response plan is executed once initiated\nfrom the incident response process NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024 23\no RC.RP-02: Recovery actions are selected, scop",
+      "query": "padrões de resiliência circuit breaker retry escalabilidade"
+    },
+    {
+      "source": "Google SRE — SLIs, SLOs e Error Budgets",
+      "owner": "Google",
+      "framework": "SRE",
+      "url": "https://sre.google/books/",
+      "locator": "p. 1",
+      "snippet": "SRE trata confiabilidade como uma feature governada por dados. Define SLIs (indicadores de nível de serviço: latência, disponibilidade, taxa de erro, throughput, frescor), SLOs (metas sobre esses indi",
+      "query": "SLO error budget observabilidade operação"
+    },
+    {
+      "source": "Practitioners Guide to MLOps (whitepaper)",
+      "owner": "Google Cloud",
+      "framework": "MLOps",
+      "url": "https://services.google.com/fh/files/misc/practitioners_guide_to_mlops_whitepaper.pdf",
+      "locator": "p. 27–28",
+      "snippet": "skews,\nFigure 11. The continuous monitoring process 28\nand compares the computed statistics to baseline statistics to\nidentify distribution skews. 4. If the true labels (ground truth) for the serving",
+      "query": "gestão de risco de IA confiável MLOps monitoramento drift"
+    },
+    {
+      "source": "Practitioners Guide to MLOps (whitepaper)",
+      "owner": "Google Cloud",
+      "framework": "MLOps",
+      "url": "https://services.google.com/fh/files/misc/practitioners_guide_to_mlops_whitepaper.pdf",
+      "locator": "p. 26–28",
+      "snippet": "ads stored\nin the serving logs store\n• Feature attributions of the\npredictions\nCore MLOps capabilities:\n• Dataset & feature repository\n• Model serving 27\nto deviate from the properties data that was u",
+      "query": "gestão de risco de IA confiável MLOps monitoramento drift"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-001",
+      "title": "Arquitetura em camadas com API FastAPI e Postgres para o MVP",
+      "status": "aceito",
+      "context": "Solução local/híbrida, offline-first, equipe enxuta e time-to-market curto.",
+      "decision": "HTML + JS (SPA leve) + FastAPI (Python 3.11) + PostgreSQL, integração REST/JSON, deploy em Docker.",
+      "consequences": "Simplicidade operacional e portabilidade; escala vertical primeiro, com caminho para eventos/serviços quando a volumetria exigir."
+    }
+  ],
+  "analysis": "# Arquitetura Corporativa — Solução End-to-End\n\n> Escopo baseado na jornada (telas: Entrada → Ação principal → Confirmação) e KPIs (tempo de ciclo, taxa de conversão, custo por transação). Fundamentação nos frameworks recuperados.\n\n---\n\n## 1. Visão por Camadas (TOGAF ADM — Business/Data/Application/Technology)\n\nAdoto a estratificação do **TOGAF** para separar preocupações e garantir rastreabilidade da estratégia à tecnologia.\n\n### 1.1 Arquitetura de Negócio (Processos)\nMapeamento direto das telas da jornada para capacidades:\n\n| Etapa da jornada | Capacidade de negócio | KPI associado |\n|---|---|---|\n| Entrada | Captura/validação de dados de entrada | tempo de ciclo |\n| Ação principal | Processamento/decisão transacional | taxa de conversão |\n| Confirmação | Efetivação e notificação | custo por transação |\n\nProcesso modelado como fluxo orquestrado com pontos de medição em cada transição (instrumentação para os 3 KPIs).\n\n### 1.2 Arquitetura de Dados\n- **Dados transacionais**: entidade `Transação` (estado: iniciada → processada → confirmada), auditável.\n- **Dados de evento**: stream de eventos por transição para cálculo de KPIs (tempo de ciclo = timestamp confirmação − entrada).\n- **Governança de dados de IA** (se houver componente ML): versionamento de datasets, lineage e feature store, conforme **MLOps Practitioners Guide** (reprodutibilidade e automação como saída de valor de IA) e **NIST AI RMF** função MAP/MEASURE.\n\n### 1.3 Arquitetura de Aplicação (C4 — nível Contêiner)\n```\n[SPA Web/Mobile] → [API Gateway] → [Serviço de Jornada (orquestrador)]\n                                        ├── [Serviço de Validação]\n                                        ├── [Serviço de Processamento]\n                                        ├── [Serviço de Notificação]\n                                        └── [Serviço de Métricas/KPI]\n                                        (opc.) [Serviço de Inferência ML]\n```\nNotação **C4** (Contexto→Contêiner→Componente) para comunicar decisões em níveis progressivos de detalhe.\n\n### 1.4 Arquitetura Tecnológica (Stack proposta)\n| Camada | Tecnologia | Justificativa |\n|---|---|---|\n| Frontend | React/Next.js (SPA) | 3 telas com estados claros |\n| API | API Gateway + REST/gRPC | contrato explícito, versionável |\n| Backend | Microsserviços (containers/K8s) | escalabilidade por pilar de Performance |\n| Mensageria | Kafka/SQS | eventos de KPI desacoplados |\n| Dados | PostgreSQL (transacional) + Data Lake (analytics) | separação OLTP/OLAP |\n| ML (opc.) | Pipeline MLOps (registry, CI/CD de modelos) | AWS WAF ML Lens |\n| Observabilidade | OpenTelemetry + Prometheus/Grafana | SRE |\n\n---\n\n## 2. Fundamentação por Pilares (AWS Well-Architected — 6 pilares)\n\nConforme **AWS WAF** (seis pilares):\n\n1. **Excelência Operacional**: automação de deploy e",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

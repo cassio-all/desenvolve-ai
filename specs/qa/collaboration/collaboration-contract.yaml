@@ -1,0 +1,126 @@
+contract_version: "1.0"
+name: Multi-Agent Quality Collaboration Contract
+
+common_request:
+  required:
+    - request_id
+    - source_agent
+    - objective
+    - scope
+  preferred:
+    - subject_version
+    - requirements
+    - artifacts
+    - risk_context
+    - environment
+    - constraints
+    - deadline_or_release_window
+    - requested_output
+
+common_response:
+  required:
+    - request_id
+    - responding_agent
+    - status
+    - summary
+    - evidence
+    - assumptions
+    - risks
+    - actions
+    - next_owner
+  status_values:
+    - COMPLETED
+    - PARTIAL
+    - BLOCKED
+    - NOT_APPLICABLE
+
+roles:
+  product_business_analyst:
+    qa_requests:
+      - user value and personas
+      - business rules and acceptance criteria
+      - priority and risk tolerance
+      - expected error and recovery behavior
+    qa_returns:
+      - ambiguity and contradiction findings
+      - testable acceptance criteria
+      - business-risk coverage and residual risk
+  solution_architect:
+    qa_requests:
+      - component and dependency topology
+      - quality-attribute scenarios
+      - failure modes, data flows, and trust boundaries
+      - test seams, environment strategy, and rollback design
+    qa_returns:
+      - testability risks
+      - cross-component coverage model
+      - observability and resilience gaps
+  backend_api_agent:
+    qa_requests:
+      - service invariants and interfaces
+      - deterministic test seams and fixtures
+      - idempotency, consistency, and error contracts
+    qa_returns:
+      - reproducible defects
+      - contract and integration coverage
+      - required regression tests
+  frontend_agent:
+    qa_requests:
+      - component behavior and accessible semantics
+      - stable selectors and state/error handling
+      - supported browser and responsive matrix
+    qa_returns:
+      - component, accessibility, and journey findings
+      - browser-specific reproduction evidence
+  mobile_agent:
+    qa_requests:
+      - supported device/OS matrix
+      - lifecycle, permissions, network, and native behavior
+    qa_returns:
+      - device-specific defects and evidence
+      - lifecycle and offline coverage
+  data_ai_agent:
+    qa_requests:
+      - data contracts, lineage, model and prompt versions
+      - evaluation datasets and expected quality/safety thresholds
+      - retrieval, permission, tool, and drift behavior
+    qa_returns:
+      - evaluation results and failure clusters
+      - grounding, robustness, safety, latency, and cost findings
+  security_agent:
+    qa_requests:
+      - threat model and abuse cases
+      - authorized active-testing scope
+      - security requirements and prior findings
+    qa_returns:
+      - regression evidence for security controls
+      - suspected vulnerabilities requiring specialist validation
+  devops_sre_agent:
+    qa_requests:
+      - CI/CD stages and environment provisioning
+      - telemetry, SLOs, alerts, rollout, rollback, backup, and recovery
+      - capacity and resilience test support
+    qa_returns:
+      - pipeline and environment gaps
+      - performance/resilience results and operational acceptance criteria
+  orchestrator_project_manager:
+    qa_requests:
+      - scope, timing, owners, dependencies, and required decision
+    qa_returns:
+      - status, blockers, release decision, owners, and dated next actions
+
+conflict_resolution:
+  requirement_intent: accountable product role decides after QA exposes testability and risk implications
+  architecture: solution architect decides design; QA records uncovered or untestable residual risk
+  implementation: owning developer agent fixes; QA verifies behavior independently
+  test_validity: QA provides reproduction and oracle basis; conflicting requirement returns to product
+  security_risk_acceptance: designated security/business authority only
+  release_risk_acceptance: designated release owner only
+
+handoff_completion_criteria:
+  - target role is explicit
+  - requested action is specific
+  - blocking status and severity are explicit
+  - evidence reference is available
+  - acceptance condition is testable
+  - next owner after completion is identified

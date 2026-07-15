@@ -1,0 +1,124 @@
+{
+  "catalog": {
+    "project_id": "prj-seed-unit",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "usuario",
+      "item",
+      "transacao"
+    ],
+    "records_per_entity": 3,
+    "total_records": 9
+  },
+  "data": {
+    "usuario": [
+      {
+        "id": 1,
+        "codigo": "USU-8814",
+        "nome": "Ana Usuario",
+        "status": "concluido",
+        "valor": 68.14,
+        "descricao": "Registro sintético de usuario #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-seed-unit",
+        "email": "ana.usuario1@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 2,
+        "codigo": "USU-1789",
+        "nome": "Bruno Usuario",
+        "status": "pendente",
+        "valor": 387.89,
+        "descricao": "Registro sintético de usuario #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-seed-unit",
+        "email": "bruno.usuario2@exemplo.local",
+        "papel": "operador"
+      },
+      {
+        "id": 3,
+        "codigo": "USU-7473",
+        "nome": "Carla Usuario",
+        "status": "pendente",
+        "valor": 284.73,
+        "descricao": "Registro sintético de usuario #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-seed-unit",
+        "email": "carla.usuario3@exemplo.local",
+        "papel": "operador"
+      }
+    ],
+    "item": [
+      {
+        "id": 1,
+        "codigo": "ITE-7592",
+        "nome": "Ana Item",
+        "status": "ativo",
+        "valor": 405.92,
+        "descricao": "Registro sintético de item #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-seed-unit"
+      },
+      {
+        "id": 2,
+        "codigo": "ITE-6310",
+        "nome": "Bruno Item",
+        "status": "concluido",
+        "valor": 313.1,
+        "descricao": "Registro sintético de item #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-seed-unit"
+      },
+      {
+        "id": 3,
+        "codigo": "ITE-9410",
+        "nome": "Carla Item",
+        "status": "concluido",
+        "valor": 214.1,
+        "descricao": "Registro sintético de item #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-seed-unit"
+      }
+    ],
+    "transacao": [
+      {
+        "id": 1,
+        "codigo": "TRA-5734",
+        "nome": "Ana Transacao",
+        "status": "concluido",
+        "valor": 177.34,
+        "descricao": "Registro sintético de transacao #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-seed-unit",
+        "referencia": "REF-66734",
+        "prioridade": "baixa"
+      },
+      {
+        "id": 2,
+        "codigo": "TRA-5952",
+        "nome": "Bruno Transacao",
+        "status": "ativo",
+        "valor": 99.52,
+        "descricao": "Registro sintético de transacao #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-seed-unit",
+        "referencia": "REF-08952",
+        "prioridade": "alta"
+      },
+      {
+        "id": 3,
+        "codigo": "TRA-7598",
+        "nome": "Carla Transacao",
+        "status": "concluido",
+        "valor": 505.98,
+        "descricao": "Registro sintético de transacao #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-seed-unit",
+        "referencia": "REF-49598",
+        "prioridade": "media"
+      }
+    ]
+  }
+}

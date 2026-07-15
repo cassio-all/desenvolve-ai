@@ -1,0 +1,28 @@
+id: SEC-1001
+title: Release workflow grants write permissions to untrusted pull-request code
+status: OPEN
+severity: CRITICAL
+confidence: CONFIRMED
+category: CI_CD_TRUST_BOUNDARY
+cwe: [CWE-250]
+standards: [NIST_SSDF, SLSA_BUILD]
+asset:
+  name: release-workflow
+  environment: CI
+  path: .github/workflows/release.yml
+evidence:
+  - type: FILE
+    reference: .github/workflows/release.yml:1-80
+    summary: Pull-request-controlled code executes in a job with release authority.
+failure_mode: External contribution can modify executed build logic and obtain release authority.
+attack_path: A malicious pull request changes a script invoked by a credentialed release job.
+impact: 5
+likelihood: 4
+exposure: 5
+reachability: CONFIRMED
+compensating_controls: []
+recommendation: Separate untrusted validation from trusted release, use reviewed source and workload identity, and pin external actions.
+verification: Forked pull requests cannot access release authority; trusted releases use reviewed immutable commits and signed provenance.
+owner: sre-platform
+due_condition: Before next production release
+residual_risk: None accepted

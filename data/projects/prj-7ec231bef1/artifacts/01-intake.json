@@ -1,0 +1,486 @@
+{
+  "suggested_name": "Business case incompleto",
+  "is_business_case": false,
+  "navigability_ok": false,
+  "auto_cutoff": true,
+  "user_approved": true,
+  "cutoff": 80,
+  "value_score": 42.0,
+  "clarity_score": 44.0,
+  "business_case_evaluation": {
+    "total": 42.0,
+    "classification": "Insuficiente",
+    "approved": false,
+    "criteria": [
+      {
+        "id": "clareza_problema",
+        "name": "Clareza do problema ou oportunidade",
+        "weight": 10,
+        "what": "O problema é real, relevante, mensurável e prioritário? Há dor e urgência?",
+        "score": 60,
+        "weighted": 6.0,
+        "signals_found": [
+          "problema"
+        ],
+        "signals_missing": [
+          "impacto",
+          "mensuráv"
+        ],
+        "reason": "Pontuação 60/100. Sinais presentes: problema. Ausentes: impacto, mensuráv. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "alinhamento_estrategico",
+        "name": "Alinhamento estratégico",
+        "weight": 12,
+        "what": "Conectado a objetivos estratégicos, OKRs, crescimento, eficiência, risco?",
+        "score": 40,
+        "weighted": 4.8,
+        "signals_found": [],
+        "signals_missing": [
+          "estratégi",
+          "crescimento",
+          "risco"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: estratégi, crescimento, risco. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "proposta_valor",
+        "name": "Proposta de valor",
+        "weight": 12,
+        "what": "Resolve uma dor importante? Valor claro e diferenciado frente a alternativas?",
+        "score": 40,
+        "weighted": 4.8,
+        "signals_found": [],
+        "signals_missing": [
+          "valor",
+          "diferenc",
+          "cliente"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: valor, diferenc, cliente. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "beneficios_quantificados",
+        "name": "Benefícios quantificados",
+        "weight": 15,
+        "what": "Ganhos objetivos: receita, redução de custo, produtividade, NPS, tempo, qualidade.",
+        "score": 40,
+        "weighted": 6.0,
+        "signals_found": [],
+        "signals_missing": [
+          "redução de custo",
+          "receita",
+          "%"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: redução de custo, receita, %. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "atratividade_financeira",
+        "name": "Atratividade financeira",
+        "weight": 18,
+        "what": "ROI, NPV/VPL, IRR/TIR, payback, margem, cash flow, CAPEX, OPEX, TCO, sensibilidade.",
+        "score": 40,
+        "weighted": 7.2,
+        "signals_found": [],
+        "signals_missing": [
+          "roi",
+          "npv",
+          "capex"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: roi, npv, capex. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "viabilidade_op_tec",
+        "name": "Viabilidade operacional e tecnológica",
+        "weight": 10,
+        "what": "Implementável com recursos, tecnologia, dados, processos e capacidades disponíveis?",
+        "score": 40,
+        "weighted": 4.0,
+        "signals_found": [],
+        "signals_missing": [
+          "tecnologia",
+          "processo",
+          "dependênc"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: tecnologia, processo, dependênc. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "riscos_mitigadores",
+        "name": "Riscos e mitigadores",
+        "weight": 10,
+        "what": "Riscos financeiros, regulatórios, técnicos, segurança, dados, adoção — e mitigação?",
+        "score": 40,
+        "weighted": 4.0,
+        "signals_found": [],
+        "signals_missing": [
+          "risco",
+          "mitig",
+          "jurídic"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: risco, mitig, jurídic. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "plano_execucao",
+        "name": "Plano de execução / roadmap",
+        "weight": 8,
+        "what": "Fases, milestones, owners, governança, cronograma, orçamento, critérios de sucesso?",
+        "score": 40,
+        "weighted": 3.2,
+        "signals_found": [],
+        "signals_missing": [
+          "fase",
+          "owner",
+          "indicador"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: fase, owner, indicador. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "evidencias_premissas",
+        "name": "Evidências e qualidade das premissas",
+        "weight": 5,
+        "what": "Baseado em dados, benchmarks, piloto, PoC, entrevistas? Premissas transparentes?",
+        "score": 40,
+        "weighted": 2.0,
+        "signals_found": [],
+        "signals_missing": [
+          "dado",
+          "entrevista",
+          "transparent"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: dado, entrevista, transparent. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      }
+    ]
+  },
+  "navigability_evaluation": {
+    "total": 44.0,
+    "classification": "Ideia insuficiente; precisa redesenhar problema, usuário e jornada",
+    "approved": false,
+    "criteria": [
+      {
+        "id": "clareza_objetivo",
+        "name": "Clareza do objetivo do produto",
+        "weight": 15,
+        "what": "Dá para entender qual problema resolve e a ação principal do usuário?",
+        "score": 60,
+        "weighted": 9.0,
+        "signals_found": [
+          "problema"
+        ],
+        "signals_missing": [
+          "produto",
+          "tem_navegacao"
+        ],
+        "reason": "Pontuação 60/100. Sinais presentes: problema. Ausentes: produto, tem_navegacao. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-ux",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "clareza_usuario",
+        "name": "Clareza do usuário-alvo",
+        "weight": 10,
+        "what": "Está claro quem vai usar: cliente, operador, gestor, admin, paciente, aluno?",
+        "score": 40,
+        "weighted": 4.0,
+        "signals_found": [],
+        "signals_missing": [
+          "usuário",
+          "operador",
+          "público"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: usuário, operador, público. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-ux",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "jornada_principal",
+        "name": "Jornada principal do usuário",
+        "weight": 20,
+        "what": "Começo, meio e fim: entrar → escolher → preencher → confirmar → acompanhar?",
+        "score": 40,
+        "weighted": 8.0,
+        "signals_found": [],
+        "signals_missing": [
+          "tem_navegacao",
+          "escolh",
+          "confirm"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: tem_navegacao, escolh, confirm. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-ux",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "navegacao_telas",
+        "name": "Navegação entre telas",
+        "weight": 15,
+        "what": "Dá para entender como o usuário vai de uma tela a outra? Menus, botões, voltar?",
+        "score": 40,
+        "weighted": 6.0,
+        "signals_found": [],
+        "signals_missing": [
+          "menu",
+          "tela",
+          "tem_navegacao"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: menu, tela, tem_navegacao. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-ux",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "simplicidade_foco",
+        "name": "Simplicidade e foco",
+        "weight": 10,
+        "what": "Evita excesso de telas e opções? O usuário entende rápido o que fazer?",
+        "score": 40,
+        "weighted": 4.0,
+        "signals_found": [],
+        "signals_missing": [
+          "simples",
+          "rápid",
+          "poucas telas"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: simples, rápid, poucas telas. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-ux",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "viabilidade_mvp",
+        "name": "Viabilidade técnica para MVP",
+        "weight": 15,
+        "what": "Construível numa primeira versão sem complexidade excessiva? Separa MVP de futuro?",
+        "score": 40,
+        "weighted": 6.0,
+        "signals_found": [],
+        "signals_missing": [
+          "mvp",
+          "sem complexidade",
+          "futur"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: mvp, sem complexidade, futur. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-ux",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "dados_necessarios",
+        "name": "Informações e dados necessários",
+        "weight": 5,
+        "what": "Está claro quais dados aparecem/são preenchidos? Nome, status, preço, documento?",
+        "score": 60,
+        "weighted": 3.0,
+        "signals_found": [
+          "tem_dados"
+        ],
+        "signals_missing": [
+          "nome",
+          "preench"
+        ],
+        "reason": "Pontuação 60/100. Sinais presentes: tem_dados. Ausentes: nome, preench. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-ux",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "tratamento_erros",
+        "name": "Tratamento de erros e exceções",
+        "weight": 5,
+        "what": "Considera erro, campo incompleto, usuário sem acesso, pagamento recusado?",
+        "score": 40,
+        "weighted": 2.0,
+        "signals_found": [],
+        "signals_missing": [
+          "erro",
+          "campo incompleto",
+          "validaç"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: erro, campo incompleto, validaç. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-ux",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      },
+      {
+        "id": "valor_metrica",
+        "name": "Valor de negócio e métrica de sucesso",
+        "weight": 5,
+        "what": "Está claro como saber se o produto funcionou? Conversão, tempo, satisfação?",
+        "score": 40,
+        "weighted": 2.0,
+        "signals_found": [],
+        "signals_missing": [
+          "conversão",
+          "tempo economizado",
+          "sucesso"
+        ],
+        "reason": "Pontuação 40/100. Sinais presentes: nenhum. Ausentes: conversão, tempo economizado, sucesso. Referência: (sem referência no RAG — semeie a base de conhecimento).",
+        "reference": {
+          "source": "(sem referência no RAG — semeie a base de conhecimento)",
+          "author": "",
+          "locator": "",
+          "collection": "kb-01-intake-ux",
+          "doc_id": "",
+          "snippet": ""
+        },
+        "persisted": false
+      }
+    ]
+  },
+  "decision": "approved",
+  "gaps": [
+    "[BC] Alinhamento estratégico (40)",
+    "[BC] Proposta de valor (40)",
+    "[BC] Benefícios quantificados (40)",
+    "[BC] Atratividade financeira (40)",
+    "[BC] Viabilidade operacional e tecnológica (40)",
+    "[BC] Riscos e mitigadores (40)",
+    "[BC] Plano de execução / roadmap (40)",
+    "[BC] Evidências e qualidade das premissas (40)",
+    "[UX] Clareza do usuário-alvo (40)",
+    "[UX] Jornada principal do usuário (40)",
+    "[UX] Navegação entre telas (40)",
+    "[UX] Simplicidade e foco (40)",
+    "[UX] Viabilidade técnica para MVP (40)",
+    "[UX] Tratamento de erros e exceções (40)",
+    "[UX] Valor de negócio e métrica de sucesso (40)"
+  ],
+  "extracted": {
+    "objetivo": "Portal de Reembolsos. Problema: colaboradores perdem horas com planilhas manuais e há retrabalho no financeiro ao aprovar despesas dos times.",
+    "resumo": "Portal de Reembolsos. Problema: colaboradores perdem horas com planilhas manuais e há retrabalho no financeiro ao aprovar despesas dos times.",
+    "palavras": 20
+  },
+  "fingerprint": "bc-5b115c1058ac4116",
+  "analysis": "[simulado:llama-3.1-70b-instruct] Análise concluída. Foco: Você é o agente de Intake. Já pontuei objetivamente dois scorecards: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "llama-3.1-70b-instruct",
+  "route_status": "ok"
+}

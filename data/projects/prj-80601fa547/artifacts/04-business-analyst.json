@@ -1,0 +1,40 @@
+{
+  "jobs_to_be_done": [
+    "Quando preciso lidar com reembolso, quero um fluxo digital claro, para concluir rápido e sem retrabalho."
+  ],
+  "pain_points": [
+    "Problema, dor, impacto e urgencia no reembolso."
+  ],
+  "kpis": [
+    "Estrategia, OKR, crescimento, eficiencia, risco, vantagem competitiva, valor, resolve, sol"
+  ],
+  "actors": [
+    "cliente"
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "um reembolso é criado",
+      "then": "o valor deve ser maior que zero",
+      "entity": "reembolso",
+      "testable": true
+    },
+    {
+      "id": "BR-02",
+      "when": "há dados pessoais no fluxo",
+      "then": "texto: ",
+      "entity": "reembolso",
+      "testable": false
+    },
+    {
+      "id": "BR-03",
+      "when": "há dados pessoais no fluxo",
+      "then": "referencias: []",
+      "entity": "reembolso",
+      "testable": false
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Extraia jornada de negócio, Jobs To Be Done, pain points, atores e regras de negócio testáveis (quando X então Y) deste business case: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

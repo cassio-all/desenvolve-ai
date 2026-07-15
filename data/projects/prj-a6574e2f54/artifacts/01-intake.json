@@ -1,0 +1,21 @@
+{
+  "suggested_name": "Business case incompleto",
+  "is_business_case": false,
+  "value_score": 6,
+  "clarity_score": 40,
+  "has_additional_specs": true,
+  "decision": "needs_more_info",
+  "gaps": [
+    "business case pouco desenvolvido (valor não evidente)",
+    "especificação de navegação/usabilidade ausente",
+    "exemplos de interface ausentes"
+  ],
+  "extracted": {
+    "objetivo": "Fazer um app.",
+    "resumo": "Fazer um app.",
+    "palavras": 3
+  },
+  "analysis": "[simulado:llama-3.1-70b-instruct] Análise concluída. Foco: Avalie a demanda a seguir. Diga se é um BUSINESS CASE válido, sugira um NOME curto para o projeto e avalie: (a) valor de negócio real, (b) clareza de navegação/UX, (c) presença de especificações adicionais. Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "llama-3.1-70b-instruct",
+  "route_status": "ok"
+}

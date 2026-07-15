@@ -1,0 +1,38 @@
+version: "1.0.0"
+principles:
+  - allowlist_servers_and_tools
+  - read_only_by_default
+  - short_lived_identity
+  - no_tokens_in_configuration
+  - separate_production_and_non_production
+  - log_security_relevant_tool_calls
+  - sanitize_external_data
+  - require_human_confirmation_for_high_impact_writes
+
+recommended_capabilities:
+  - source_control_read_and_pull_request_metadata
+  - ci_cd_run_and_artifact_metadata
+  - vulnerability_management
+  - cloud_inventory_read_only
+  - kubernetes_inventory_read_only
+  - evidence_store
+  - issue_tracker
+  - architecture_repository
+
+default_access:
+  read_only:
+    - source_control
+    - ci_cd_metadata
+    - evidence_store
+    - vulnerability_management
+  conditional_write:
+    - create_issue
+    - comment_on_pull_request
+    - upload_sanitized_evidence
+  prohibited:
+    - merge_pull_request
+    - modify_branch_protection
+    - read_or_rotate_secrets
+    - change_cloud_iam
+    - deploy_to_production
+    - delete_resources

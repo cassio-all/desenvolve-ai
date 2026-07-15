@@ -1,0 +1,179 @@
+{
+  "catalog": {
+    "project_id": "prj-e15d3e3cf0",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "nome",
+      "statu"
+    ],
+    "records_per_entity": 8,
+    "total_records": 16
+  },
+  "data": {
+    "nome": [
+      {
+        "id": 1,
+        "codigo": "NOM-1177",
+        "nome": "Ana Nome",
+        "status": "pendente",
+        "valor": 281.77,
+        "descricao": "Registro sintético de nome #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 2,
+        "codigo": "NOM-6568",
+        "nome": "Bruno Nome",
+        "status": "ativo",
+        "valor": 85.68,
+        "descricao": "Registro sintético de nome #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 3,
+        "codigo": "NOM-8227",
+        "nome": "Carla Nome",
+        "status": "cancelado",
+        "valor": 182.27,
+        "descricao": "Registro sintético de nome #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 4,
+        "codigo": "NOM-8661",
+        "nome": "Diego Nome",
+        "status": "pendente",
+        "valor": 276.61,
+        "descricao": "Registro sintético de nome #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 5,
+        "codigo": "NOM-8209",
+        "nome": "Elena Nome",
+        "status": "pendente",
+        "valor": 392.09,
+        "descricao": "Registro sintético de nome #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 6,
+        "codigo": "NOM-2244",
+        "nome": "Fábio Nome",
+        "status": "ativo",
+        "valor": 122.44,
+        "descricao": "Registro sintético de nome #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 7,
+        "codigo": "NOM-2669",
+        "nome": "Gisele Nome",
+        "status": "pendente",
+        "valor": 336.69,
+        "descricao": "Registro sintético de nome #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 8,
+        "codigo": "NOM-8828",
+        "nome": "Hugo Nome",
+        "status": "ativo",
+        "valor": 198.28,
+        "descricao": "Registro sintético de nome #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      }
+    ],
+    "statu": [
+      {
+        "id": 1,
+        "codigo": "STA-4321",
+        "nome": "Ana Statu",
+        "status": "pendente",
+        "valor": 293.21,
+        "descricao": "Registro sintético de statu #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 2,
+        "codigo": "STA-6653",
+        "nome": "Bruno Statu",
+        "status": "pendente",
+        "valor": 186.53,
+        "descricao": "Registro sintético de statu #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 3,
+        "codigo": "STA-6659",
+        "nome": "Carla Statu",
+        "status": "cancelado",
+        "valor": 206.59,
+        "descricao": "Registro sintético de statu #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 4,
+        "codigo": "STA-9569",
+        "nome": "Diego Statu",
+        "status": "pendente",
+        "valor": 345.69,
+        "descricao": "Registro sintético de statu #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 5,
+        "codigo": "STA-4401",
+        "nome": "Elena Statu",
+        "status": "pendente",
+        "valor": 124.01,
+        "descricao": "Registro sintético de statu #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 6,
+        "codigo": "STA-2391",
+        "nome": "Fábio Statu",
+        "status": "cancelado",
+        "valor": 303.91,
+        "descricao": "Registro sintético de statu #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 7,
+        "codigo": "STA-3629",
+        "nome": "Gisele Statu",
+        "status": "pendente",
+        "valor": 156.29,
+        "descricao": "Registro sintético de statu #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      },
+      {
+        "id": 8,
+        "codigo": "STA-8020",
+        "nome": "Hugo Statu",
+        "status": "ativo",
+        "valor": 430.2,
+        "descricao": "Registro sintético de statu #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-e15d3e3cf0"
+      }
+    ]
+  }
+}

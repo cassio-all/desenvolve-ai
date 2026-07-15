@@ -1,0 +1,77 @@
+version: "2026.07"
+references:
+  nist_ssdf: "1.1 adopted baseline; monitor 1.2 organizational adoption"
+  owasp_asvs: "5.0.0"
+  owasp_samm: "2.x"
+  owasp_masvs: "current stable"
+  slsa: "1.2"
+  cyclonedx: "1.7"
+  spdx: "3.0.1"
+
+domains:
+  governance:
+    - roles_and_ownership
+    - security_requirements
+    - threat_modeling
+    - secure_design_review
+    - risk_acceptance
+    - training_and_secure_patterns
+  source:
+    - authenticated_source_control
+    - protected_branches
+    - reviewed_changes
+    - secret_detection
+    - least_privilege_access
+  dependencies:
+    - approved_sources
+    - lockfiles_and_pinning
+    - dependency_review
+    - vulnerability_and_license_monitoring
+    - component_inventory
+  build:
+    - isolated_trusted_builder
+    - ephemeral_credentials
+    - pinned_inputs
+    - sbom
+    - provenance
+    - signing
+    - evidence_retention
+  application:
+    - authentication
+    - authorization
+    - validation_and_encoding
+    - session_management
+    - cryptography_and_keys
+    - secure_errors_and_logging
+    - abuse_case_tests
+    - privacy_controls
+  infrastructure:
+    - policy_as_code
+    - identity_least_privilege
+    - network_segmentation
+    - encryption
+    - audit_logging
+    - backup_and_recovery
+    - drift_detection
+  runtime:
+    - verified_artifact_admission
+    - workload_identity
+    - secret_delivery
+    - runtime_policy
+    - telemetry_and_alerting
+    - containment_and_recovery
+  mobile:
+    - signing_key_protection
+    - secure_storage
+    - permission_minimization
+    - transport_security
+    - link_and_ipc_validation
+    - sdk_governance
+  ai_agentic:
+    - model_and_dataset_provenance
+    - tool_permission_boundaries
+    - prompt_and_output_data_handling
+    - indirect_prompt_injection_controls
+    - confirmation_for_high_impact_actions
+    - model_dependency_inventory
+    - evaluation_and_monitoring

@@ -1,0 +1,37 @@
+{
+  "architecture_style": "camadas (apresentação, aplicação, dados)",
+  "components": [
+    "Frontend SPA",
+    "API Gateway",
+    "Serviço de Aplicação",
+    "Banco de Dados",
+    "Observabilidade"
+  ],
+  "process_view": [
+    "Login e acesso",
+    "Escolher, selecionar e preencher formulário",
+    "Confirmar e acompanhar status",
+    "Menu, botão, voltar e próximo entre telas e páginas com navegação. Produto/app/plataforma simples, com foco, MVP mínimo, intuitivo, claro e rápido. MVP viável na primeira versão com escopo"
+  ],
+  "tech_stack": {
+    "frontend": "HTML + JS (SPA leve)",
+    "backend": "FastAPI (Python 3.11)",
+    "database": "PostgreSQL",
+    "integration": "REST/JSON",
+    "deploy": "Docker + CI/CD"
+  },
+  "non_functional": [
+    "segurança (auth)",
+    "escalabilidade horizontal",
+    "observabilidade",
+    "custo controlado"
+  ],
+  "kpis_traced": [
+    "tempo de ciclo",
+    "taxa de conversão",
+    "custo por transação"
+  ],
+  "analysis": "# Arquitetura Corporativa\n\nPara estruturar uma resposta útil e coerente, preciso alinhar o contexto. Como a jornada e as regras de negócio não vieram anexadas nesta thread, vou apresentar:\n\n1. **O framework de arquitetura que aplico** (para você validar a abordagem)\n2. **Um modelo de referência** que você pode calibrar assim que compartilhar os artefatos de discovery\n\n---\n\n## 1. Insumos necessários para fechar a arquitetura\n\nAntes de detalhar as 4 camadas, confirme comigo:\n\n| Insumo | Por que é crítico |\n|--------|-------------------|\n| Mapa da jornada (etapas, atores, pontos de dor) | Define fronteiras dos processos e capabilities |\n| Regras de negócio (invariantes, cálculos, políticas) | Determinam onde ficam os domínios e a complexidade lógica |\n| Volumetria e SLAs (usuários, TPS, latência, disponibilidade) | Dirigem decisões de escala e consistência |\n| Restrições (compliance, legado, budget, skills do time) | Limitam a stack e o padrão de integração |\n\n---\n\n## 2. Camada de Processos (Business Architecture)\n\n- **Macroprocessos** derivados da jornada, com donos (RACI) e KPIs.\n- Decomposição em **capabilities de negócio** (não em telas), mapeadas para domínios.\n- Modelagem **BPMN** para processos com fluxo/aprovação; **Event Storming** para descobrir agregados e eventos de domínio.\n\n> Regra prática: cada capability vira candidata a um **bounded context**.\n\n## 3. Camada de Dados (Information Architecture)\n\n- **Modelo conceitual/canônico** com entidades e ownership por domínio (cada dado tem um único dono).\n- **Padrão de persistência por contexto**: OLTP transacional vs. read models.\n- **Estratégia analítica**: CDC → Data Lake/Lakehouse → camadas bronze/silver/gold.\n- **Governança**: catálogo, classificação (LGPD/PII), políticas de retenção e mascaramento.\n\n## 4. Camada de Aplicações (Application Architecture)\n\n- Estilo arquitetural conforme complexidade:\n  - **Monólito modular** para domínio ainda instável / time pequeno.\n  - **Microsserviços por bounded context** quando há necessidade real de escala/deploy independente.\n- **Integração**: API-first (REST/GraphQL síncrono) + **mensageria/eventos** (assíncrono) para desacoplar.\n- Padrões: **API Gateway/BFF**, **Saga** para transações distribuídas, **Outbox** para consistência eventual, **CQRS** onde leitura/escrita divergem.\n\n## 5. Stack de Referência (ajustável)\n\n| Camada | Opções |\n|--------|--------|\n| Frontend | React/Next.js, Angular; mobile React Native/Flutter |\n| Backend | Java/Spring Boot, .NET, Node/NestJS, Go |\n| Dados | PostgreSQL (OLTP), Redis (cache), Kafka/RabbitMQ (eventos), Elasticsearch (busca) |\n| Analytics | Databricks/BigQuery/Snowflake |\n| Infra | Kubernetes, containers, IaC (Terraform) |\n| Observabilidade | OpenTelemetry, Prometheus/Grafana, ELK |\n| Segurança | OAuth2/",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

@@ -1,0 +1,28 @@
+{
+  "jobs_to_be_done": [
+    "Quando preciso executar o processo, quero uma ferramenta simples e clara, para concluir com rapidez e sem retrabalho."
+  ],
+  "pain_points": [
+    "processo manual",
+    "falta de visibilidade",
+    "retrabalho"
+  ],
+  "business_rules": [
+    [
+      "texto",
+      ""
+    ],
+    [
+      "referencias",
+      []
+    ]
+  ],
+  "kpis": [
+    "tempo de ciclo",
+    "taxa de conversão",
+    "custo por transação"
+  ],
+  "analysis": "# Análise de Negócio — Portal de Reembolsos\n\n## 1. Jornada de Negócio (As-Is → To-Be)\n\n**Estado Atual (As-Is)**\n1. Colaborador acumula comprovantes de despesa\n2. Preenche planilha manualmente\n3. Envia por e-mail para aprovação\n4. Gestor valida e reenvia (retrabalho por erros)\n5. Financeiro reprocessa dados da planilha\n6. Reembolso processado (com atraso e baixa rastreabilidade)\n\n**Estado Futuro (To-Be)**\n1. Colaborador submete despesa no portal (upload de comprovante)\n2. Validação automática de regras e política\n3. Aprovação em fluxo digital com notificação\n4. Integração direta com sistema financeiro (API)\n5. Pagamento e rastreio do status em tempo real\n\n## 2. Jobs To Be Done (JTBD)\n\n| Ator | Job Funcional | Job Emocional/Social |\n|------|---------------|----------------------|\n| Colaborador | Solicitar reembolso de forma rápida e sem erros | Sentir segurança de que será pago no prazo |\n| Gestor | Aprovar despesas com visibilidade e controle | Reduzir esforço manual e evitar retrabalho |\n| Financeiro | Processar reembolsos com dados confiáveis | Garantir compliance e auditabilidade |\n\n## 3. Pain Points\n\n- **Tempo elevado** gasto com planilhas manuais (horas/colaborador)\n- **Retrabalho** por erros de preenchimento e reenvios\n- **Falta de rastreabilidade** do status da solicitação\n- **Risco de compliance/LGPD** no manuseio de dados sensíveis\n- **Impacto e urgência** operacional não escaláveis\n\n## 4. Regras de Negócio (candidatas — requerem validação)\n\n> ⚠️ *O case não detalha regras específicas. As abaixo são inferidas e devem ser confirmadas com o cliente.*\n\n- RN01 — Toda despesa deve conter comprovante anexado válido\n- RN02 — Reembolso sujeito a limites por categoria/política interna\n- RN03 — Fluxo de aprovação hierárquico (colaborador → gestor → financeiro)\n- RN04 — Dados pessoais/financeiros tratados conforme LGPD\n- RN05 — Reembolsos acima de limite exigem aprovação adicional\n- RN06 — Prazo de pagamento definido (ex.: payback operacional)\n\n## 5. Lacunas e Pontos de Atenção (case genérico)\n\nO business case apresenta **linguagem de placeholder** (termos técnicos citados sem valores concretos). Necessário elicitar:\n\n| Categoria | Informação faltante |\n|-----------|---------------------|\n| Benefícios | Valores reais de custo/receita (só há \"30%\" e \"R$\" genérico) |\n| Financeiro | Números de ROI, VPL, TIR, CAPEX, OPEX |\n| Riscos | Detalhamento dos planos de mitigação/contingência |\n| Roadmap | Fases, milestones, owners e KPIs concretos |\n| Evidências | Fontes reais de benchmark, PoC e pesquisas |\n\n## 6. Recomendação\n\nRealizar **workshop de descoberta** para quantificar hipóteses, formalizar regras de negócio e converter os placeholders em dados verificáveis antes de aprovar o roadmap.\n\nDeseja que eu estruture",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

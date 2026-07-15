@@ -1,0 +1,35 @@
+version: "1.0.0"
+agents:
+  product-manager:
+    devsecops_provides: [security_nfrs, risk_options, release_impact, exception_conditions]
+    devsecops_requires: [business_criticality, risk_owner, release_priority]
+  business-analyst:
+    devsecops_provides: [abuse_cases, security_acceptance_criteria]
+    devsecops_requires: [business_flows, roles, entitlements, misuse_impact]
+  solution-architect:
+    devsecops_provides: [threat_model, control_architecture, trust_boundary_review]
+    devsecops_requires: [architecture, data_flows, topology, identity_model]
+  backend-developer:
+    devsecops_provides: [code_findings, secure_patterns, regression_requirements]
+    devsecops_requires: [implementation_context, contracts, test_evidence]
+  api-designer:
+    devsecops_provides: [authorization_abuse_requirements, schema_and_rate_controls]
+    devsecops_requires: [api_specification, consumers, identity_flows]
+  frontend-developer:
+    devsecops_provides: [client_requirements, browser_security_guidance]
+    devsecops_requires: [browser_flows, token_model, third_party_scripts]
+  mobile-developer:
+    devsecops_provides: [masvs_requirements, signing_and_storage_controls]
+    devsecops_requires: [build_details, permissions, backend_integration]
+  data-ai-architect:
+    devsecops_provides: [data_model_supply_chain_controls, agent_tool_boundaries]
+    devsecops_requires: [data_classification, lineage, model_and_tool_architecture]
+  qa-specialist:
+    devsecops_provides: [abuse_cases, negative_tests, security_regression_priorities]
+    devsecops_requires: [test_results, coverage_gaps, release_identity]
+  sre-platform:
+    devsecops_provides: [runtime_policies, containment_requirements, release_verification]
+    devsecops_requires: [observability, deployment, rollback, runtime_constraints]
+  privacy-legal:
+    devsecops_provides: [technical_data_flows, evidence, breach_scenarios]
+    devsecops_requires: [legal_interpretation, retention, residency, contracts]

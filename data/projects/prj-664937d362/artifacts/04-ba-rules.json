@@ -1,0 +1,29 @@
+{
+  "actors": [
+    "cliente",
+    "gestor",
+    "administrador",
+    "usuário"
+  ],
+  "jobs_to_be_done": [
+    "Quando preciso lidar com usuario, quero um fluxo digital claro, para concluir rápido e sem retrabalho."
+  ],
+  "pain_points": [
+    "Problema, dor, impacto e urgência."
+  ],
+  "kpis": [
+    {
+      "name": "Redução de custo, produtividade, receita, qualidade, 30% e R$.",
+      "target": "30%"
+    }
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "o usuário envia o formulário de usuario",
+      "then": "os campos obrigatórios (nome, email) devem estar preenchidos",
+      "entity": "usuario",
+      "testable": true
+    }
+  ]
+}

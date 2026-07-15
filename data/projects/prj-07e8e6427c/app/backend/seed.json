@@ -1,0 +1,361 @@
+{
+  "catalog": {
+    "project_id": "prj-07e8e6427c",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "aluno",
+      "curso",
+      "matricula",
+      "avaliacao"
+    ],
+    "records_per_entity": 8,
+    "total_records": 32
+  },
+  "data": {
+    "aluno": [
+      {
+        "id": 1,
+        "codigo": "ALU-2297",
+        "nome": "Ana Aluno",
+        "status": "pendente",
+        "valor": 182.97,
+        "descricao": "Registro sintético de aluno #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c",
+        "email": "ana.aluno1@exemplo.local",
+        "papel": "operador"
+      },
+      {
+        "id": 2,
+        "codigo": "ALU-5857",
+        "nome": "Bruno Aluno",
+        "status": "pendente",
+        "valor": 218.57,
+        "descricao": "Registro sintético de aluno #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c",
+        "email": "bruno.aluno2@exemplo.local",
+        "papel": "operador"
+      },
+      {
+        "id": 3,
+        "codigo": "ALU-8384",
+        "nome": "Carla Aluno",
+        "status": "ativo",
+        "valor": 43.84,
+        "descricao": "Registro sintético de aluno #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c",
+        "email": "carla.aluno3@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 4,
+        "codigo": "ALU-4104",
+        "nome": "Diego Aluno",
+        "status": "ativo",
+        "valor": 311.04,
+        "descricao": "Registro sintético de aluno #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c",
+        "email": "diego.aluno4@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 5,
+        "codigo": "ALU-8954",
+        "nome": "Elena Aluno",
+        "status": "concluido",
+        "valor": 479.54,
+        "descricao": "Registro sintético de aluno #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c",
+        "email": "elena.aluno5@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 6,
+        "codigo": "ALU-4142",
+        "nome": "Fábio Aluno",
+        "status": "concluido",
+        "valor": 441.42,
+        "descricao": "Registro sintético de aluno #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c",
+        "email": "fábio.aluno6@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 7,
+        "codigo": "ALU-2686",
+        "nome": "Gisele Aluno",
+        "status": "concluido",
+        "valor": 256.86,
+        "descricao": "Registro sintético de aluno #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c",
+        "email": "gisele.aluno7@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 8,
+        "codigo": "ALU-6189",
+        "nome": "Hugo Aluno",
+        "status": "pendente",
+        "valor": 411.89,
+        "descricao": "Registro sintético de aluno #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c",
+        "email": "hugo.aluno8@exemplo.local",
+        "papel": "operador"
+      }
+    ],
+    "curso": [
+      {
+        "id": 1,
+        "codigo": "CUR-1345",
+        "nome": "Ana Curso",
+        "status": "pendente",
+        "valor": 93.45,
+        "descricao": "Registro sintético de curso #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 2,
+        "codigo": "CUR-9482",
+        "nome": "Bruno Curso",
+        "status": "concluido",
+        "valor": 294.82,
+        "descricao": "Registro sintético de curso #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 3,
+        "codigo": "CUR-3966",
+        "nome": "Carla Curso",
+        "status": "concluido",
+        "valor": 209.66,
+        "descricao": "Registro sintético de curso #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 4,
+        "codigo": "CUR-1251",
+        "nome": "Diego Curso",
+        "status": "cancelado",
+        "valor": 252.51,
+        "descricao": "Registro sintético de curso #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 5,
+        "codigo": "CUR-4437",
+        "nome": "Elena Curso",
+        "status": "pendente",
+        "valor": 264.37,
+        "descricao": "Registro sintético de curso #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 6,
+        "codigo": "CUR-7804",
+        "nome": "Fábio Curso",
+        "status": "ativo",
+        "valor": 418.04,
+        "descricao": "Registro sintético de curso #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 7,
+        "codigo": "CUR-8291",
+        "nome": "Gisele Curso",
+        "status": "cancelado",
+        "valor": 192.91,
+        "descricao": "Registro sintético de curso #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 8,
+        "codigo": "CUR-5380",
+        "nome": "Hugo Curso",
+        "status": "ativo",
+        "valor": 433.8,
+        "descricao": "Registro sintético de curso #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      }
+    ],
+    "matricula": [
+      {
+        "id": 1,
+        "codigo": "MAT-6104",
+        "nome": "Ana Matricula",
+        "status": "ativo",
+        "valor": 261.04,
+        "descricao": "Registro sintético de matricula #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 2,
+        "codigo": "MAT-9069",
+        "nome": "Bruno Matricula",
+        "status": "pendente",
+        "valor": 310.69,
+        "descricao": "Registro sintético de matricula #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 3,
+        "codigo": "MAT-8071",
+        "nome": "Carla Matricula",
+        "status": "cancelado",
+        "valor": 420.71,
+        "descricao": "Registro sintético de matricula #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 4,
+        "codigo": "MAT-4909",
+        "nome": "Diego Matricula",
+        "status": "pendente",
+        "valor": 219.09,
+        "descricao": "Registro sintético de matricula #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 5,
+        "codigo": "MAT-6840",
+        "nome": "Elena Matricula",
+        "status": "ativo",
+        "valor": 218.4,
+        "descricao": "Registro sintético de matricula #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 6,
+        "codigo": "MAT-3602",
+        "nome": "Fábio Matricula",
+        "status": "concluido",
+        "valor": 246.02,
+        "descricao": "Registro sintético de matricula #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 7,
+        "codigo": "MAT-1260",
+        "nome": "Gisele Matricula",
+        "status": "ativo",
+        "valor": 452.6,
+        "descricao": "Registro sintético de matricula #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 8,
+        "codigo": "MAT-4388",
+        "nome": "Hugo Matricula",
+        "status": "ativo",
+        "valor": 73.88,
+        "descricao": "Registro sintético de matricula #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      }
+    ],
+    "avaliacao": [
+      {
+        "id": 1,
+        "codigo": "AVA-2321",
+        "nome": "Ana Avaliacao",
+        "status": "pendente",
+        "valor": 413.21,
+        "descricao": "Registro sintético de avaliacao #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 2,
+        "codigo": "AVA-7594",
+        "nome": "Bruno Avaliacao",
+        "status": "concluido",
+        "valor": 45.94,
+        "descricao": "Registro sintético de avaliacao #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 3,
+        "codigo": "AVA-7409",
+        "nome": "Carla Avaliacao",
+        "status": "pendente",
+        "valor": 424.09,
+        "descricao": "Registro sintético de avaliacao #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 4,
+        "codigo": "AVA-8074",
+        "nome": "Diego Avaliacao",
+        "status": "concluido",
+        "valor": 470.74,
+        "descricao": "Registro sintético de avaliacao #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 5,
+        "codigo": "AVA-3970",
+        "nome": "Elena Avaliacao",
+        "status": "concluido",
+        "valor": 49.7,
+        "descricao": "Registro sintético de avaliacao #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 6,
+        "codigo": "AVA-7959",
+        "nome": "Fábio Avaliacao",
+        "status": "cancelado",
+        "valor": 199.59,
+        "descricao": "Registro sintético de avaliacao #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 7,
+        "codigo": "AVA-1244",
+        "nome": "Gisele Avaliacao",
+        "status": "ativo",
+        "valor": 232.44,
+        "descricao": "Registro sintético de avaliacao #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      },
+      {
+        "id": 8,
+        "codigo": "AVA-9534",
+        "nome": "Hugo Avaliacao",
+        "status": "concluido",
+        "valor": 165.34,
+        "descricao": "Registro sintético de avaliacao #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07e8e6427c"
+      }
+    ]
+  }
+}

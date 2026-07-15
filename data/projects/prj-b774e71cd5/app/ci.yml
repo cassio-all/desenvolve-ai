@@ -1,0 +1,11 @@
+name: app-ci
+on: [push]
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r app/backend/requirements.txt
+      - run: pytest app/tests -q
+      - run: echo "scan de segurança (SAST/依赖) aqui"
+      - run: echo "deploy staging → produção"

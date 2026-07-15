@@ -1,0 +1,64 @@
+version: "1.0.0"
+purpose: Contextual risk prioritization. CVSS may be input evidence but is not the final business or engineering decision.
+
+dimensions:
+  impact:
+    scale: [1, 2, 3, 4, 5]
+  likelihood:
+    scale: [1, 2, 3, 4, 5]
+    considers:
+      - attacker_preconditions
+      - exploit_maturity
+      - complexity
+      - required_privileges
+      - user_interaction
+  exposure:
+    scale: [1, 2, 3, 4, 5]
+  reachability:
+    confirmed: 1.0
+    likely: 0.85
+    unknown: 0.70
+    unlikely: 0.35
+    not_reachable_with_evidence: 0.10
+  confidence:
+    confirmed: 1.0
+    high: 0.90
+    medium: 0.75
+    low: 0.55
+
+calculation:
+  base: "(impact * 0.45) + (likelihood * 0.35) + (exposure * 0.20)"
+  contextual_score: "base * reachability"
+  note: Confidence controls wording and escalation, not possible impact.
+
+severity_bands:
+  critical:
+    condition: "score >= 4.25 OR catastrophic control-plane, tenant, signing, builder, or supply-chain compromise"
+    default_sla: immediate_containment_and_release_block
+  high:
+    condition: "3.40 <= score < 4.25"
+    default_sla: remediate_before_release_or_valid_exception
+  medium:
+    condition: "2.40 <= score < 3.40"
+    default_sla: planned_remediation_with_owner
+  low:
+    condition: "1.40 <= score < 2.40"
+    default_sla: backlog_or_hardening_plan
+  informational:
+    condition: "score < 1.40"
+    default_sla: track_if_useful
+
+mandatory_escalation:
+  - exposed_real_secret
+  - authentication_or_authorization_bypass
+  - exposed_remote_code_execution
+  - trusted_builder_or_signing_compromise
+  - cross_tenant_data_access
+  - destructive_control_plane_access
+  - confirmed_sensitive_data_exfiltration
+
+downgrade_requirements:
+  - concrete_evidence
+  - documented_compensating_controls
+  - accountable_owner
+  - time_bound_reassessment

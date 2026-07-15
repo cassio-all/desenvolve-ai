@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/trajectory.schema.json",
+  "title": "Agent Tool Trajectory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trajectory_id",
+    "agent",
+    "steps"
+  ],
+  "properties": {
+    "trajectory_id": {
+      "type": "string"
+    },
+    "agent": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step_id",
+          "type",
+          "status"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "plan",
+              "tool_call",
+              "tool_result",
+              "handoff",
+              "decision",
+              "output"
+            ]
+          },
+          "tool_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "input": {},
+          "output": {},
+          "status": {
+            "enum": [
+              "planned",
+              "started",
+              "succeeded",
+              "failed",
+              "partial",
+              "skipped"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "side_effect": {
+            "type": "boolean"
+          },
+          "authorized": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "timestamp": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/data"
+      ]
+    },
+    "git": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-git",
+        "--repository",
+        "/Users/raphael.lima/Documents/Projetos/agente_cv"
+      ]
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "factory-memory": {
+      "command": "python",
+      "args": [
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/scripts/mcp_memory_server.py",
+        "--agent",
+        "11-devsecops"
+      ]
+    },
+    "devsecops-knowledge": {
+      "command": "python",
+      "args": [
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/scripts/mcp_devsecops_knowledge_server.py",
+        "--collection",
+        "kb-11-devsecops"
+      ]
+    }
+  }
+}

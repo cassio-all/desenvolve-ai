@@ -1,0 +1,1 @@
+quero criar um avaliador de competitividade de um curriculo frente a vaga e a potenciais candidatos

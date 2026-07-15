@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/data"
+      ]
+    },
+    "factory-memory": {
+      "command": "python",
+      "args": [
+        "/Users/raphael.lima/Documents/Projetos/agente_cv/scripts/mcp_memory_server.py",
+        "--agent",
+        "01-intake"
+      ]
+    }
+  }
+}

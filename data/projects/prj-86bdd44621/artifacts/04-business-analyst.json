@@ -1,0 +1,42 @@
+{
+  "jobs_to_be_done": [
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:",
+    "Plano Estratégico de Carreira\nMódulo 5\nRoadmap de Evolução\nExemplo\nObjetivo:",
+    "Qual empresa quero trabalhar?"
+  ],
+  "pain_points": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundial encontra-se desempregada, representando aproximadamente 230 milhões de pessoas.",
+    "por que foi rejeitado\nquais competências estavam faltando\nse o currículo estava mal escrito\nse o ATS sequer conseguiu interpretar seu currículo\nExiste uma enorme assimetria de informação entre empresas e candidatos.",
+    "Problema de Mercado\nO candidato não conhece as regras do jogo.",
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:"
+  ],
+  "kpis": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Apro",
+    "Score de aderência\nExemplo\n83%\nMostrando:",
+    "\"Você possui 72% de aderência comparado aos profissionais contratados.\"\nTambém responde:",
+    "melhor custo-benefício\nmaior aderência\ntempo necessário\nretorno esperado\nMódulo 8\nSimulado"
+  ],
+  "actors": [
+    "cliente",
+    "usuário"
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "há dados pessoais no fluxo",
+      "then": "texto: # Dados do domínio Carrermatch.docx\nDados do domínio:\n- candidato\n- currículo\n- experiência profissional\n- competência\n- certificação\n- vaga\n- empresa\n- análise ATS\n- match score\n- recomendação de currículo\n- simulação de entrevista\n- plano de carreira\n- candidatura/status",
+      "entity": "solicitante",
+      "testable": false
+    },
+    {
+      "id": "BR-02",
+      "when": "há dados pessoais no fluxo",
+      "then": "referencias: []",
+      "entity": "solicitante",
+      "testable": false
+    }
+  ],
+  "analysis": "# Análise de Negócio — CareerMatch AI\n\n## 1. Jornada de Negócio (Business Journey)\n\n**Fluxo macro do usuário candidato:**\n\n| Etapa | Descrição | Módulo/Feature |\n|-------|-----------|----------------|\n| E1 | Cadastro/autenticação social (Google, Microsoft, LinkedIn, Indeed, GitHub) | Passo 1 |\n| E2 | Importação automática de dados → Perfil Profissional Unificado | Passo 2 |\n| E3 | Seleção de vaga (URL ou PDF) | Passo 3 |\n| E4 | Parsing e compreensão da vaga (skills, senioridade, keywords ATS) | Passo 4 |\n| E5 | Cálculo do ATS Match Score + Gap Analysis | Módulo 1 |\n| E6 | Otimização/reescrita do currículo (sem inventar dados) | Módulo 2 |\n| E7 | Benchmark competitivo contra contratados | Módulo 3 |\n| E8 | Diagnóstico estratégico (SWOT + Plano) | Módulo 4 |\n| E9 | Roadmap plurianual + Career Coach | Módulos 5–6 |\n| E10 | Recomendação de cursos e simulação de entrevistas | Módulos 7–8 |\n| E11 | Inteligência salarial e negociação | Módulo 9 |\n| E12 | Busca e ranqueamento de vagas | Módulo 10 |\n| E13 | Automação contínua via Career Digital Twin | Módulo 11 |\n\n**Ciclo de recorrência:** monitoramento contínuo (Digital Twin) → nova vaga → decisão automática de aplicação → feedback → atualização do perfil (loop de valor recorrente / \"Career OS\").\n\n---\n\n## 2. Jobs To Be Done (JTBD)\n\n**Candidato primário:**\n- JTBD-1: \"Quando envio meu currículo, quero saber *por que* fui/serei rejeitado, para corrigir antes de aplicar.\"\n- JTBD-2: \"Quando aplico para uma vaga, quero que meu currículo passe pelo filtro ATS, para chegar a um humano.\"\n- JTBD-3: \"Quando me preparo para uma vaga, quero entender quais competências me faltam, para fechar o gap.\"\n- JTBD-4: \"Quando negocio salário, quero saber a faixa justa de mercado, para não perder valor.\"\n- JTBD-5: \"Quando vou a uma entrevista, quero treinar em condições realistas, para aumentar minha confiança.\"\n\n**Cliente secundário (empregado):**\n- JTBD-6: \"Quando planejo minha carreira de longo prazo, quero um roadmap acionável, para chegar a um cargo-alvo.\"\n\n**Cliente terciário (B2B):**\n- JTBD-7: \"Quando uma universidade acompanha egressos, quer medir e melhorar empregabilidade, para provar valor institucional.\"\n- JTBD-8: \"Quando uma consultoria de RH atende clientes, quer escalar recolocação com IA white-label.\"\n\n---\n\n## 3. Pain Points\n\n| ID | Ator | Dor |\n|----|------|-----|\n| P1 | Candidato | Rejeição sem justificativa (\"caixa-preta\" do ATS) |\n| P2 | Candidato | Currículo genérico não adaptado à vaga |\n| P3 | Candidato | Desconhecimento das competências faltantes |\n| P4 |",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

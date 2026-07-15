@@ -1,0 +1,207 @@
+{
+  "endpoints": [
+    "/health",
+    "/v1/colaboradors",
+    "/v1/colaboradors/{colaboradorId}",
+    "/v1/solicitacaos",
+    "/v1/solicitacaos/{solicitacaoId}",
+    "/v1/aprovacaos",
+    "/v1/aprovacaos/{aprovacaoId}",
+    "/v1/anexos",
+    "/v1/anexos/{anexoId}"
+  ],
+  "operations": [
+    {
+      "method": "GET",
+      "op": "listColaboradors"
+    },
+    {
+      "method": "POST",
+      "op": "createColaborador"
+    },
+    {
+      "method": "GET",
+      "op": "getColaborador"
+    },
+    {
+      "method": "PATCH",
+      "op": "updateColaborador"
+    },
+    {
+      "method": "DELETE",
+      "op": "deleteColaborador"
+    },
+    {
+      "method": "GET",
+      "op": "listSolicitacaos"
+    },
+    {
+      "method": "POST",
+      "op": "createSolicitacao"
+    },
+    {
+      "method": "GET",
+      "op": "getSolicitacao"
+    },
+    {
+      "method": "PATCH",
+      "op": "updateSolicitacao"
+    },
+    {
+      "method": "DELETE",
+      "op": "deleteSolicitacao"
+    },
+    {
+      "method": "GET",
+      "op": "listAprovacaos"
+    },
+    {
+      "method": "POST",
+      "op": "createAprovacao"
+    },
+    {
+      "method": "GET",
+      "op": "getAprovacao"
+    },
+    {
+      "method": "PATCH",
+      "op": "updateAprovacao"
+    },
+    {
+      "method": "DELETE",
+      "op": "deleteAprovacao"
+    },
+    {
+      "method": "GET",
+      "op": "listAnexos"
+    },
+    {
+      "method": "POST",
+      "op": "createAnexo"
+    },
+    {
+      "method": "GET",
+      "op": "getAnexo"
+    },
+    {
+      "method": "PATCH",
+      "op": "updateAnexo"
+    },
+    {
+      "method": "DELETE",
+      "op": "deleteAnexo"
+    }
+  ],
+  "validation": {
+    "colaborador": {
+      "required": [
+        "nome",
+        "valor",
+        "email"
+      ],
+      "positive": [
+        "valor"
+      ]
+    },
+    "solicitacao": {
+      "required": [
+        "nome",
+        "valor"
+      ],
+      "positive": [
+        "valor"
+      ]
+    },
+    "aprovacao": {
+      "required": [
+        "nome",
+        "valor"
+      ],
+      "positive": [
+        "valor"
+      ]
+    },
+    "anexo": {
+      "required": [
+        "nome",
+        "valor"
+      ],
+      "positive": [
+        "valor"
+      ]
+    }
+  },
+  "generation_mode": "scaffold",
+  "non_faithful_demo": true,
+  "faithful": false,
+  "framework": "FastAPI (Python 3.11), camadas rota→serviço→repositório",
+  "entrypoint": "app/backend/main.py",
+  "layers": [
+    "rota (I/O + validação Pydantic)",
+    "serviço (regra de negócio)",
+    "repositório (persistência)"
+  ],
+  "persistence": {
+    "db": "3FN (ER)",
+    "patterns": [
+      "repository",
+      "migrations (Alembic)",
+      "pool de conexões",
+      "evitar N+1",
+      "locking otimista",
+      "seed.json no startup se DB vazio"
+    ]
+  },
+  "seed": {
+    "project_id": "prj-4fe83d92df",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "colaborador",
+      "solicitacao",
+      "aprovacao",
+      "anexo"
+    ],
+    "records_per_entity": 8,
+    "total_records": 32
+  },
+  "error_handling": "application/problem+json (RFC 9457) com correlationId",
+  "resilience": [
+    "retry+backoff (erros transitórios)",
+    "circuit breaker",
+    "timeouts",
+    "idempotência (Idempotency-Key)"
+  ],
+  "security": [
+    "validação de entrada",
+    "authz por recurso (evitar BOLA)",
+    "segredos fora do código",
+    "logs mascarados"
+  ],
+  "arch_style": "camadas (apresentação, aplicação, dados) + eventos assíncronos",
+  "applied_frameworks": [],
+  "references": [
+    {
+      "source": "(fonte)",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "4 entidades; ETL de 7 etapas; seed sintético · 4 entidades · 32 registros; 0 refs RAG",
+      "query": "modelo de dados, governança e contratos de dados"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-BE01",
+      "title": "FastAPI em camadas (rota→serviço→repositório) com problem+json, resiliência e seed de dados",
+      "status": "aceito",
+      "context": "Implementar o contrato do agente 07 sobre o modelo do agente 06, coerente com a arquitetura do agente 05 (camadas (apresentação, aplicação, dados) + eventos assíncronos). Sem fontes reais, a app ainda precisa subir com dados navegáveis.",
+      "decision": "FastAPI + Pydantic, separação em camadas, erros em problem+json, async em I/O, resiliência (retry/circuit breaker/idempotência) e dataset seed (sintético ou bootstrap) carregado no startup.",
+      "consequences": "Testabilidade e clareza; disciplina de camadas necessária para não vazar infraestrutura no domínio; MVP demonstrável sem ETL do cliente."
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Implemente o back-end (FastAPI) para os endpoints ['/health', '/v1/colaboradors', '/v1/colaboradors/{colaboradorId}', '/v1/solicitacaos', '/v1/solicitacaos/{solicitacaoId}', '/v1/aprovacaos', '/v1/aprovacaos/{aprovacaoId}', '/v1/anexos', '/v1/anexos/{anexoId}'], sobre o modelo de Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

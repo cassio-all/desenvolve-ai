@@ -1,0 +1,5 @@
+# Alias OSS para o catálogo da fábrica (oss-llama -> llama-3.1-70b-instruct).
+# Base real: Qwen2.5-Coder-32B (cenário D — workstation 48–64 GB).
+FROM qwen2.5-coder:32b
+PARAMETER temperature 0.2
+PARAMETER num_ctx 16384

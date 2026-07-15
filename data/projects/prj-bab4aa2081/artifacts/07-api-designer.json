@@ -1,0 +1,14 @@
+{
+  "endpoints": [
+    "/health",
+    "/usuario",
+    "/transacao",
+    "/produto"
+  ],
+  "style": "REST/JSON",
+  "auth": "Bearer token",
+  "versioning": "path (v1)",
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Especifique os contratos de API (REST/JSON) entre front e back cobrindo as entidades ['usuario', 'transacao', 'produto'], com auth e versionamento. Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

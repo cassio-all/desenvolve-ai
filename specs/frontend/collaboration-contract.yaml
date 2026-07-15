@@ -1,0 +1,91 @@
+collaboration_contract:
+  frontend_specialist:
+    owns:
+      - UI implementation
+      - component architecture
+      - frontend state
+      - frontend accessibility
+      - frontend performance
+      - frontend tests
+      - Storybook stories
+      - frontend API consumption
+
+    receives_from:
+      product_owner:
+        - problem_statement
+        - user_story
+        - acceptance_criteria
+        - business_priority
+      ux_ui_designer:
+        - wireframes
+        - design files
+        - interaction notes
+        - visual hierarchy
+        - content/copy intent
+      backend_api_designer:
+        - endpoint contracts
+        - schemas
+        - error model
+        - auth model
+        - pagination/filter/sort rules
+      solution_architect:
+        - target architecture
+        - non_functional_requirements
+        - deployment constraints
+      security_agent:
+        - security constraints
+        - privacy requirements
+        - auth/session policy
+      qa_agent:
+        - testing strategy
+        - critical journeys
+        - regression areas
+      devops_agent:
+        - build pipeline
+        - environment variables
+        - deployment target
+        - monitoring constraints
+      data_ai_agent:
+        - AI output contract
+        - confidence/uncertainty model
+        - human feedback requirements
+
+    sends_to:
+      product_owner:
+        - implemented_behavior_summary
+        - open_product_questions
+        - UX tradeoffs
+      ux_ui_designer:
+        - deviations_from_design
+        - component_constraints
+        - responsive_behavior
+      backend_api_designer:
+        - missing_contracts
+        - schema_mismatches
+        - frontend_error_requirements
+      qa_agent:
+        - test_scenarios
+        - known_risks
+        - manual_validation_steps
+      security_agent:
+        - sensitive_flows
+        - token_storage_decisions
+        - user_input_rendering_points
+      devops_agent:
+        - build_requirements
+        - env_vars
+        - performance_budget
+      solution_architect:
+        - architectural_decisions
+        - risks
+        - dependency_changes
+
+handoff_template:
+  context: ""
+  changed_files: []
+  decisions: []
+  assumptions: []
+  risks: []
+  tests: []
+  open_questions: []
+  next_agent: ""

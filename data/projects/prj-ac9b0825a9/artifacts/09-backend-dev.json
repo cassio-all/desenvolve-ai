@@ -1,0 +1,13 @@
+{
+  "endpoints": [
+    "/health",
+    "/usuario",
+    "/transacao",
+    "/produto"
+  ],
+  "framework": "FastAPI",
+  "entrypoint": "app/backend/main.py",
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Implemente o back-end (FastAPI) para os endpoints ['/health', '/usuario', '/transacao', '/produto']. Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

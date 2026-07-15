@@ -1,0 +1,167 @@
+{
+  "endpoints": [
+    "/health",
+    "/v1/colaboradors",
+    "/v1/colaboradors/{colaboradorId}",
+    "/v1/solicitacaos",
+    "/v1/solicitacaos/{solicitacaoId}",
+    "/v1/aprovacaos",
+    "/v1/aprovacaos/{aprovacaoId}",
+    "/v1/anexos",
+    "/v1/anexos/{anexoId}"
+  ],
+  "style": "REST/JSON (resource-oriented, OpenAPI 3.1)",
+  "auth": "OAuth2 Bearer (scopes por operação) + API key",
+  "versioning": "path (/v1) com política de deprecação (Deprecation/Sunset)",
+  "pagination": "cursor (pageToken/nextPageToken) para coleções",
+  "error_format": "application/problem+json (RFC 9457: type/title/status/detail/instance + code/correlationId/errors)",
+  "idempotency": "Idempotency-Key em POST com efeito colateral",
+  "status_codes": [
+    200,
+    201,
+    202,
+    204,
+    400,
+    401,
+    403,
+    404,
+    409,
+    422,
+    429,
+    500
+  ],
+  "applied_frameworks": [
+    "API DX",
+    "Contract-First",
+    "Idempotency",
+    "OAuth 2.1",
+    "OWASP API Security",
+    "Pagination",
+    "REST Design",
+    "RFC 9110",
+    "RFC 9457"
+  ],
+  "references": [
+    {
+      "source": "RFC 9110 — HTTP Semantics",
+      "owner": "IETF",
+      "framework": "RFC 9110",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.pdf",
+      "locator": "p. 145",
+      "snippet": "tus codes are generic; they are potentially\napplicable to any resource, not just one particular media type, kind of resource, or application of\nHTTP . As such, it is preferred that new status codes be",
+      "query": "design de recursos REST métodos e status codes"
+    },
+    {
+      "source": "Resource-oriented API design",
+      "owner": "Google AIP / Zalando / Microsoft",
+      "framework": "REST Design",
+      "url": "https://docs.cloud.google.com/apis/design",
+      "locator": "p. 1",
+      "snippet": "APIs REST devem ser orientadas a recursos (substantivos), não a ações (RPC). Use coleções no plural e identificadores no path: GET/POST /customers, GET/PATCH/DELETE /customers/{customerId}, GET /custo",
+      "query": "design de recursos REST métodos e status codes"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Contrato de API — {{nome_do_projeto}}\n\n## Convenções\n- Estilo: REST/JSON\n- Autenticação: Bearer token\n- Versionamento: path (`/v1`)\n- Paginação: `?page`, `?size`\n\n## Endpoints\n| Método | Rota | Desc",
+      "query": "design de recursos REST métodos e status codes"
+    },
+    {
+      "source": "RFC 9457 — Problem Details for HTTP APIs",
+      "owner": "IETF",
+      "framework": "RFC 9457",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.pdf",
+      "locator": "p. 12–13",
+      "snippet": "t of the specification, the latter prevails. [JSON-SCHEMA]\nRFC 9457 Problem Details for HTTP APIs July 2023\nNottingham, et al. Standards Track Page 12 # NOTE: '\\' line wrapping per RFC 8792\n{\n\"$schema",
+      "query": "tratamento de erros problem+json RFC 9457"
+    },
+    {
+      "source": "RFC 9457 — Problem Details for HTTP APIs",
+      "owner": "IETF",
+      "framework": "RFC 9457",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.pdf",
+      "locator": "p. 3–4",
+      "snippet": "ection 12.1 of [HTTP]\nSection 12.5.4 of [HTTP]\n[RFC7807]\nRFC 9457 Problem Details for HTTP APIs July 2023\nNottingham, et al. Standards Track Page 3 2. Requirements Language\nThe key words \"\", \" \", \" \",",
+      "query": "tratamento de erros problem+json RFC 9457"
+    },
+    {
+      "source": "Paginação, filtros e ordenação",
+      "owner": "Google AIP / GitHub / Stripe",
+      "framework": "Pagination",
+      "url": "https://docs.cloud.google.com/apis/design",
+      "locator": "p. 1",
+      "snippet": "Para coleções, prefira cursor pagination (pageToken/nextPageToken) em listas grandes ou mutáveis — é estável sob inserções/remoções; offset/limit é simples mas sofre com drift e custo em páginas profu",
+      "query": "paginação por cursor e versionamento de API"
+    },
+    {
+      "source": "Developer Experience e documentação",
+      "owner": "Nordic APIs / Redocly",
+      "framework": "API DX",
+      "url": "https://nordicapis.com/ebooks/",
+      "locator": "p. 1",
+      "snippet": "A qualidade de uma API se mede pela facilidade de consumo (DX): documentação gerada do contrato com exemplos executáveis, mensagens de erro acionáveis (problem+json com code), consistência de convençõ",
+      "query": "paginação por cursor e versionamento de API"
+    },
+    {
+      "source": "Autenticação e autorização",
+      "owner": "IETF (OAuth 2.1)",
+      "framework": "OAuth 2.1",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/",
+      "locator": "p. 1",
+      "snippet": "Para APIs de terceiros/usuário, use OAuth 2.1: authorization code flow com PKCE, tokens de acesso Bearer de vida curta e refresh tokens; escopos declaram permissões por operação. Para serviço-a-serviç",
+      "query": "autenticação OAuth bearer e segurança OWASP API"
+    },
+    {
+      "source": "OWASP API Security Project (API Top 10)",
+      "owner": "OWASP",
+      "framework": "OWASP API Security",
+      "url": "https://owasp.org/www-project-api-security/",
+      "locator": "Fonte recomendada (referência)",
+      "snippet": "OWASP API Security Project (API Top 10) — OWASP. Referência de arquitetura (OWASP API Security). Tópicos: bola, broken-auth, bfla, ssrf, rate-limiting, inventory.  Fonte: https://owasp.org/www-project",
+      "query": "autenticação OAuth bearer e segurança OWASP API"
+    },
+    {
+      "source": "docs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Arquitetura\n\nImplementação local/open-source da arquitetura de referência Azure do diagrama.\n\n## Camadas e mapeamento Azure ⇄ local\n\n| # | Camada (diagrama) | Azure | Local (este repo) |\n|---|---|--",
+      "query": "autenticação OAuth bearer e segurança OWASP API"
+    },
+    {
+      "source": "Idempotência de requisições",
+      "owner": "Stripe / IETF",
+      "framework": "Idempotency",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "locator": "p. 1",
+      "snippet": "Operações com efeito colateral e risco de retry (POST de criação/pagamento) devem aceitar um header Idempotency-Key (UUID gerado pelo cliente). O servidor persiste a chave e a resposta; um replay com",
+      "query": "idempotência de requisições com efeito colateral"
+    },
+    {
+      "source": "Contract-first e geração de código",
+      "owner": "OpenAPITools",
+      "framework": "Contract-First",
+      "url": "https://github.com/openapitools/openapi-generator/",
+      "locator": "p. 1",
+      "snippet": "No fluxo design-first, o contrato OpenAPI é escrito/revisado antes do código e vira a fonte da verdade: gere SDKs de cliente, stubs de servidor, documentação e mocks com OpenAPI Generator, e valide im",
+      "query": "idempotência de requisições com efeito colateral"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-API01",
+      "title": "REST resource-oriented com OpenAPI 3.1, problem+json e cursor pagination",
+      "status": "aceito",
+      "context": "Contrato como fonte da verdade entre front (08) e back (09); consumo previsível e seguro alinhado às guidelines (Google AIP/Zalando/MS).",
+      "decision": "Recursos no plural, métodos padrão HTTP, erros em application/problem+json (RFC 9457), versão no path (/v1), paginação por cursor, OAuth2 Bearer com scopes e Idempotency-Key em criações.",
+      "consequences": "Consistência e DX; disciplina de versionamento/linting (Spectral) necessária para evitar breaking changes silenciosos."
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Especifique os contratos de API (REST/JSON, OpenAPI 3.1) entre front e back cobrindo as entidades ['colaborador', 'solicitacao', 'aprovacao', 'anexo']. Aplique as guidelines e cite as fontes. Base recuperada (REST/RFC 9110/RFC 9457/OpenAPI/OAuth/OWASP): RFC 9110 — HTTP Semantics  Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

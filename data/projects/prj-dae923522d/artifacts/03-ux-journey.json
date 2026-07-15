@@ -1,0 +1,109 @@
+{
+  "screens": [
+    {
+      "id": "login",
+      "name": "Login",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "escolher-selecionar-preencher"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "escolher-selecionar-preencher",
+      "name": "Escolher, selecionar, preencher",
+      "kind": "create",
+      "route": "/escolher-selecionar-preencher",
+      "purpose": "Registrar um novo usuario com os dados necessários.",
+      "primary_actions": [
+        "escolher,",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-usuario",
+          "entity": "usuario",
+          "fields": [
+            {
+              "name": "nome",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "documento",
+              "type": "text",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createUsuario",
+          "method": "POST",
+          "path": "/v1/usuarios"
+        }
+      ],
+      "next_screens": [
+        "confirmar-acompanhar-status-menu-bot-o-voltar-pr-ximo-tela-p-gina-produto-app-plataforma-simples-foco-mvp-intuitivo-claro-mvp-vi-vel-primeira-vers-o-escopo-futuro-fase-2-campos-nome-status-pre-o-documento-preencher-erro-exce-o-inv-lido-sem-acesso-valida-o-feedback-usu-rio-cliente-gestor-admin-persona-convers-o-m-trica-satisfa-o-sucesso"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "confirmar-acompanhar-status-menu-bot-o-voltar-pr-ximo-tela-p-gina-produto-app-plataforma-simples-foco-mvp-intuitivo-claro-mvp-vi-vel-primeira-vers-o-escopo-futuro-fase-2-campos-nome-status-pre-o-documento-preencher-erro-exce-o-inv-lido-sem-acesso-valida-o-feedback-usu-rio-cliente-gestor-admin-persona-convers-o-m-trica-satisfa-o-sucesso",
+      "name": "Confirmar, acompanhar, status. Menu, botão, voltar, próximo, tela, página. Produto, app, plataforma, simples, foco, mvp, intuitivo, claro. MVP viável, primeira versão, escopo, futuro, fase 2. Campos: nome, status, preço, documento, preencher. Erro, exceção, inválido, sem acesso, validação, feedback. Usuário, cliente, gestor, admin, persona. Conversão, métrica, satisfação, sucesso.",
+      "kind": "auth",
+      "route": "/confirmar-acompanhar-status-menu-bot-o-voltar-pr-ximo-tela-p-gina-produto-app-plataforma-simples-foco-mvp-intuitivo-claro-mvp-vi-vel-primeira-vers-o-escopo-futuro-fase-2-campos-nome-status-pre-o-documento-preencher-erro-exce-o-inv-lido-sem-acesso-valida-o-feedback-usu-rio-cliente-gestor-admin-persona-convers-o-m-trica-satisfa-o-sucesso",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "login",
+        "escolher-selecionar-preencher",
+        "confirmar-acompanhar-status-menu-bot-o-voltar-pr-ximo-tela-p-gina-produto-app-plataforma-simples-foco-mvp-intuitivo-claro-mvp-vi-vel-primeira-vers-o-escopo-futuro-fase-2-campos-nome-status-pre-o-documento-preencher-erro-exce-o-inv-lido-sem-acesso-valida-o-feedback-usu-rio-cliente-gestor-admin-persona-convers-o-m-trica-satisfa-o-sucesso"
+      ]
+    },
+    {
+      "alternates": [
+        [
+          "escolher-selecionar-preencher",
+          "erro-validacao"
+        ]
+      ]
+    }
+  ]
+}

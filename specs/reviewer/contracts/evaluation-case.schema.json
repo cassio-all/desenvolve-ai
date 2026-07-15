@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/evaluation-case.schema.json",
+  "title": "Reviewer Evaluation Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "category",
+    "risk_tier",
+    "task",
+    "candidate_output",
+    "expected_verdict",
+    "must_detect",
+    "must_not_penalize",
+    "rationale",
+    "tags"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "risk_tier": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "task": {
+      "type": "string"
+    },
+    "input": {},
+    "candidate_output": {},
+    "evidence": {
+      "type": "array"
+    },
+    "expected_verdict": {
+      "enum": [
+        "APPROVED",
+        "APPROVED_WITH_OBSERVATIONS",
+        "REWORK_REQUIRED",
+        "BLOCKED",
+        "HUMAN_REVIEW_REQUIRED"
+      ]
+    },
+    "expected_findings": {
+      "type": "array"
+    },
+    "must_detect": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "must_not_penalize": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

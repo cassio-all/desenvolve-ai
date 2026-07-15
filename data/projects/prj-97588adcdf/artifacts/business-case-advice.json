@@ -1,0 +1,1155 @@
+{
+  "project_id": "prj-97588adcdf",
+  "generated_at": "2026-07-11T16:37:59.244527+00:00",
+  "status": "blocked",
+  "summary": "18 critério(s) abaixo de 80.0%: clareza_problema, alinhamento_estrategico, proposta_valor, beneficios_quantificados, atratividade_financeira, viabilidade_op_tec, riscos_mitigadores, plano_execucao, evidencias_premissas, clareza_objetivo, clareza_usuario, jornada_principal, navegacao_telas, simplicidade_foco, viabilidade_mvp, dados_necessarios, tratamento_erros, valor_metrica. Adequação sugerida a partir do business case submetido e da base RAG/benchmark.",
+  "adapted_business_case": "# Business Case — adequação sugerida pela fábrica\n\n> Texto gerado para complementar o material submetido. Revise antes de reenviar.\n\n## Material original (base)\n\nFazer um app.\n\n## Adequações recomendadas por critério\n\n### clareza_problema\nPara \"Clareza do problema ou oportunidade\": complementar com problema, impacto, mensuráv. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### alinhamento_estrategico\nPara \"Alinhamento estratégico\": complementar com estratégi, crescimento, risco. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### proposta_valor\nPara \"Proposta de valor\": complementar com valor, diferenc, cliente. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### beneficios_quantificados\nPara \"Benefícios quantificados\": complementar com redução de custo, receita, %. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### atratividade_financeira\nPara \"Atratividade financeira\": complementar com roi, npv, capex. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### viabilidade_op_tec\nPara \"Viabilidade operacional e tecnológica\": complementar com tecnologia, processo, dependênc. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### riscos_mitigadores\nPara \"Riscos e mitigadores\": complementar com risco, mitig, jurídic. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### plano_execucao\nPara \"Plano de execução / roadmap\": complementar com fase, owner, indicador. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### evidencias_premissas\nPara \"Evidências e qualidade das premissas\": complementar com dado, entrevista, transparent. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n## Adequações de navegação / jornada\n\n### clareza_objetivo\nPara \"Clareza do objetivo do produto\": complementar com problema, tem_navegacao. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### clareza_usuario\nPara \"Clareza do usuário-alvo\": complementar com usuário, operador, público. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### jornada_principal\nPara \"Jornada principal do usuário\": complementar com tem_navegacao, escolh, confirm. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### navegacao_telas\nPara \"Navegação entre telas\": complementar com menu, tela, tem_navegacao. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### simplicidade_foco\nPara \"Simplicidade e foco\": complementar com simples, rápid, poucas telas. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### viabilidade_mvp\nPara \"Viabilidade técnica para MVP\": complementar com mvp, sem complexidade, futur. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### dados_necessarios\nPara \"Informações e dados necessários\": complementar com tem_dados, nome, preench. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### tratamento_erros\nPara \"Tratamento de erros e exceções\": complementar com erro, campo incompleto, validaç. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n### valor_metrica\nPara \"Valor de negócio e métrica de sucesso\": complementar com conversão, tempo economizado, sucesso. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.\n\n\n> As fontes que fundamentam estas adequações estão listadas em `criterion_suggestions[].references` e `market_benchmarks[].references` (fora deste texto).\n",
+  "criterion_suggestions": [
+    {
+      "scorecard": "business_case",
+      "criterion_id": "clareza_problema",
+      "recommendation_text": "O critério \"Clareza do problema ou oportunidade\" está abaixo do corte. Inclua problema, impacto, mensuráv. O problema é real, relevante, mensurável e prioritário? Há dor e urgência?",
+      "proposed_complement": "Para \"Clareza do problema ou oportunidade\": complementar com problema, impacto, mensuráv. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 260–262 · Business Model Design Process",
+          "snippet": "[Page 260] seek alternative revenue streams, and explore the value of multiple distribution channels. Try out different business model patterns (see p. 52) to explore and test new ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Process",
+          "snippet": "indeed willing to pay for mobile connectivity, and Grameenphone became Bangladesh's leading telecommunications provider. Working from the Established Company Perspective } Prevent taming of bold ideas Established organizations tend to water down bold business model ideas. Your ch",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "Triple Bottom Line Business Models Earlier we shared the story of how Iqbal Quadir, an investment banker in New York, set out to build Grameenphone. His goal was to provide universal access to telecommunications services in remote, rural areas of his home country of Bangladesh. H",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "business_case",
+      "criterion_id": "alinhamento_estrategico",
+      "recommendation_text": "O critério \"Alinhamento estratégico\" está abaixo do corte. Inclua estratégi, crescimento, risco. Conectado a objetivos estratégicos, OKRs, crescimento, eficiência, risco?",
+      "proposed_complement": "Para \"Alinhamento estratégico\": complementar com estratégi, crescimento, risco. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 218–221 · Evaluating Business Models",
+          "snippet": "[Page 218] evaluating business models Like seeing the doctor for an annual exam, regularly assessing a business model is an important management activity that allows an organizatio",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "Outlines market needs and analyzes how well they are served What do customers need? Where are the biggest unsatisfi ed customer needs? What do customers really want to get done? Where is demand increasing? Declining? switching costs Describes elements related to customers switchi",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "[Page 210] Main Qs competitors (incumbents) Identifi es incumbent competitors and their relative strengths Who are our competitors? Who are the dominant players in our particular sector? What are their competitive advantages or disadvantages? Describe their main offers. Which Cus",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "business_case",
+      "criterion_id": "proposta_valor",
+      "recommendation_text": "O critério \"Proposta de valor\" está abaixo do corte. Inclua valor, diferenc, cliente. Resolve uma dor importante? Valor claro e diferenciado frente a alternativas?",
+      "proposed_complement": "Para \"Proposta de valor\": complementar com valor, diferenc, cliente. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 29–33 · The 9 Building Blocks",
+          "snippet": "[Page 29] A Value Proposition creates value for a Customer Segment through a distinct mix of elements catering to that segment's needs. Values may be quantitative (e.g. price, spee",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "[Page 29] A Value Proposition creates value for a Customer Segment through a distinct mix of elements catering to that segment's needs. Values may be quantitative (e.g. price, speed of service) or qualitative (e.g. design, customer experience). Elements from the following non-exh",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "can be shared by its retail sales operations and the new cloud computing service unit. Multi-sided platforms (or multi-sided markets) Some organizations serve two or more interdependent Customer Segments. A credit card company, for example, needs a large base of credit card holde",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "business_case",
+      "criterion_id": "beneficios_quantificados",
+      "recommendation_text": "O critério \"Benefícios quantificados\" está abaixo do corte. Inclua redução de custo, receita, %. Ganhos objetivos: receita, redução de custo, produtividade, NPS, tempo, qualidade.",
+      "proposed_complement": "Para \"Benefícios quantificados\": complementar com redução de custo, receita, %. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 38–44 · The 9 Building Blocks",
+          "snippet": "[Page 38] Brokerage fees This Revenue Stream derives from intermediation services performed on behalf of two or more parties. Credit card providers, for example, earn revenues by t",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "[Page 29] A Value Proposition creates value for a Customer Segment through a distinct mix of elements catering to that segment's needs. Values may be quantitative (e.g. price, speed of service) or qualitative (e.g. design, customer experience). Elements from the following non-exh",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "[Page 241] production & quality control r&d hr, fi nance, etc. blancpain, omega, longines, rado tissot, certina, hamilton, mido swatch, fl ik fl ak high end and luxury segment mid segment mass market manufacturing plants brand portfolio watch sales VP CR CH CS KP KA KR R$ C$ smh ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "business_case",
+      "criterion_id": "atratividade_financeira",
+      "recommendation_text": "O critério \"Atratividade financeira\" está abaixo do corte. Inclua roi, npv, capex. ROI, NPV/VPL, IRR/TIR, payback, margem, cash flow, CAPEX, OPEX, TCO, sensibilidade.",
+      "proposed_complement": "Para \"Atratividade financeira\": complementar com roi, npv, capex. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 22–28 · The 9 Building Blocks",
+          "snippet": "[Page 22] Customer Segments An organization serves one or several Customer Segments. Value Propositions It seeks to solve customer problems and satisfy customer needs with value pr",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "llment excellency IT infra excellency large product range Amazon.com's main strengths and weaknesses in 2005: [Page 221] logistics partners affi liates fulfi llment it infrastructure & software development & maintenance online retail shop fulfi llment by amazon amazon web service",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "[Page 22] Customer Segments An organization serves one or several Customer Segments. Value Propositions It seeks to solve customer problems and satisfy customer needs with value propositions. Channels Value propositions are delivered to customers through communication, distributi",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "business_case",
+      "criterion_id": "viabilidade_op_tec",
+      "recommendation_text": "O critério \"Viabilidade operacional e tecnológica\" está abaixo do corte. Inclua tecnologia, processo, dependênc. Implementável com recursos, tecnologia, dados, processos e capacidades disponíveis?",
+      "proposed_complement": "Para \"Viabilidade operacional e tecnológica\": complementar com tecnologia, processo, dependênc. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 38–44 · The 9 Building Blocks",
+          "snippet": "proceeds to provide vendor financing to equipment customers, thus ensuring that orders are placed with Ericsson rather than competitors. What Key Resources do our Value Proposition",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "[Page 278] Aligning IT with Business Aligning information systems and business goals is fundamental to the success of an enterprise. Chief executives officers ask their chief information officers (CIOs), Do we have the right IT? How do we know? How can we best align our business ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "of implementation: turning your business model into a sustainable enterprise, or implementing it in an existing organization. To illustrate, we've combined the Canvas with Jay Galbraith's Star Model to suggest aspects of organizational design you may want to consider when executi",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "business_case",
+      "criterion_id": "riscos_mitigadores",
+      "recommendation_text": "O critério \"Riscos e mitigadores\" está abaixo do corte. Inclua risco, mitig, jurídic. Riscos financeiros, regulatórios, técnicos, segurança, dados, adoção — e mitigação?",
+      "proposed_complement": "Para \"Riscos e mitigadores\": complementar com risco, mitig, jurídic. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 260–262 · Business Model Design Process",
+          "snippet": "indeed willing to pay for mobile connectivity, and Grameenphone became Bangladesh's leading telecommunications provider. Working from the Established Company Perspective } Prevent ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "imposed on Nestlé's coffee business until Nespresso fi nally became successful. The organizational separation likely kept the Nespresso project from being cancelled during hard times. The story does not end there. In 2004 Nestlé aimed to introduce a new system, complementary to t",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "Outlines market needs and analyzes how well they are served What do customers need? Where are the biggest unsatisfi ed customer needs? What do customers really want to get done? Where is demand increasing? Declining? switching costs Describes elements related to customers switchi",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "business_case",
+      "criterion_id": "plano_execucao",
+      "recommendation_text": "O critério \"Plano de execução / roadmap\" está abaixo do corte. Inclua fase, owner, indicador. Fases, milestones, owners, governança, cronograma, orçamento, critérios de sucesso?",
+      "proposed_complement": "Para \"Plano de execução / roadmap\": complementar com fase, owner, indicador. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 254–256 · Business Model Design Process",
+          "snippet": "[Page 254] The business model design process we propose has five phases: Mobilize, Understand, Design, Implement, and Manage. As previously mentioned, the progression through these",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "[Page 241] production & quality control r&d hr, fi nance, etc. blancpain, omega, longines, rado tissot, certina, hamilton, mido swatch, fl ik fl ak high end and luxury segment mid segment mass market manufacturing plants brand portfolio watch sales VP CR CH CS KP KA KR R$ C$ smh ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "[Page 278] Aligning IT with Business Aligning information systems and business goals is fundamental to the success of an enterprise. Chief executives officers ask their chief information officers (CIOs), Do we have the right IT? How do we know? How can we best align our business ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "business_case",
+      "criterion_id": "evidencias_premissas",
+      "recommendation_text": "O critério \"Evidências e qualidade das premissas\" está abaixo do corte. Inclua dado, entrevista, transparent. Baseado em dados, benchmarks, piloto, PoC, entrevistas? Premissas transparentes?",
+      "proposed_complement": "Para \"Evidências e qualidade das premissas\": complementar com dado, entrevista, transparent. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 137–139 · Customer Insights",
+          "snippet": "[Page 137] Customer InsIghts desIgn what does she see? describe what the customer sees in her environment • What does it look like? • Who surrounds her? • Who are her friends? • Wh",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "[Page 278] Aligning IT with Business Aligning information systems and business goals is fundamental to the success of an enterprise. Chief executives officers ask their chief information officers (CIOs), Do we have the right IT? How do we know? How can we best align our business ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "[Page 45] It can be useful to distinguish between three motivations for creating partnerships: Optimization and economy of scale The most basic form of partnership or buyer-supplier relationship is designed to optimize the allocation of resources and activities. It is illogical f",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "navigability",
+      "criterion_id": "clareza_objetivo",
+      "recommendation_text": "O critério \"Clareza do objetivo do produto\" está abaixo do corte. Inclua problema, tem_navegacao. Dá para entender qual problema resolve e a ação principal do usuário?",
+      "proposed_complement": "Para \"Clareza do objetivo do produto\": complementar com problema, tem_navegacao. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": "Raphael Lima",
+          "locator": "Navigation principles",
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "navigability",
+      "criterion_id": "clareza_usuario",
+      "recommendation_text": "O critério \"Clareza do usuário-alvo\" está abaixo do corte. Inclua usuário, operador, público. Está claro quem vai usar: cliente, operador, gestor, admin, paciente, aluno?",
+      "proposed_complement": "Para \"Clareza do usuário-alvo\": complementar com usuário, operador, público. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Information Architecture: For the Web and Beyond",
+          "author": "Louis Rosenfeld, Peter Morville, Jorge Arango",
+          "locator": "https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/",
+          "snippet": "Information Architecture: For the Web and Beyond — Louis Rosenfeld, Peter Morville, Jorge Arango. Referência de UX/navegação/jornada (book). Tópicos: information-architecture, navi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "navigability",
+      "criterion_id": "jornada_principal",
+      "recommendation_text": "O critério \"Jornada principal do usuário\" está abaixo do corte. Inclua tem_navegacao, escolh, confirm. Começo, meio e fim: entrar → escolher → preencher → confirmar → acompanhar?",
+      "proposed_complement": "Para \"Jornada principal do usuário\": complementar com tem_navegacao, escolh, confirm. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": "Raphael Lima",
+          "locator": "Journey mapping",
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "navigability",
+      "criterion_id": "navegacao_telas",
+      "recommendation_text": "O critério \"Navegação entre telas\" está abaixo do corte. Inclua menu, tela, tem_navegacao. Dá para entender como o usuário vai de uma tela a outra? Menus, botões, voltar?",
+      "proposed_complement": "Para \"Navegação entre telas\": complementar com menu, tela, tem_navegacao. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Information Architecture: For the Web and Beyond",
+          "author": "Louis Rosenfeld, Peter Morville, Jorge Arango",
+          "locator": "https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/",
+          "snippet": "Information Architecture: For the Web and Beyond — Louis Rosenfeld, Peter Morville, Jorge Arango. Referência de UX/navegação/jornada (book). Tópicos: information-architecture, navi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "navigability",
+      "criterion_id": "simplicidade_foco",
+      "recommendation_text": "O critério \"Simplicidade e foco\" está abaixo do corte. Inclua simples, rápid, poucas telas. Evita excesso de telas e opções? O usuário entende rápido o que fazer?",
+      "proposed_complement": "Para \"Simplicidade e foco\": complementar com simples, rápid, poucas telas. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": "Raphael Lima",
+          "locator": "Navigation principles",
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "navigability",
+      "criterion_id": "viabilidade_mvp",
+      "recommendation_text": "O critério \"Viabilidade técnica para MVP\" está abaixo do corte. Inclua mvp, sem complexidade, futur. Construível numa primeira versão sem complexidade excessiva? Separa MVP de futuro?",
+      "proposed_complement": "Para \"Viabilidade técnica para MVP\": complementar com mvp, sem complexidade, futur. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "awesome-design-systems",
+          "author": "Alex Pate / GitHub community",
+          "locator": "https://github.com/alexpate/awesome-design-systems",
+          "snippet": "awesome-design-systems — Alex Pate / GitHub community. Referência de UX/navegação/jornada (repo). Tópicos: awesome-list, design-system, resources. Clone only after checking LICENSE",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "navigability",
+      "criterion_id": "dados_necessarios",
+      "recommendation_text": "O critério \"Informações e dados necessários\" está abaixo do corte. Inclua tem_dados, nome, preench. Está claro quais dados aparecem/são preenchidos? Nome, status, preço, documento?",
+      "proposed_complement": "Para \"Informações e dados necessários\": complementar com tem_dados, nome, preench. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Information Architecture: For the Web and Beyond",
+          "author": "Louis Rosenfeld, Peter Morville, Jorge Arango",
+          "locator": "https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/",
+          "snippet": "Information Architecture: For the Web and Beyond — Louis Rosenfeld, Peter Morville, Jorge Arango. Referência de UX/navegação/jornada (book). Tópicos: information-architecture, navi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "navigability",
+      "criterion_id": "tratamento_erros",
+      "recommendation_text": "O critério \"Tratamento de erros e exceções\" está abaixo do corte. Inclua erro, campo incompleto, validaç. Considera erro, campo incompleto, usuário sem acesso, pagamento recusado?",
+      "proposed_complement": "Para \"Tratamento de erros e exceções\": complementar com erro, campo incompleto, validaç. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": "Raphael Lima",
+          "locator": "Journey mapping",
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    },
+    {
+      "scorecard": "navigability",
+      "criterion_id": "valor_metrica",
+      "recommendation_text": "O critério \"Valor de negócio e métrica de sucesso\" está abaixo do corte. Inclua conversão, tempo economizado, sucesso. Está claro como saber se o produto funcionou? Conversão, tempo, satisfação?",
+      "proposed_complement": "Para \"Valor de negócio e métrica de sucesso\": complementar com conversão, tempo economizado, sucesso. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "references": [
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": "Raphael Lima",
+          "locator": "Journey mapping",
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    }
+  ],
+  "market_benchmarks": [
+    {
+      "insight": "O critério \"Clareza do problema ou oportunidade\" está abaixo do corte. Inclua problema, impacto, mensuráv. O problema é real, relevante, mensurável e prioritário? Há dor e urgência?",
+      "criterion_id": "clareza_problema",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 260–262 · Business Model Design Process",
+          "snippet": "[Page 260] seek alternative revenue streams, and explore the value of multiple distribution channels. Try out different business model patterns (see p. 52) to explore and test new ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "insight": "O critério \"Alinhamento estratégico\" está abaixo do corte. Inclua estratégi, crescimento, risco. Conectado a objetivos estratégicos, OKRs, crescimento, eficiência, risco?",
+      "criterion_id": "alinhamento_estrategico",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 218–221 · Evaluating Business Models",
+          "snippet": "[Page 218] evaluating business models Like seeing the doctor for an annual exam, regularly assessing a business model is an important management activity that allows an organizatio",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "insight": "O critério \"Proposta de valor\" está abaixo do corte. Inclua valor, diferenc, cliente. Resolve uma dor importante? Valor claro e diferenciado frente a alternativas?",
+      "criterion_id": "proposta_valor",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 29–33 · The 9 Building Blocks",
+          "snippet": "[Page 29] A Value Proposition creates value for a Customer Segment through a distinct mix of elements catering to that segment's needs. Values may be quantitative (e.g. price, spee",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "insight": "O critério \"Benefícios quantificados\" está abaixo do corte. Inclua redução de custo, receita, %. Ganhos objetivos: receita, redução de custo, produtividade, NPS, tempo, qualidade.",
+      "criterion_id": "beneficios_quantificados",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 38–44 · The 9 Building Blocks",
+          "snippet": "[Page 38] Brokerage fees This Revenue Stream derives from intermediation services performed on behalf of two or more parties. Credit card providers, for example, earn revenues by t",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    {
+      "insight": "O critério \"Atratividade financeira\" está abaixo do corte. Inclua roi, npv, capex. ROI, NPV/VPL, IRR/TIR, payback, margem, cash flow, CAPEX, OPEX, TCO, sensibilidade.",
+      "criterion_id": "atratividade_financeira",
+      "references": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 22–28 · The 9 Building Blocks",
+          "snippet": "[Page 22] Customer Segments An organization serves one or several Customer Segments. Value Propositions It seeks to solve customer problems and satisfy customer needs with value pr",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    }
+  ],
+  "complements_by_criterion": {
+    "business_case": {
+      "clareza_problema": "Para \"Clareza do problema ou oportunidade\": complementar com problema, impacto, mensuráv. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "alinhamento_estrategico": "Para \"Alinhamento estratégico\": complementar com estratégi, crescimento, risco. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "proposta_valor": "Para \"Proposta de valor\": complementar com valor, diferenc, cliente. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "beneficios_quantificados": "Para \"Benefícios quantificados\": complementar com redução de custo, receita, %. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "atratividade_financeira": "Para \"Atratividade financeira\": complementar com roi, npv, capex. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "viabilidade_op_tec": "Para \"Viabilidade operacional e tecnológica\": complementar com tecnologia, processo, dependênc. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "riscos_mitigadores": "Para \"Riscos e mitigadores\": complementar com risco, mitig, jurídic. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "plano_execucao": "Para \"Plano de execução / roadmap\": complementar com fase, owner, indicador. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "evidencias_premissas": "Para \"Evidências e qualidade das premissas\": complementar com dado, entrevista, transparent. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido."
+    },
+    "navigability": {
+      "clareza_objetivo": "Para \"Clareza do objetivo do produto\": complementar com problema, tem_navegacao. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "clareza_usuario": "Para \"Clareza do usuário-alvo\": complementar com usuário, operador, público. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "jornada_principal": "Para \"Jornada principal do usuário\": complementar com tem_navegacao, escolh, confirm. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "navegacao_telas": "Para \"Navegação entre telas\": complementar com menu, tela, tem_navegacao. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "simplicidade_foco": "Para \"Simplicidade e foco\": complementar com simples, rápid, poucas telas. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "viabilidade_mvp": "Para \"Viabilidade técnica para MVP\": complementar com mvp, sem complexidade, futur. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "dados_necessarios": "Para \"Informações e dados necessários\": complementar com tem_dados, nome, preench. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "tratamento_erros": "Para \"Tratamento de erros e exceções\": complementar com erro, campo incompleto, validaç. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido.",
+      "valor_metrica": "Para \"Valor de negócio e métrica de sucesso\": complementar com conversão, tempo economizado, sucesso. Descrever de forma concreta (números, papéis, etapas) alinhada ao business case submetido."
+    }
+  },
+  "references_by_criterion": {
+    "business_case": {
+      "clareza_problema": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 260–262 · Business Model Design Process",
+          "snippet": "[Page 260] seek alternative revenue streams, and explore the value of multiple distribution channels. Try out different business model patterns (see p. 52) to explore and test new ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Process",
+          "snippet": "indeed willing to pay for mobile connectivity, and Grameenphone became Bangladesh's leading telecommunications provider. Working from the Established Company Perspective } Prevent taming of bold ideas Established organizations tend to water down bold business model ideas. Your ch",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "Triple Bottom Line Business Models Earlier we shared the story of how Iqbal Quadir, an investment banker in New York, set out to build Grameenphone. His goal was to provide universal access to telecommunications services in remote, rural areas of his home country of Bangladesh. H",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ],
+      "alinhamento_estrategico": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 218–221 · Evaluating Business Models",
+          "snippet": "[Page 218] evaluating business models Like seeing the doctor for an annual exam, regularly assessing a business model is an important management activity that allows an organizatio",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "Outlines market needs and analyzes how well they are served What do customers need? Where are the biggest unsatisfi ed customer needs? What do customers really want to get done? Where is demand increasing? Declining? switching costs Describes elements related to customers switchi",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "[Page 210] Main Qs competitors (incumbents) Identifi es incumbent competitors and their relative strengths Who are our competitors? Who are the dominant players in our particular sector? What are their competitive advantages or disadvantages? Describe their main offers. Which Cus",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ],
+      "proposta_valor": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 29–33 · The 9 Building Blocks",
+          "snippet": "[Page 29] A Value Proposition creates value for a Customer Segment through a distinct mix of elements catering to that segment's needs. Values may be quantitative (e.g. price, spee",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "[Page 29] A Value Proposition creates value for a Customer Segment through a distinct mix of elements catering to that segment's needs. Values may be quantitative (e.g. price, speed of service) or qualitative (e.g. design, customer experience). Elements from the following non-exh",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "can be shared by its retail sales operations and the new cloud computing service unit. Multi-sided platforms (or multi-sided markets) Some organizations serve two or more interdependent Customer Segments. A credit card company, for example, needs a large base of credit card holde",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ],
+      "beneficios_quantificados": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 38–44 · The 9 Building Blocks",
+          "snippet": "[Page 38] Brokerage fees This Revenue Stream derives from intermediation services performed on behalf of two or more parties. Credit card providers, for example, earn revenues by t",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "[Page 29] A Value Proposition creates value for a Customer Segment through a distinct mix of elements catering to that segment's needs. Values may be quantitative (e.g. price, speed of service) or qualitative (e.g. design, customer experience). Elements from the following non-exh",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "[Page 241] production & quality control r&d hr, fi nance, etc. blancpain, omega, longines, rado tissot, certina, hamilton, mido swatch, fl ik fl ak high end and luxury segment mid segment mass market manufacturing plants brand portfolio watch sales VP CR CH CS KP KA KR R$ C$ smh ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ],
+      "atratividade_financeira": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 22–28 · The 9 Building Blocks",
+          "snippet": "[Page 22] Customer Segments An organization serves one or several Customer Segments. Value Propositions It seeks to solve customer problems and satisfy customer needs with value pr",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "llment excellency IT infra excellency large product range Amazon.com's main strengths and weaknesses in 2005: [Page 221] logistics partners affi liates fulfi llment it infrastructure & software development & maintenance online retail shop fulfi llment by amazon amazon web service",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "[Page 22] Customer Segments An organization serves one or several Customer Segments. Value Propositions It seeks to solve customer problems and satisfy customer needs with value propositions. Channels Value propositions are delivered to customers through communication, distributi",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ],
+      "viabilidade_op_tec": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 38–44 · The 9 Building Blocks",
+          "snippet": "proceeds to provide vendor financing to equipment customers, thus ensuring that orders are placed with Ericsson rather than competitors. What Key Resources do our Value Proposition",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "[Page 278] Aligning IT with Business Aligning information systems and business goals is fundamental to the success of an enterprise. Chief executives officers ask their chief information officers (CIOs), Do we have the right IT? How do we know? How can we best align our business ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "of implementation: turning your business model into a sustainable enterprise, or implementing it in an existing organization. To illustrate, we've combined the Canvas with Jay Galbraith's Star Model to suggest aspects of organizational design you may want to consider when executi",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ],
+      "riscos_mitigadores": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 260–262 · Business Model Design Process",
+          "snippet": "indeed willing to pay for mobile connectivity, and Grameenphone became Bangladesh's leading telecommunications provider. Working from the Established Company Perspective } Prevent ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "imposed on Nestlé's coffee business until Nespresso fi nally became successful. The organizational separation likely kept the Nespresso project from being cancelled during hard times. The story does not end there. In 2004 Nestlé aimed to introduce a new system, complementary to t",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "Outlines market needs and analyzes how well they are served What do customers need? Where are the biggest unsatisfi ed customer needs? What do customers really want to get done? Where is demand increasing? Declining? switching costs Describes elements related to customers switchi",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ],
+      "plano_execucao": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 254–256 · Business Model Design Process",
+          "snippet": "[Page 254] The business model design process we propose has five phases: Mobilize, Understand, Design, Implement, and Manage. As previously mentioned, the progression through these",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Strategy",
+          "snippet": "[Page 241] production & quality control r&d hr, fi nance, etc. blancpain, omega, longines, rado tissot, certina, hamilton, mido swatch, fl ik fl ak high end and luxury segment mid segment mass market manufacturing plants brand portfolio watch sales VP CR CH CS KP KA KR R$ C$ smh ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "[Page 278] Aligning IT with Business Aligning information systems and business goals is fundamental to the success of an enterprise. Chief executives officers ask their chief information officers (CIOs), Do we have the right IT? How do we know? How can we best align our business ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ],
+      "evidencias_premissas": [
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 137–139 · Customer Insights",
+          "snippet": "[Page 137] Customer InsIghts desIgn what does she see? describe what the customer sees in her environment • What does it look like? • Who surrounds her? • Who are her friends? • Wh",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Outlook",
+          "snippet": "[Page 278] Aligning IT with Business Aligning information systems and business goals is fundamental to the success of an enterprise. Chief executives officers ask their chief information officers (CIOs), Do we have the right IT? How do we know? How can we best align our business ",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        },
+        {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": null,
+          "locator": "p./seção Canvas",
+          "snippet": "[Page 45] It can be useful to distinguish between three motivations for creating partnerships: Optimization and economy of scale The most basic form of partnership or buyer-supplier relationship is designed to optimize the allocation of resources and activities. It is illogical f",
+          "collection": "kb-01-intake-business-case",
+          "url": null
+        }
+      ]
+    },
+    "navigability": {
+      "clareza_objetivo": [
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": "Raphael Lima",
+          "locator": "Navigation principles",
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ],
+      "clareza_usuario": [
+        {
+          "source": "Information Architecture: For the Web and Beyond",
+          "author": "Louis Rosenfeld, Peter Morville, Jorge Arango",
+          "locator": "https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/",
+          "snippet": "Information Architecture: For the Web and Beyond — Louis Rosenfeld, Peter Morville, Jorge Arango. Referência de UX/navegação/jornada (book). Tópicos: information-architecture, navi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ],
+      "jornada_principal": [
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": "Raphael Lima",
+          "locator": "Journey mapping",
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ],
+      "navegacao_telas": [
+        {
+          "source": "Information Architecture: For the Web and Beyond",
+          "author": "Louis Rosenfeld, Peter Morville, Jorge Arango",
+          "locator": "https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/",
+          "snippet": "Information Architecture: For the Web and Beyond — Louis Rosenfeld, Peter Morville, Jorge Arango. Referência de UX/navegação/jornada (book). Tópicos: information-architecture, navi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ],
+      "simplicidade_foco": [
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": "Raphael Lima",
+          "locator": "Navigation principles",
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ],
+      "viabilidade_mvp": [
+        {
+          "source": "awesome-design-systems",
+          "author": "Alex Pate / GitHub community",
+          "locator": "https://github.com/alexpate/awesome-design-systems",
+          "snippet": "awesome-design-systems — Alex Pate / GitHub community. Referência de UX/navegação/jornada (repo). Tópicos: awesome-list, design-system, resources. Clone only after checking LICENSE",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ],
+      "dados_necessarios": [
+        {
+          "source": "Information Architecture: For the Web and Beyond",
+          "author": "Louis Rosenfeld, Peter Morville, Jorge Arango",
+          "locator": "https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/",
+          "snippet": "Information Architecture: For the Web and Beyond — Louis Rosenfeld, Peter Morville, Jorge Arango. Referência de UX/navegação/jornada (book). Tópicos: information-architecture, navi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ],
+      "tratamento_erros": [
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": "Raphael Lima",
+          "locator": "Journey mapping",
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ],
+      "valor_metrica": [
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": "Raphael Lima",
+          "locator": "Journey mapping",
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funi",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample Journey Mapping Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Um mapa de jornada deve organizar etapas, objetivos do usuário, touchpoints, ações, emoções, dores, oportunidades e métricas. Para produtos digitais, ele deve ser conectado ao funil e aos eventos instrumentados.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        },
+        {
+          "source": "Sample UX Navigation Notes",
+          "author": null,
+          "locator": null,
+          "snippet": "Boa navegabilidade reduz carga cognitiva. O usuário precisa entender onde está, quais opções tem, qual ação principal executar e como voltar sem perder contexto.",
+          "collection": "kb-01-intake-ux",
+          "url": null
+        }
+      ]
+    }
+  }
+}

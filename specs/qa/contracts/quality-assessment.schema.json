@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/quality-assessment.schema.json",
+  "title": "Quality Assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessment_id",
+    "subject",
+    "scope",
+    "summary",
+    "assumptions",
+    "risks",
+    "executions",
+    "findings",
+    "residual_risks",
+    "recommendation",
+    "handoffs"
+  ],
+  "properties": {
+    "assessment_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "agent": { "type": "string", "const": "qa-quality-engineer" },
+    "subject": { "$ref": "#/$defs/subject" },
+    "scope": {
+      "type": "object",
+      "required": ["included", "excluded"],
+      "properties": {
+        "included": { "type": "array", "items": { "type": "string" } },
+        "excluded": { "type": "array", "items": { "type": "string" } },
+        "environment": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "assumptions": { "type": "array", "items": { "$ref": "#/$defs/assumption" } },
+    "risks": { "type": "array", "items": { "$ref": "#/$defs/risk" } },
+    "executions": { "type": "array", "items": { "$ref": "#/$defs/execution" } },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "residual_risks": { "type": "array", "items": { "$ref": "#/$defs/residualRisk" } },
+    "recommendation": {
+      "type": "object",
+      "required": ["status", "rationale", "confidence"],
+      "properties": {
+        "status": {
+          "enum": ["APPROVE", "APPROVE_WITH_CONDITIONS", "HOLD", "REJECT", "ADVISORY_ONLY"]
+        },
+        "rationale": { "type": "string" },
+        "confidence": { "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "conditions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "handoffs": { "type": "array", "items": { "$ref": "handoff.schema.json" } },
+    "evidence_references": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "subject": {
+      "type": "object",
+      "required": ["name", "identifier"],
+      "properties": {
+        "name": { "type": "string" },
+        "identifier": { "type": "string" },
+        "kind": { "enum": ["FEATURE", "ISSUE", "PR", "COMMIT", "BUILD", "IMAGE", "RELEASE", "DEPLOYMENT", "MODEL", "DATASET", "OTHER"] }
+      },
+      "additionalProperties": false
+    },
+    "assumption": {
+      "type": "object",
+      "required": ["statement", "impact_if_false"],
+      "properties": {
+        "statement": { "type": "string" },
+        "impact_if_false": { "type": "string" },
+        "owner": { "type": ["string", "null"] },
+        "status": { "enum": ["OPEN", "VALIDATED", "REJECTED"] }
+      },
+      "additionalProperties": false
+    },
+    "risk": {
+      "type": "object",
+      "required": ["risk_id", "title", "failure_mode", "tier", "score", "coverage_status"],
+      "properties": {
+        "risk_id": { "type": "string" },
+        "title": { "type": "string" },
+        "failure_mode": { "type": "string" },
+        "tier": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
+        "score": { "type": "integer", "minimum": 1, "maximum": 625 },
+        "coverage_status": { "enum": ["COVERED", "PARTIAL", "UNCOVERED", "ACCEPTED", "NOT_APPLICABLE"] },
+        "owner": { "type": ["string", "null"] },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "required": ["name", "status"],
+      "properties": {
+        "name": { "type": "string" },
+        "command": { "type": ["string", "null"] },
+        "environment": { "type": ["string", "null"] },
+        "status": { "enum": ["PLANNED", "IMPLEMENTED_NOT_EXECUTED", "PASSED", "FAILED", "SKIPPED", "BLOCKED", "INCONCLUSIVE", "NOT_APPLICABLE"] },
+        "duration_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "summary": { "type": ["string", "null"] },
+        "artifacts": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "required": ["finding_id", "title", "severity", "confidence", "status"],
+      "properties": {
+        "finding_id": { "type": "string" },
+        "title": { "type": "string" },
+        "severity": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"] },
+        "confidence": { "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "status": { "enum": ["OPEN", "FIXED_PENDING_RETEST", "VERIFIED", "ACCEPTED", "DUPLICATE", "NOT_REPRODUCIBLE"] },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "owner": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "residualRisk": {
+      "type": "object",
+      "required": ["description", "tier", "disposition"],
+      "properties": {
+        "description": { "type": "string" },
+        "tier": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
+        "disposition": { "enum": ["MITIGATE", "MONITOR", "TRANSFER", "ACCEPT", "AVOID", "UNRESOLVED"] },
+        "owner": { "type": ["string", "null"] },
+        "review_by": { "type": ["string", "null"], "format": "date" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

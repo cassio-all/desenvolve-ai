@@ -1,0 +1,147 @@
+{
+  "screens": [
+    {
+      "id": "login-e-acesso",
+      "name": "Login e acesso",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "escolher-selecionar-e-preencher-formul-rio"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "escolher-selecionar-e-preencher-formul-rio",
+      "name": "Escolher, selecionar e preencher formulário",
+      "kind": "create",
+      "route": "/escolher-selecionar-e-preencher-formul-rio",
+      "purpose": "Registrar um novo nota com os dados necessários.",
+      "primary_actions": [
+        "escolher,",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-nota",
+          "entity": "nota",
+          "fields": [
+            {
+              "name": "valor",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false
+            },
+            {
+              "name": "data",
+              "type": "date",
+              "required": true
+            },
+            {
+              "name": "solicitante",
+              "type": "text",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createNota",
+          "method": "POST",
+          "path": "/v1/notas"
+        }
+      ],
+      "next_screens": [
+        "confirmar-e-acompanhar-status"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "confirmar-e-acompanhar-status",
+      "name": "Confirmar e acompanhar status",
+      "kind": "detail",
+      "route": "/confirmar-e-acompanhar-status",
+      "purpose": "Revisar e confirmar um nota.",
+      "primary_actions": [
+        "confirmar",
+        "voltar"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "getNota",
+          "method": "GET",
+          "path": "/v1/notas/{notaId}"
+        }
+      ],
+      "next_screens": [
+        "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "item não encontrado (404)",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "name": "Menu, botão, voltar e próximo entre telas e páginas com nave",
+      "kind": "generic",
+      "route": "/menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "purpose": "Etapa 'Menu, botão, voltar e próximo entre telas e páginas com nave' do fluxo do usuário.",
+      "primary_actions": [
+        "menu,"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listNotas",
+          "method": "GET",
+          "path": "/v1/notas"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "Nenhum nota ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "login-e-acesso",
+        "escolher-selecionar-e-preencher-formul-rio",
+        "confirmar-e-acompanhar-status",
+        "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave"
+      ]
+    },
+    {
+      "alternates": [
+        [
+          "escolher-selecionar-e-preencher-formul-rio",
+          "erro-validacao"
+        ]
+      ]
+    }
+  ]
+}

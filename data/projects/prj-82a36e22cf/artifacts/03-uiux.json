@@ -1,0 +1,72 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Login e acesso",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 2,
+      "screen": "Escolher, selecionar e preencher formulário",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 3,
+      "screen": "Confirmar e acompanhar status",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 4,
+      "screen": "Menu, botão, voltar e próximo entre telas e páginas com navegação. Produto/app/plataforma simples, com foco, MVP mínimo, intuitivo, claro e rápido. MVP viável na primeira versão com escopo; futuro em fase 2/backlog. Campos: nome, status, preço, documento, histórico. Trata erro, exceção, campo incompleto, sem acesso e recusado, com validação e feedback. Usuário: cliente, gestor, operador, admin (persona). Métrica: conversão, tempo economizado, satisfação e sucesso.",
+      "interaction": "click/submit"
+    }
+  ],
+  "interaction_map": {
+    "Login e acesso": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Escolher, selecionar e preencher formulário": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Confirmar e acompanhar status": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Menu, botão, voltar e próximo entre telas e páginas com navegação. Produto/app/plataforma simples, com foco, MVP mínimo, intuitivo, claro e rápido. MVP viável na primeira versão com escopo; futuro em fase 2/backlog. Campos: nome, status, preço, documento, histórico. Trata erro, exceção, campo incompleto, sem acesso e recusado, com validação e feedback. Usuário: cliente, gestor, operador, admin (persona). Métrica: conversão, tempo economizado, satisfação e sucesso.": [
+      "hover",
+      "click",
+      "validate"
+    ]
+  },
+  "ui_sketches_ref": [
+    "input/home.png"
+  ],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Mapeie a jornada do usuário e as interações de interface a partir da especificação de navegação: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

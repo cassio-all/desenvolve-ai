@@ -1,0 +1,1 @@
+Portal de Reembolsos Corporativos: colaboradores perdem horas lancando reembolsos em planilhas e perdem prazos. Queremos upload da nota, aprovacao do gestor e pagamento, reduzindo o ciclo de dez para dois dias e eliminando retrabalho.

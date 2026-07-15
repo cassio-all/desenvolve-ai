@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "internos": [
+      "ERP",
+      "planilhas"
+    ],
+    "externos": [
+      "APIs parceiras"
+    ],
+    "não_estruturados": [
+      "input/home.png"
+    ]
+  },
+  "etl": [
+    "coleta",
+    "extração",
+    "limpeza",
+    "chunking",
+    "embeddings",
+    "carga"
+  ],
+  "models": {
+    "transacional": "3FN (ER)",
+    "analítico": "star schema (dimensional)"
+  },
+  "deployment": "híbrido (Postgres local + data lake em nuvem)",
+  "entities": [
+    "usuario",
+    "transacao",
+    "produto"
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Projete a arquitetura de dados: fluxos internos/externos, estruturados e não estruturados, ETL e modelo de disponibilização (ER e dimensional). Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

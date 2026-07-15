@@ -1,0 +1,61 @@
+# Modelo de dados — Portal de Reembolsos. Problema: colaboradores perdem horas
+
+Entidades do domínio, campos e regras.
+
+## Nota
+| Campo | Tipo | Obrigatório |
+|---|---|---|
+| id | integer | não |
+| codigo | string | não |
+| nome | string | sim |
+| status | string | não |
+| valor | number | sim |
+| descricao | string | não |
+| origem | string | não |
+| projeto_id | string | não |
+
+**Regras:** valor deve ser maior que zero; campos obrigatórios preenchidos: nome, valor
+
+## Colaborador
+| Campo | Tipo | Obrigatório |
+|---|---|---|
+| id | integer | não |
+| codigo | string | não |
+| nome | string | sim |
+| status | string | não |
+| valor | number | sim |
+| descricao | string | não |
+| origem | string | não |
+| projeto_id | string | não |
+| email | string | sim |
+| papel | string | não |
+
+**Regras:** valor deve ser maior que zero; campos obrigatórios preenchidos: nome, valor, email
+
+## Valor
+| Campo | Tipo | Obrigatório |
+|---|---|---|
+| id | integer | não |
+| codigo | string | não |
+| nome | string | sim |
+| status | string | não |
+| valor | number | sim |
+| descricao | string | não |
+| origem | string | não |
+| projeto_id | string | não |
+
+**Regras:** valor deve ser maior que zero; campos obrigatórios preenchidos: nome, valor
+
+## Centro
+| Campo | Tipo | Obrigatório |
+|---|---|---|
+| id | integer | não |
+| codigo | string | não |
+| nome | string | sim |
+| status | string | não |
+| valor | number | sim |
+| descricao | string | não |
+| origem | string | não |
+| projeto_id | string | não |
+
+**Regras:** valor deve ser maior que zero; campos obrigatórios preenchidos: nome, valor

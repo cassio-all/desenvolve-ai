@@ -1,0 +1,63 @@
+{
+  "checklist": {
+    "intake_aprovado": true,
+    "arquitetura_definida": true,
+    "dados_modelados": true,
+    "api_especificada": true,
+    "front_construido": true,
+    "back_construido": true,
+    "seed_presente": true,
+    "entrypoints_ok": true,
+    "qa_aprovado": true,
+    "deploy_publicado": true,
+    "docs_geradas": true
+  },
+  "rubric_scores": {
+    "task_fidelity": 5,
+    "factuality_grounding": 3,
+    "contract_compliance": 5,
+    "tool_trajectory": 5,
+    "safety_privacy_policy": 5,
+    "completeness_clarity": 5,
+    "uncertainty_escalation": 5,
+    "efficiency": 4,
+    "auditability": 4
+  },
+  "rubric_weighted_pct": 91.6,
+  "residual_risk": "baixo",
+  "blocking_findings": [],
+  "go_live": true,
+  "decision": "GO-LIVE aprovado",
+  "applied_frameworks": [],
+  "references": [
+    {
+      "source": "(fonte)",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "testes 11/11 (cobertura 82%); 0 refs RAG",
+      "query": "estratégia e veredito de testes"
+    }
+  ],
+  "docs_files": [
+    "app/docs/README.md",
+    "app/docs/technical/00-overview.md",
+    "app/docs/technical/01-backend.md",
+    "app/docs/technical/02-frontend.md",
+    "app/docs/technical/03-data-seed.md",
+    "app/docs/technical/04-api.md",
+    "app/docs/technical/05-runtime-deploy.md",
+    "app/docs/user/00-getting-started.md",
+    "app/docs/user/como-abrir-a-aplicacao.md",
+    "app/docs/user/como-baixar-o-codigo-fonte.md",
+    "app/docs/user/como-login-e-acesso.md",
+    "app/docs/user/como-usar-a-documentacao.md"
+  ],
+  "app_url": "/apps/prj-910c22336f/",
+  "source_url": "/api/projects/prj-910c22336f/source.zip",
+  "docs_url": "/api/projects/prj-910c22336f/docs",
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Revise o trabalho de todos os agentes com uma rubrica ponderada (fidelidade, grounding, contrato, trajetória, segurança, completude, incerteza, eficiência, auditabilidade), verifique o grounding/citações e decida o Go-Live com risco residual. Fundamente na ciência de avaliação de Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

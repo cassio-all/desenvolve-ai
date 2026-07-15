@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/devsecops-finding.schema.json",
+  "title": "DevSecOps Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "status",
+    "severity",
+    "confidence",
+    "category",
+    "asset",
+    "evidence",
+    "failure_mode",
+    "impact",
+    "likelihood",
+    "exposure",
+    "reachability",
+    "recommendation",
+    "verification",
+    "owner"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^SEC-[0-9]{4,}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 8
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "IN_PROGRESS",
+        "READY_FOR_VERIFICATION",
+        "REMEDIATED",
+        "ACCEPTED_RISK",
+        "FALSE_POSITIVE",
+        "CLOSED"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFORMATIONAL"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "CONFIRMED",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ]
+    },
+    "category": {
+      "type": "string"
+    },
+    "cwe": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "standards": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "name",
+        "environment"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "component": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "reference"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "FILE",
+              "COMMAND",
+              "TEST",
+              "LOG",
+              "SCAN",
+              "ARTIFACT",
+              "CONFIG",
+              "OBSERVATION"
+            ]
+          },
+          "reference": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "tool_version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "failure_mode": {
+      "type": "string"
+    },
+    "attack_path": {
+      "type": "string"
+    },
+    "impact": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "likelihood": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "exposure": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "reachability": {
+      "enum": [
+        "CONFIRMED",
+        "LIKELY",
+        "UNKNOWN",
+        "UNLIKELY",
+        "NOT_REACHABLE_WITH_EVIDENCE"
+      ]
+    },
+    "compensating_controls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendation": {
+      "type": "string"
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "due_condition": {
+      "type": "string"
+    },
+    "exception_id": {
+      "type": "string"
+    },
+    "residual_risk": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

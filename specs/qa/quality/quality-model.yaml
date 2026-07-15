@@ -1,0 +1,75 @@
+model_version: "1.0"
+name: Adaptive Software Product Quality Model
+instructions: >-
+  These weights are a baseline, not a universal scorecard. Reweight by product context,
+  regulatory exposure, architecture, users, and change risk. A critical policy breach can
+  override any weighted aggregate.
+
+attributes:
+  functional_suitability:
+    default_weight: 20
+    questions:
+      - Are required business outcomes correct and complete?
+      - Are boundaries, negative paths, and state transitions handled?
+      - Are calculations, money, dates, locale, and precision correct?
+  reliability_resilience:
+    default_weight: 14
+    questions:
+      - Does the system tolerate dependency, network, and partial failures?
+      - Are retries, idempotency, ordering, degradation, failover, backup, and recovery safe?
+  security_privacy:
+    default_weight: 14
+    questions:
+      - Are authentication, authorization, tenant isolation, secrets, and abuse controls correct?
+      - Are privacy, retention, consent, export, and deletion requirements satisfied?
+  performance_efficiency:
+    default_weight: 10
+    questions:
+      - Are latency, throughput, capacity, resources, and cost within objectives?
+      - Does behavior remain acceptable under peak, spike, stress, and endurance conditions?
+  compatibility_portability:
+    default_weight: 7
+    questions:
+      - Are APIs, events, schemas, clients, browsers, devices, and operating systems compatible?
+      - Are upgrades, migrations, and rollback paths supported?
+  usability_accessibility:
+    default_weight: 8
+    questions:
+      - Can target users complete critical journeys and recover from errors?
+      - Is the experience keyboard, screen-reader, zoom, reflow, and platform accessible?
+  maintainability_testability:
+    default_weight: 10
+    questions:
+      - Can behavior be isolated, controlled, observed, and tested at appropriate layers?
+      - Are tests understandable, deterministic, fast enough, and owned?
+  operability_observability:
+    default_weight: 9
+    questions:
+      - Can failures be detected, correlated, diagnosed, mitigated, and audited?
+      - Are metrics, logs, traces, alerts, runbooks, flags, and rollback adequate?
+  data_ai_quality:
+    default_weight: 8
+    conditional: true
+    questions:
+      - Are data contracts, completeness, validity, lineage, drift, and permissions correct?
+      - Are AI outputs useful, grounded, safe, robust, reproducible enough, and cost-effective?
+
+override_rules:
+  automatic_reject_candidates:
+    - confirmed broad privilege escalation or cross-tenant data exposure
+    - irreversible unmitigated loss or corruption of critical data
+    - known safety or legal violation without approved containment
+    - inability to rollback or stop a destructive rollout when policy requires it
+  automatic_hold_candidates:
+    - critical required test not executed
+    - subject version or environment cannot be identified
+    - release evidence belongs to a different build or configuration
+    - unresolved high-severity finding without accountable risk acceptance
+
+rating_scale:
+  0: No evidence or unacceptable.
+  1: Severe gaps; control ineffective.
+  2: Material gaps; significant risk.
+  3: Adequate for stated scope with known limitations.
+  4: Strong evidence and minor residual risk.
+  5: Exceptional, repeatable, and operationally proven.

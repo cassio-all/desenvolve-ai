@@ -1,0 +1,1 @@
+Novos funcionarios levam semanas para se integrar por falta de um fluxo claro; queremos um portal de onboarding com checklist, documentos e acompanhamento, reduzindo o tempo de integracao de forma mensuravel e melhorando a experiencia.

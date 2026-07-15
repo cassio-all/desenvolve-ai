@@ -1,0 +1,49 @@
+{
+  "jobs_to_be_done": [
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:",
+    "Plano Estratégico de Carreira\nMódulo 5\nRoadmap de Evolução\nExemplo\nObjetivo:",
+    "Qual empresa quero trabalhar?"
+  ],
+  "pain_points": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundial encontra-se desempregada, representando aproximadamente 230 milhões de pessoas.",
+    "por que foi rejeitado\nquais competências estavam faltando\nse o currículo estava mal escrito\nse o ATS sequer conseguiu interpretar seu currículo\nExiste uma enorme assimetria de informação entre empresas e candidatos.",
+    "Problema de Mercado\nO candidato não conhece as regras do jogo.",
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:"
+  ],
+  "kpis": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Apro",
+    "Score de aderência\nExemplo\n83%\nMostrando:",
+    "\"Você possui 72% de aderência comparado aos profissionais contratados.\"\nTambém responde:",
+    "melhor custo-benefício\nmaior aderência\ntempo necessário\nretorno esperado\nMódulo 8\nSimulado"
+  ],
+  "actors": [
+    "cliente",
+    "usuário"
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "o usuário envia o formulário de aluno",
+      "then": "os campos obrigatórios (nome, data) devem estar preenchidos",
+      "entity": "aluno",
+      "testable": true
+    },
+    {
+      "id": "BR-02",
+      "when": "há dados pessoais no fluxo",
+      "then": "texto: ",
+      "entity": "aluno",
+      "testable": false
+    },
+    {
+      "id": "BR-03",
+      "when": "há dados pessoais no fluxo",
+      "then": "referencias: []",
+      "entity": "aluno",
+      "testable": false
+    }
+  ],
+  "analysis": "# Análise de Negócio — CareerMatch AI\n\n## 1. Jornada de Negócio (Business Journey)\n\n**Fluxo macro do usuário primário (candidato):**\n\n| Etapa | Descrição | Módulos envolvidos |\n|-------|-----------|-------------------|\n| 1. Onboarding | Cadastro via SSO (Google, Microsoft, LinkedIn, Indeed, GitHub) | Autenticação |\n| 2. Consolidação de perfil | Importação automática de currículo, LinkedIn, GitHub, certificações, portfólio → Perfil Profissional Unificado | Resume/LinkedIn Agent |\n| 3. Seleção de vaga | Usuário informa URL (LinkedIn/Indeed/Workday) ou PDF | Job Finder |\n| 4. Interpretação da vaga | IA extrai hard/soft skills, senioridade, ferramentas, palavras-chave ATS, competências implícitas | ATS Agent |\n| 5. Diagnóstico | Cálculo de ATS Match Score + Gap Analysis | Módulo 1 |\n| 6. Otimização | Reescrita do currículo (sem inventar dados) e geração de formatos | Módulo 2 |\n| 7. Inteligência competitiva | Benchmark contra perfis contratados | Módulo 3 |\n| 8. Estratégia | SWOT + Roadmap + Coach + Cursos | Módulos 4–7 |\n| 9. Preparação | Simulação de entrevistas + Salary Intelligence | Módulos 8–9 |\n| 10. Candidatura assistida | Career Digital Twin decide onde e como aplicar | Módulos 10–11 |\n| 11. Monitoramento contínuo | Acompanhamento vitalício (Career OS) | Todos |\n\n**Jornada comercial:** Freemium (aquisição viral) → conversão Premium/Executive → expansão B2B/Enterprise (white-label).\n\n---\n\n## 2. Jobs To Be Done (JTBD)\n\n**Candidato (primário):**\n- Quando aplico a uma vaga, quero saber **por que fui/serei rejeitado**, para corrigir antes de enviar.\n- Quando meu currículo é lido por um ATS, quero garantir que ele **seja interpretado corretamente**, para não ser filtrado indevidamente.\n- Quando não sei minhas lacunas, quero **comparar-me com quem foi contratado**, para entender o que me falta.\n- Quando negocio salário, quero **dados de mercado confiáveis**, para não ficar em desvantagem.\n- Quando vou a uma entrevista, quero **treinar e receber feedback objetivo**, para aumentar minha confiança.\n\n**Profissional empregado (secundário):**\n- Quando planejo minha carreira de longo prazo, quero um **roadmap acionável (ano a ano)**, para alcançar um cargo-alvo.\n\n**Empresas/Universidades (terciário):**\n- Quando quero medir empregabilidade de alunos/candidatos, quero uma **ferramenta white-label**, para acompanhar resultados em escala.\n\n---\n\n## 3. Pain Points\n\n| # | Pain Point | Ator afetado |\n|---|-----------|--------------|\n| P1 | Rejeição sem justificativa (\"assimetria de informação\") | Candidato |\n| P2 | Currículo não interpretado pelo ATS | Candidato |\n| P3 | Desconhecimento das competências faltantes | Candidato |",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

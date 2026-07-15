@@ -1,0 +1,172 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Login",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 2,
+      "screen": "Escolher, selecionar, preencher",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 3,
+      "screen": "Confirmar, acompanhar, status.",
+      "interaction": "click/submit"
+    }
+  ],
+  "screens": [
+    {
+      "id": "login",
+      "name": "Login",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "escolher-selecionar-preencher"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "escolher-selecionar-preencher",
+      "name": "Escolher, selecionar, preencher",
+      "kind": "create",
+      "route": "/escolher-selecionar-preencher",
+      "purpose": "Registrar um novo usuario com os dados necessários.",
+      "primary_actions": [
+        "escolher,",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-usuario",
+          "entity": "usuario",
+          "fields": [
+            {
+              "name": "nome",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "documento",
+              "type": "text",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createUsuario",
+          "method": "POST",
+          "path": "/v1/usuarios"
+        }
+      ],
+      "next_screens": [
+        "confirmar-acompanhar-status"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "confirmar-acompanhar-status",
+      "name": "Confirmar, acompanhar, status.",
+      "kind": "detail",
+      "route": "/confirmar-acompanhar-status",
+      "purpose": "Revisar e confirmar um usuario.",
+      "primary_actions": [
+        "confirmar",
+        "voltar"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "getUsuario",
+          "method": "GET",
+          "path": "/v1/usuarios/{usuarioId}"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "",
+      "error_states": [
+        "item não encontrado (404)",
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "login",
+        "escolher-selecionar-preencher",
+        "confirmar-acompanhar-status"
+      ]
+    },
+    {
+      "alternates": [
+        [
+          "escolher-selecionar-preencher",
+          "erro-validacao"
+        ]
+      ]
+    }
+  ],
+  "interaction_map": {
+    "Login": [
+      "entrar"
+    ],
+    "Escolher, selecionar, preencher": [
+      "escolher,",
+      "salvar"
+    ],
+    "Confirmar, acompanhar, status.": [
+      "confirmar",
+      "voltar"
+    ]
+  },
+  "ui_sketches_ref": [
+    "input/x.png"
+  ],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Mapeie a jornada do usuário e as interações de interface a partir da especificação de navegação: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

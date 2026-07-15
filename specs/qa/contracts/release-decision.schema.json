@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/release-decision.schema.json",
+  "title": "Release Quality Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "subject",
+    "decision",
+    "rationale",
+    "scope",
+    "environment",
+    "executed_checks",
+    "unexecuted_checks",
+    "findings",
+    "residual_risks",
+    "conditions",
+    "owners",
+    "evidence_references",
+    "confidence"
+  ],
+  "properties": {
+    "decision_id": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "subject": {
+      "type": "object",
+      "required": ["name", "identifier"],
+      "properties": {
+        "name": { "type": "string" },
+        "identifier": { "type": "string" },
+        "artifact_digest": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "decision": { "enum": ["APPROVE", "APPROVE_WITH_CONDITIONS", "HOLD", "REJECT"] },
+    "rationale": { "type": "string", "minLength": 1 },
+    "scope": {
+      "type": "object",
+      "required": ["included", "excluded"],
+      "properties": {
+        "included": { "type": "array", "items": { "type": "string" } },
+        "excluded": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "environment": { "type": "string" },
+    "executed_checks": { "type": "array", "items": { "$ref": "#/$defs/check" } },
+    "unexecuted_checks": { "type": "array", "items": { "$ref": "#/$defs/unexecuted" } },
+    "findings": { "type": "array", "items": { "type": "string" } },
+    "residual_risks": { "type": "array", "items": { "type": "string" } },
+    "conditions": { "type": "array", "items": { "type": "string" } },
+    "owners": { "type": "array", "items": { "type": "string" } },
+    "rollback_or_stop_criteria": { "type": "array", "items": { "type": "string" } },
+    "monitoring_requirements": { "type": "array", "items": { "type": "string" } },
+    "evidence_references": { "type": "array", "items": { "type": "string" } },
+    "confidence": { "enum": ["LOW", "MEDIUM", "HIGH"] },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "required": ["name", "status"],
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "enum": ["PASSED", "FAILED", "SKIPPED", "BLOCKED", "INCONCLUSIVE"] },
+        "command": { "type": ["string", "null"] },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "unexecuted": {
+      "type": "object",
+      "required": ["name", "reason", "risk"],
+      "properties": {
+        "name": { "type": "string" },
+        "reason": { "type": "string" },
+        "risk": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
+        "owner": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

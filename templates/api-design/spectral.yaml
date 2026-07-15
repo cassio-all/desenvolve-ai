@@ -1,0 +1,73 @@
+extends: [spectral:oas]
+
+rules:
+  operation-operationId:
+    description: Every operation must have an operationId.
+    severity: error
+    given: $.paths[*][*]
+    then:
+      field: operationId
+      function: truthy
+
+  operation-summary:
+    description: Every operation must have a summary.
+    severity: warn
+    given: $.paths[*][*]
+    then:
+      field: summary
+      function: truthy
+
+  operation-tags:
+    description: Every operation must have at least one tag.
+    severity: error
+    given: $.paths[*][*]
+    then:
+      field: tags
+      function: truthy
+
+  operation-security-defined:
+    description: Every operation must explicitly define security, even when public.
+    severity: warn
+    given: $.paths[*][*]
+    then:
+      field: security
+      function: defined
+
+  no-rpc-paths:
+    description: Avoid RPC-style action prefixes in paths.
+    severity: warn
+    given: $.paths.*~
+    then:
+      function: pattern
+      functionOptions:
+        notMatch: "^/(get|create|update|delete|remove)[A-Z].*"
+
+  path-kebab-case:
+    description: Path segments should use lowercase kebab-case, except path parameters.
+    severity: warn
+    given: $.paths.*~
+    then:
+      function: pattern
+      functionOptions:
+        match: "^(/[a-z0-9{}.-]+)+(:[a-zA-Z0-9]+)?$"
+
+  problem-details-response:
+    description: Error responses should reference ProblemDetails schema.
+    severity: warn
+    given: $.paths[*][*].responses[?(@property >= 400)].content.application~1problem+json.schema
+    then:
+      function: truthy
+
+  no-ambiguous-success:
+    description: Avoid declaring only 200 for mutating create operations.
+    severity: warn
+    given: $.paths[*].post.responses
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          anyOf:
+            - required: ["201"]
+            - required: ["202"]
+            - required: ["204"]
+            - required: ["200"]

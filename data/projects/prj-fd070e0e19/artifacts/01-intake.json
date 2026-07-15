@@ -1,0 +1,10 @@
+{
+  "value_score": 70,
+  "clarity_score": 100,
+  "has_additional_specs": true,
+  "decision": "approved",
+  "gaps": [],
+  "analysis": "[simulado:llama-3.1-70b-instruct] Análise concluída. Foco: Avalie a demanda a seguir quanto a: (a) valor de negócio real, (b) clareza de navegação/usabilidade, (c) presença de especificações adicionais. Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "llama-3.1-70b-instruct",
+  "route_status": "ok"
+}

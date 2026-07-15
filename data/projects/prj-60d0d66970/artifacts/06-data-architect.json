@@ -1,0 +1,112 @@
+{
+  "sources": {
+    "internos": [
+      "seed sintético da fábrica"
+    ],
+    "externos": [],
+    "não_estruturados": [
+      "input/home.png"
+    ]
+  },
+  "etl": [
+    "coleta",
+    "extração",
+    "limpeza",
+    "validação (qualidade)",
+    "chunking",
+    "embeddings",
+    "carga"
+  ],
+  "models": {
+    "transacional": "3FN (ER)",
+    "analítico": "star schema (dimensional)"
+  },
+  "medallion": [
+    "bronze (bruto)",
+    "silver (limpo/conformado)",
+    "gold (consumo)"
+  ],
+  "deployment": "híbrido (Postgres local + lakehouse/table format em nuvem)",
+  "entities": [
+    "colaborador",
+    "solicitacao",
+    "aprovacao",
+    "anexo"
+  ],
+  "seed": {
+    "project_id": "prj-60d0d66970",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "colaborador",
+      "solicitacao",
+      "aprovacao",
+      "anexo"
+    ],
+    "records_per_entity": 8,
+    "total_records": 32
+  },
+  "has_real_sources": false,
+  "governance": {
+    "ownership": "dono por domínio (data as a product)",
+    "quality": [
+      "completude",
+      "unicidade",
+      "validade",
+      "frescor"
+    ],
+    "lineage": "linhagem coluna a coluna + catálogo de metadados",
+    "privacy": "classificação de PII, LGPD, mascaramento e retenção",
+    "access": "menor privilégio por papel/coleção"
+  },
+  "ml_ai_lifecycle": [
+    "ingestão",
+    "chunking",
+    "embeddings",
+    "index (vector DB)",
+    "retrieval + reranking",
+    "avaliação (groundedness)",
+    "monitoramento de drift"
+  ],
+  "data_contracts": [
+    {
+      "dataset": "colaborador",
+      "owner": "domínio",
+      "sla": "frescor D+1",
+      "schema": "ver schema.sql"
+    },
+    {
+      "dataset": "solicitacao",
+      "owner": "domínio",
+      "sla": "frescor D+1",
+      "schema": "ver schema.sql"
+    },
+    {
+      "dataset": "aprovacao",
+      "owner": "domínio",
+      "sla": "frescor D+1",
+      "schema": "ver schema.sql"
+    },
+    {
+      "dataset": "anexo",
+      "owner": "domínio",
+      "sla": "frescor D+1",
+      "schema": "ver schema.sql"
+    }
+  ],
+  "applied_frameworks": [],
+  "references": [],
+  "adrs": [
+    {
+      "id": "ADR-D01",
+      "title": "Modelagem híbrida (3FN transacional + star schema analítico) com lakehouse e RAG",
+      "status": "aceito",
+      "context": "Necessidade de OLTP consistente e analítico performático; mais RAG sobre conhecimento não estruturado.",
+      "decision": "Postgres (3FN) para transacional; camadas medallion e star schema para analítico; ChromaDB para busca vetorial (RAG). Seed sintético quando não houver fontes reais.",
+      "consequences": "Clareza de contratos e governança; custo de manter dois modelos, mitigado por pipelines de qualidade e linhagem. App sobe navegável mesmo sem dataset do cliente."
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Projete a arquitetura de dados (fontes, ETL/ELT, modelagem ER e dimensional, disponibilização, governança e — quando houver IA — o ciclo de RAG/MLOps). Garanta seed de dados (sintético se não houver fontes reais) para a app funcionar. Fundamente as decisões nas referências recupe Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

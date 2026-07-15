@@ -1,0 +1,25 @@
+# Imagem da API + orquestrador da fábrica (camada de aplicação).
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Dependências primeiro (cache de camada)
+COPY requirements.txt .
+RUN pip install -U pip && pip install -r requirements.txt
+
+# Código + assets necessários ao runtime e ao bootstrap de conhecimento
+COPY src/ ./src/
+COPY frontend/ ./frontend/
+COPY specs/ ./specs/
+COPY docs/ ./docs/
+COPY scripts/ ./scripts/
+COPY infra/api-entrypoint.sh ./entrypoint.sh
+RUN chmod +x ./entrypoint.sh
+
+EXPOSE 8000
+# O entrypoint semeia as bases (idempotente) e então sobe o uvicorn.
+ENTRYPOINT ["./entrypoint.sh"]

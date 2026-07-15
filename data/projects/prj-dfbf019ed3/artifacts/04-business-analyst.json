@@ -1,0 +1,56 @@
+{
+  "jobs_to_be_done": [
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:",
+    "Plano Estratégico de Carreira\nMódulo 5\nRoadmap de Evolução\nExemplo\nObjetivo:",
+    "Qual empresa quero trabalhar?"
+  ],
+  "pain_points": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundial encontra-se desempregada, representando aproximadamente 230 milhões de pessoas.",
+    "por que foi rejeitado\nquais competências estavam faltando\nse o currículo estava mal escrito\nse o ATS sequer conseguiu interpretar seu currículo\nExiste uma enorme assimetria de informação entre empresas e candidatos.",
+    "Problema de Mercado\nO candidato não conhece as regras do jogo.",
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:"
+  ],
+  "kpis": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Apro",
+    "Score de aderência\nExemplo\n83%\nMostrando:",
+    "\"Você possui 72% de aderência comparado aos profissionais contratados.\"\nTambém responde:",
+    "melhor custo-benefício\nmaior aderência\ntempo necessário\nretorno esperado\nMódulo 8\nSimulado"
+  ],
+  "actors": [
+    "cliente",
+    "usuário"
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "o usuário envia o formulário de aluno",
+      "then": "os campos obrigatórios (nome, data) devem estar preenchidos",
+      "entity": "aluno",
+      "testable": true
+    },
+    {
+      "id": "BR-02",
+      "when": "o usuário envia o formulário de aluno",
+      "then": "os campos obrigatórios (nome, data) devem estar preenchidos",
+      "entity": "aluno",
+      "testable": true
+    },
+    {
+      "id": "BR-03",
+      "when": "há dados pessoais no fluxo",
+      "then": "texto: # Dados do domínio Carrermatch.docx\nDados do domínio:\n- candidato\n- currículo\n- experiência profissional\n- competência\n- certificação\n- vaga\n- empresa\n- análise ATS\n- match score\n- recomendação de currículo\n- simulação de entrevista\n- plano de carreira\n- candidatura/status",
+      "entity": "aluno",
+      "testable": false
+    },
+    {
+      "id": "BR-04",
+      "when": "há dados pessoais no fluxo",
+      "then": "referencias: []",
+      "entity": "aluno",
+      "testable": false
+    }
+  ],
+  "analysis": "# Análise de Negócio — CareerMatch AI\n\n## 1. Jornada de Negócio (End-to-End)\n\n| Fase | Etapa | Descrição |\n|------|-------|-----------|\n| **Aquisição** | Cadastro/Login | OAuth via Google, Microsoft, LinkedIn, Indeed, GitHub |\n| **Onboarding** | Importação de dados | Consolidação de currículo, LinkedIn, GitHub, certificações → Perfil Profissional Unificado |\n| **Definição de alvo** | Escolha da vaga | Input via URL (LinkedIn/Indeed/Workday) ou PDF |\n| **Diagnóstico** | Interpretação da vaga + ATS Match Score | Extração de skills e cálculo de aderência (ex: 83%) |\n| **Otimização** | Resume Optimizer | Reescrita ATS-friendly em múltiplos formatos |\n| **Inteligência estratégica** | Competitive Intelligence + SWOT + Salary | Benchmark contra contratados, análise de gaps |\n| **Planejamento** | Roadmap + Career Coach + Cursos | Plano plurianual e recomendações personalizadas |\n| **Preparação** | Simulador de Entrevistas | Feedback multidimensional |\n| **Aplicação contínua** | Job Finder + Career Digital Twin | Monitoramento e decisão automatizada de candidatura |\n| **Monetização** | Conversão Freemium → Premium/Executive/Enterprise | Recorrência (MRR/ARR) |\n\n---\n\n## 2. Jobs To Be Done (JTBD)\n\n**Candidato (primário):**\n- Quando envio meu currículo, quero saber **por que sou rejeitado**, para corrigir e aumentar minhas chances.\n- Quando aplico para uma vaga, quero saber **se meu currículo passa no ATS**, para não ser filtrado automaticamente.\n- Quando me comparo ao mercado, quero saber **o que os contratados têm que eu não tenho**, para fechar o gap.\n- Quando me preparo para entrevista, quero **treinar com feedback objetivo**, para chegar confiante.\n- Quando negocio salário, quero **dados de mercado**, para não pedir abaixo do meu valor.\n\n**Profissional empregado (secundário):**\n- Quando planejo minha carreira, quero um **roadmap concreto de X anos**, para atingir cargo-alvo.\n\n**Empresa/Universidade (terciário):**\n- Quando gerencio empregabilidade de alunos/candidatos, quero **acompanhar métricas de recolocação**, para provar valor institucional.\n\n---\n\n## 3. Pain Points\n\n| Ator | Dor |\n|------|-----|\n| Candidato | Assimetria de informação — não sabe motivo da rejeição |\n| Candidato | Currículo genérico não passa em ATS |\n| Candidato | Desconhece competências ausentes |\n| Candidato | Não sabe se o ATS sequer interpretou o currículo |\n| Candidato | Baixa autoestima, desperdício de tempo, perda financeira, demora na recolocação |\n| Candidato | Ausência de consultoria personalizada nas plataformas existentes |\n| Empregado | Falta de plano estruturado de evolução de carreira |\n| Empresa/Universidade | Falta de visibilidade sobre empregabilidade dos seus públicos |\n\n---\n\n## 4. Atores\n\n**Diretos:**\n- Candidato ativo (",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

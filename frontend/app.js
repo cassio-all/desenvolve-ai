@@ -1,0 +1,1054 @@
+// Portal da Fábrica — cliente do backend. Sessão via cookie (nenhuma chave na interface).
+const STAGES = [
+  "01-intake", "02-project-manager", "03-uiux", "04-business-analyst",
+  "05-solution-architect", "06-data-architect", "07-api-designer",
+  "08-frontend-dev", "09-backend-dev", "10-qa-tester", "11-devsecops", "12-reviewer",
+];
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+async function api(path, opts = {}) {
+  let res;
+  try {
+    res = await fetch(path, { credentials: "same-origin", ...opts });
+  } catch (err) {
+    const msg = (err && err.message) || String(err);
+    if (/failed to fetch/i.test(msg)) {
+      throw new Error(
+        "Não foi possível contactar a API. Abra http://localhost:8000 e confirme que a fábrica está no ar (make up ou make up-infra && make api)."
+      );
+    }
+    throw err;
+  }
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
+  return res.headers.get("content-type")?.includes("json") ? res.json() : res.text();
+}
+
+// ---- Sessão de demonstração (recebe cookie com a chave da fábrica) ----
+async function bootstrap() {
+  try {
+    const info = await api("/api/bootstrap");
+    $("#modeTag").textContent = info.offline ? "offline (chaves da fábrica)" : "online";
+  } catch {
+    $("#modeTag").textContent = "indisponível";
+  }
+}
+
+// ---- Number ticker (anima a contagem de tokens/custo) ----
+function animateNumber(el, to, decimals = 0) {
+  const from = parseFloat(el.dataset.v || "0");
+  if (from === to) return;
+  el.dataset.v = to;
+  const start = performance.now(), dur = 600;
+  const step = (t) => {
+    const p = Math.min(1, (t - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = from + (to - from) * eased;
+    el.textContent = decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString("pt-BR");
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ---- Tabs ----
+$$(".tab").forEach((btn) => {
+  btn.onclick = () => {
+    $$(".tab").forEach((b) => b.classList.remove("active"));
+    $$(".panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("#" + btn.dataset.tab).classList.add("active");
+    history.replaceState(null, "", "#" + btn.dataset.tab);
+    refreshActive();
+  };
+});
+
+// Deep-link: abre a aba indicada em location.hash (#track, #consume, #monitoring, #admin).
+// `#finops` é mantido como alias legado → Monitoramento.
+function applyHashTab() {
+  let want = location.hash.slice(1);
+  if (want === "finops") want = "monitoring";
+  if (!["submit", "track", "consume", "monitoring", "admin"].includes(want)) return;
+  $$(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === want));
+  $$(".panel").forEach((p) => p.classList.toggle("active", p.id === want));
+}
+
+// ---- Dropzones (drag & drop + seleção) ----
+const filesByCat = { business_case_files: [], interface_files: [], constraint_files: [] };
+$$(".dropzone").forEach((dz) => {
+  const cat = dz.dataset.cat;
+  const input = dz.querySelector("input[type=file]");
+  const addFiles = (list) => {
+    for (const f of list) if (!filesByCat[cat].some((x) => x.name === f.name && x.size === f.size))
+      filesByCat[cat].push(f);
+    renderChips(dz, cat);
+  };
+  input.addEventListener("change", () => addFiles(input.files));
+  dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", (e) => {
+    e.preventDefault(); dz.classList.remove("dragover");
+    addFiles(e.dataTransfer.files);
+  });
+});
+function renderChips(dz, cat) {
+  const ul = dz.querySelector(".dz-files");
+  ul.innerHTML = "";
+  filesByCat[cat].forEach((f, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<b>${f.name}</b><span class="rm">✕</span>`;
+    li.querySelector(".rm").onclick = (e) => {
+      e.preventDefault(); e.stopPropagation();
+      filesByCat[cat].splice(i, 1); renderChips(dz, cat);
+    };
+    ul.appendChild(li);
+  });
+}
+
+// ---- Submissão (multipart) ----
+$("#submitForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const totalFiles = Object.values(filesByCat).reduce((n, l) => n + l.length, 0);
+  if (!f.business_case_text.value.trim() && totalFiles === 0) {
+    $("#submitResult").innerHTML =
+      '<span class="error">Envie ao menos um arquivo de business case ou preencha o texto.</span>';
+    return;
+  }
+  const fd = new FormData();
+  fd.append("business_case_text", f.business_case_text.value);
+  fd.append("navigation_spec", f.navigation_spec.value);
+  fd.append("references", f.references.value);
+  fd.append("auto_cutoff", f.auto_cutoff.checked ? "true" : "false");
+  for (const [cat, list] of Object.entries(filesByCat))
+    for (const file of list) fd.append(cat, file);
+
+  const btn = f.querySelector(".btn-primary");
+  btn.disabled = true; btn.style.opacity = ".7";
+  try {
+    const r = await api("/api/submissions", { method: "POST", body: fd });
+    $("#submitResult").innerHTML =
+      `<span class="ok">✅ Projeto <b>${r.project_id}</b> enviado. O Intake está avaliando o business case…</span>`;
+    f.reset();
+    Object.keys(filesByCat).forEach((c) => (filesByCat[c] = []));
+    $$(".dropzone").forEach((dz) => (dz.querySelector(".dz-files").innerHTML = ""));
+    setTimeout(() => { switchTab("track"); }, 900);
+  } catch (err) {
+    $("#submitResult").innerHTML = `<span class="error">Erro: ${err.message}</span>`;
+  } finally {
+    btn.disabled = false; btn.style.opacity = "1";
+  }
+});
+function switchTab(name) { $(`.tab[data-tab="${name}"]`).click(); }
+
+// ---- Medidor de tokens (agregado da fábrica) ----
+async function refreshTokenMeter(projects) {
+  const list = projects || (await api("/api/projects").catch(() => []));
+  let tin = 0, tout = 0, cost = 0, active = false;
+  list.forEach((p) => {
+    tin += p.tokens_in || 0; tout += p.tokens_out || 0; cost += p.cost_usd || 0;
+    if (p.status === "running") active = true;
+  });
+  animateNumber($("#tmTokens"), tin + tout);
+  animateNumber($("#tmCost"), cost, 2);
+  $("#tmDot").classList.toggle("live", active);
+}
+
+// ---- Acompanhamento ----
+let selectedId = null;
+// Cache do advice por projeto: chave = updated_at + status. Enquanto o projeto não muda
+// de estado, o polling reusa o advice sem rechamar /business-case-advice a cada ciclo.
+const adviceCache = new Map();
+
+function renderProjectList(projects) {
+  const el = $("#projectList");
+  if (!projects.length) { el.innerHTML = '<p class="empty-hint">Nenhum projeto ainda. Submeta um na aba Submissão.</p>'; return; }
+  if (!selectedId) selectedId = projects[0].id;
+  el.innerHTML = "";
+  projects.forEach((p) => {
+    const div = document.createElement("div");
+    div.className = "item" + (p.id === selectedId ? " selected" : "");
+    const tokens = (p.tokens_in || 0) + (p.tokens_out || 0);
+    div.innerHTML =
+      `<h3>${p.name}</h3>
+       <div class="meta">${p.id} · ${tokens.toLocaleString("pt-BR")} tokens · $${(p.cost_usd || 0).toFixed(4)}</div>
+       <div style="margin-top:8px"><span class="badge ${p.status}">${statusLabel(p.status)}</span></div>`;
+    div.onclick = () => { selectedId = p.id; showDetail(p.id); renderProjectList(projects); };
+    el.appendChild(div);
+  });
+}
+
+async function loadProjects() {
+  const projects = await api("/api/projects").catch(() => []);
+  refreshTokenMeter(projects);
+  renderProjectList(projects);
+  if (selectedId) showDetail(selectedId);
+}
+
+// Evita que o auto-refresh apague complementos digitados/carregados e ainda não salvos:
+// enquanto o usuário está com foco numa textarea de complemento, ou já alterou seu
+// conteúdo em relação ao que está persistido, o painel de detalhe não é re-renderizado.
+function hasUnsavedComplementEdits() {
+  const rows = document.querySelectorAll(".complement-row");
+  for (const row of rows) {
+    const ta = row.querySelector(".complement-text");
+    if (!ta) continue;
+    if (document.activeElement === ta) return true;
+    if (ta.dataset.saved !== undefined && ta.value !== ta.dataset.saved) return true;
+  }
+  return false;
+}
+function statusLabel(s) {
+  return { submitted: "enviado", running: "em execução", blocked: "precisa de info",
+           needs_input: "precisa de mais dados", awaiting_decision: "aguardando sua decisão",
+           delivered: "entregue", failed: "falhou/rejeitado" }[s] || s;
+}
+
+// Chip de curadoria (só delivered): indica se o projeto está na vitrine e atalha para a
+// aba Consumo. catalog_visible ausente é tratado como visível (default do backend).
+function catalogChip(p) {
+  if (p.status !== "delivered") return "";
+  const inVitrine = p.catalog_visible !== false;
+  const chip = inVitrine
+    ? '<span class="chip yes">✓ Na vitrine</span>'
+    : '<span class="chip no">✕ Oculto</span>';
+  return `<div class="kv catalog-kv">${chip}
+    <a class="link-mini" href="#consume">Gerenciar na Consumo →</a></div>`;
+}
+
+async function showDetail(id) {
+  const el = $("#projectDetail");
+  const p = await api(`/api/projects/${id}`).catch(() => null);
+  if (!p) { el.innerHTML = '<div class="empty">Selecione um projeto.</div>'; return; }
+  const intake = p.intake;
+  let verdict = "";
+  if (intake) {
+    verdict = intake.is_business_case
+      ? `<span class="chip yes">✓ Business case válido</span>`
+      : `<span class="chip no">⚠ Business case incompleto</span>`;
+    // Origem da navegação: omitida = o Design (03) desenha; fornecida = fluxo do usuário.
+    if (intake.navigation_mode === "designed") {
+      verdict += ` <span class="chip nav">✎ Navegação desenhada pelo Design</span>`;
+    } else if (intake.navigation_mode === "user_provided") {
+      verdict += ` <span class="chip nav">→ Navegação fornecida pelo usuário</span>`;
+    }
+  }
+  const ex = intake?.extracted || {};
+  const audit = (p.audit || []).slice().reverse().slice(0, 14).map((a) =>
+    `<li>${a.agent_id || "sistema"} · ${a.event}${a.model ? " · " + a.model : ""}
+      ${a.status ? '· <small>' + a.status + "</small>" : ""}</li>`).join("");
+  const tokens = (p.tokens_in || 0) + (p.tokens_out || 0);
+
+  const bcEval = intake?.business_case_evaluation;
+  const uxEval = intake?.navigability_evaluation;
+  const needsHelp = p.status === "blocked" || p.status === "awaiting_decision"
+    || p.status === "needs_input";
+  // Advice do especialista em BC (referências fora do texto) + mapa de complements.
+  let advice = null;
+  let recs = null;
+  if (needsHelp) {
+    const cacheKey = `${p.updated_at || ""}:${p.status}`;
+    const hit = adviceCache.get(id);
+    if (hit && hit.key === cacheKey) {
+      advice = hit.advice;
+      recs = hit.recs;
+    } else {
+      advice = await api(`/api/projects/${id}/business-case-advice`).catch(() => null);
+      if (!advice) {
+        recs = await api(`/api/projects/${id}/recommendations`).catch(() => ({
+          business_case: {}, navigability: {}, references_by_criterion: {},
+        }));
+      } else {
+        recs = {
+          business_case: advice.complements_by_criterion?.business_case || {},
+          navigability: advice.complements_by_criterion?.navigability || {},
+          references_by_criterion: advice.references_by_criterion || {},
+        };
+      }
+      // Só cacheia quando o advice veio — evita fixar falha transitória e permite retry.
+      if (advice) adviceCache.set(id, { key: cacheKey, advice, recs });
+    }
+  }
+
+  el.innerHTML = `
+    <h3>${p.name} <span class="badge ${p.status}">${statusLabel(p.status)}</span> ${verdict}</h3>
+    <div class="kv">${p.id}</div>
+    ${intake ? `<div class="kv">Nome sugerido: <b>${intake.suggested_name || "—"}</b> ·
+       Business Case <b>${intake.value_score ?? "—"}%</b> · Jornada <b>${intake.clarity_score ?? "—"}%</b>
+       · corte ${intake.cutoff ?? 80}% · ${intake.auto_cutoff ? "nota automática" : "decisão do usuário"}</div>` : ""}
+    ${pipelineStepper(p)}
+    <div class="kv mono">Tokens: ${tokens.toLocaleString("pt-BR")} · Custo: $${(p.cost_usd || 0).toFixed(4)}</div>
+    ${catalogChip(p)}
+    ${p.block_reason ? `<div class="extract" style="border-color:rgba(251,191,36,.4)">⚠ ${p.block_reason}</div>` : ""}
+    ${p.status === "awaiting_decision" ? decisionBar(p.id) : ""}
+    ${bcEval ? scorecardHtml("Relevância do Business Case", bcEval) : ""}
+    ${uxEval?.deferred
+      ? `<div class="extract">Navegabilidade <b>adiada ao Design</b>: a navegação não foi
+         informada — o fluxo será desenhado pelo agente 03 a partir do business case.</div>`
+      : (uxEval ? scorecardHtml("Navegabilidade / Jornada do usuário", uxEval) : "")}
+    ${ex.resumo ? `<div class="extract"><b>Extraído do business case:</b><br>${ex.resumo}${ex.palavras ? ` <small>(${ex.palavras} palavras)</small>` : ""}</div>` : ""}
+    ${needsHelp && advice ? advicePanel(advice) : ""}
+    ${needsHelp ? complementSection(p, bcEval, uxEval, intake?.cutoff ?? 80, recs) : ""}
+    <h4 style="margin:16px 0 0;font-size:13px;color:var(--muted)">Trilha de auditoria</h4>
+    <ul class="timeline">${audit || "<li>—</li>"}</ul>`;
+
+  // Marca o valor recém-renderizado (vindo do servidor) como "salvo" — usado pelo guard
+  // de auto-refresh para não sobrescrever edições/recomendações ainda não persistidas.
+  el.querySelectorAll(".complement-row").forEach((row) => {
+    const ta = row.querySelector(".complement-text");
+    if (ta) ta.dataset.saved = ta.value;
+    const rec = recs?.[row.dataset.scorecard]?.[row.dataset.cid];
+    if (rec) row.dataset.recommendation = rec;
+  });
+}
+
+// ---- Visão do processo em execução (stepper dos 12 agentes) ----
+function stageLabel(s) { return s.replace(/^\d+-/, "").replace(/-/g, " "); }
+
+function pipelineStepper(p) {
+  const idx = STAGES.indexOf(p.current_stage);
+  const attention = p.status === "blocked" || p.status === "awaiting_decision"
+    || p.status === "failed" || p.status === "needs_input";
+  return `<div class="stepper">${STAGES.map((s, i) => {
+    let cls = "pending";
+    if (p.status === "delivered") cls = "done";
+    else if (i < idx) cls = "done";
+    else if (i === idx) cls = attention ? "attention" : "current";
+    return `<div class="step ${cls}" title="${s}">
+      <span class="step-dot"></span><span class="step-label">${stageLabel(s)}</span>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+function scoreColor(s) { return s >= 80 ? "var(--ok)" : s >= 60 ? "var(--warn)" : "var(--err)"; }
+
+function scorecardHtml(title, card) {
+  const rows = (card.criteria || []).map((c) => {
+    const ref = c.reference || {};
+    const refTxt = ref.source
+      ? `📚 ${ref.source}${ref.author ? " — " + ref.author : ""}${ref.locator ? " · " + ref.locator : ""}`
+      : "";
+    return `<div class="crit">
+      <div class="crit-head">
+        <span class="crit-name">${c.name} <small>(${c.weight}%)</small></span>
+        <span class="crit-score" style="color:${scoreColor(c.score)}">${c.score}/100</span>
+      </div>
+      <div class="crit-bar"><div style="width:${c.score}%;background:${scoreColor(c.score)}"></div></div>
+      <div class="crit-reason">${c.reason || ""}</div>
+      ${refTxt ? `<div class="crit-ref">${refTxt}${c.persisted ? ' <span class="tag-persist">persistido</span>' : ""}</div>` : ""}
+    </div>`;
+  }).join("");
+  const ok = card.approved;
+  return `<details class="scorecard" ${ok ? "" : "open"}>
+    <summary>
+      <span>${title}</span>
+      <span class="sc-total" style="color:${scoreColor(card.total)}">${card.total}/100
+        <span class="badge ${ok ? "delivered" : "blocked"}">${ok ? "aprovado" : "abaixo do corte"}</span></span>
+    </summary>
+    <div class="sc-class">${card.classification || ""}</div>
+    ${rows}
+  </details>`;
+}
+
+function decisionBar(id) {
+  return `<div class="decision-bar">
+    <span>Nota de corte automática desmarcada — analise os scorecards e decida:</span>
+    <div class="decision-actions">
+      <button class="link-btn primary" data-action="decision" data-id="${id}" data-approve="true">✓ Aprovar desenvolvimento</button>
+      <button class="link-btn" data-action="decision" data-id="${id}" data-approve="false">✕ Rejeitar</button>
+    </div>
+  </div>`;
+}
+
+async function submitDecision(id, approve) {
+  const fd = new FormData();
+  fd.append("approve", approve ? "true" : "false");
+  try {
+    await fetch(`/api/projects/${id}/decision`, {
+      method: "POST", credentials: "same-origin", body: fd });
+    loadProjects();
+  } catch (err) {
+    alert("Erro ao registrar decisão: " + err.message);
+  }
+}
+
+// ---- Complementar quesitos abaixo do corte (texto próprio ou recomendação ótima) ----
+// As recomendações vêm do advisor de Business Case (proposed_complement) e ficam em
+// row.dataset.recommendation — usar/salvar são operações síncronas.
+function advicePanel(advice) {
+  if (!advice) return "";
+  const adapted = (advice.adapted_business_case || "").replace(/</g, "&lt;");
+  const nav = (advice.adapted_navigation_spec || "").replace(/</g, "&lt;");
+  const benches = (advice.market_benchmarks || []).slice(0, 5).map((b) => {
+    const refs = (b.references || []).map(formatRef).filter(Boolean).join(" · ");
+    return `<li><span>${b.insight || ""}</span>${refs ? `<div class="advice-ref">${refs}</div>` : ""}</li>`;
+  }).join("");
+  const allRefs = [];
+  for (const s of (advice.criterion_suggestions || [])) {
+    for (const r of (s.references || [])) allRefs.push(r);
+  }
+  return `<div class="advice-panel" data-advice-id="${advice.project_id || ""}">
+    <h4>Recomendação automática — texto pronto para submissão</h4>
+    <p class="section-sub">${advice.summary || ""}</p>
+    <p class="section-sub">O texto abaixo cobre os pontos apontados pelo Intake, com base no
+      business case enviado e em benchmarks de soluções similares. Está escrito como se você
+      tivesse reescrito o material — pode usar e reenviar direto.</p>
+    <details class="advice-adapted" open>
+      <summary>Business case reescrito (pronto para envio)</summary>
+      <pre class="advice-pre" id="adaptedBcText">${adapted}</pre>
+      <div class="complement-actions">
+        <button type="button" class="link-btn" data-action="copy-adapted-bc">📋 Copiar business case</button>
+      </div>
+    </details>
+    ${nav ? `<details class="advice-adapted">
+      <summary>Navegação / jornada reescrita (pronta para envio)</summary>
+      <pre class="advice-pre" id="adaptedNavText">${nav}</pre>
+      <button type="button" class="link-btn" data-action="copy-adapted-nav">📋 Copiar navegação</button>
+    </details>` : ""}
+    ${benches ? `<h5 class="advice-h5">Benchmarks usados na reescrita</h5><ul class="advice-bench">${benches}</ul>` : ""}
+    ${refsHtml(allRefs.slice(0, 12))}
+    <div class="complement-actions" style="margin-top:12px">
+      <button type="button" class="btn-primary" data-action="apply-advice"
+        data-id="${advice.project_id}">✨ Usar recomendação automática e reenviar</button>
+    </div>
+  </div>`;
+}
+
+function formatRef(r) {
+  if (!r) return "";
+  const bits = [r.source, r.author, r.locator].filter(Boolean);
+  const kind = r.kind === "benchmark_heuristic" ? " · heurística" : "";
+  return bits.length ? `📚 ${bits.join(" — ")}${kind}` : "";
+}
+
+function refsHtml(refs) {
+  if (!refs || !refs.length) return "";
+  const items = refs.map((r) => {
+    const head = formatRef(r);
+    const snip = r.snippet ? `<div class="advice-snip">${String(r.snippet).replace(/</g, "&lt;")}</div>` : "";
+    return `<li>${head}${snip}</li>`;
+  }).join("");
+  return `<div class="advice-refs"><div class="advice-refs-title">Referências</div><ul>${items}</ul></div>`;
+}
+
+function complementSection(p, bcEval, uxEval, cutoff, recs) {
+  const weakBc = (bcEval?.criteria || []).filter((c) => c.score < cutoff);
+  const weakUx = (uxEval?.criteria || []).filter((c) => c.score < cutoff);
+  if (!weakBc.length && !weakUx.length) return "";
+  const complements = p.complements || {};
+  const refMap = recs?.references_by_criterion || {};
+  const row = (scorecard, c) => {
+    const saved = complements[scorecard]?.[c.id];
+    const savedTag = saved
+      ? `<span class="tag-persist">${saved.source === "recommendation" ? "recomendação salva" : "seu texto salvo"}</span>`
+      : "";
+    const refs = refMap?.[scorecard]?.[c.id] || [];
+    return `<div class="complement-row" data-scorecard="${scorecard}" data-cid="${c.id}">
+      <div class="complement-head">
+        <span>${c.name} <small>(${c.score}/100)</small></span>${savedTag}
+      </div>
+      <textarea class="complement-text" rows="3"
+        placeholder="Escreva um complemento para este critério...">${saved?.text || ""}</textarea>
+      ${refsHtml(refs)}
+      <div class="complement-actions">
+        <button type="button" class="link-btn" data-action="use-recommendation"
+          data-id="${p.id}" data-scorecard="${scorecard}" data-cid="${c.id}">💡 Usar recomendação ótima</button>
+        <button type="button" class="link-btn primary" data-action="save-complement"
+          data-id="${p.id}" data-scorecard="${scorecard}" data-cid="${c.id}">💾 Salvar</button>
+      </div>
+    </div>`;
+  };
+  return `<div class="complement-section">
+    <h4 style="margin:16px 0 8px;font-size:13px;color:var(--muted)">Ou complementar quesito a quesito</h4>
+    <p class="section-sub" style="margin:0 0 10px">Opcional: edite um critério específico. Preferimos a
+      <b>recomendação automática completa</b> acima (pronta para submissão). Referências ficam
+      fora do texto.</p>
+    ${weakBc.map((c) => row("business_case", c)).join("")}
+    ${weakUx.map((c) => row("navigability", c)).join("")}
+    <button type="button" class="btn-primary" style="margin-top:6px"
+      data-action="resubmit" data-id="${p.id}">🔁 Reenviar só com complementos salvos</button>
+  </div>`;
+}
+
+function useRecommendation(id, scorecard, cid, btn) {
+  const row = btn.closest(".complement-row");
+  row.querySelector(".complement-text").value = row.dataset.recommendation || "";
+}
+
+async function saveComplement(id, scorecard, cid, btn) {
+  const row = btn.closest(".complement-row");
+  const text = row.querySelector(".complement-text").value.trim();
+  if (!text) return;
+  const isRecommendation = row.dataset.recommendation === text;
+  const fd = new FormData();
+  fd.append("scorecard", scorecard); fd.append("criterion_id", cid);
+  fd.append("text", text); fd.append("source", isRecommendation ? "recommendation" : "user");
+  try {
+    await fetch(`/api/projects/${id}/complements`, {
+      method: "POST", credentials: "same-origin", body: fd });
+    showDetail(id);
+  } catch (err) {
+    alert("Erro ao salvar complemento: " + err.message);
+  }
+}
+
+async function resubmitProject(id) {
+  const complements = await api(`/api/projects/${id}/complements`).catch(() => ({}));
+  const total = Object.values(complements).reduce((n, m) => n + Object.keys(m || {}).length, 0);
+  if (!total && !confirm("Nenhum complemento salvo ainda. Reenviar mesmo assim?")) return;
+  try {
+    await fetch(`/api/projects/${id}/resubmit`, { method: "POST", credentials: "same-origin" });
+    loadProjects();
+  } catch (err) {
+    alert("Erro ao reenviar: " + err.message);
+  }
+}
+
+// Delegação de eventos (evita handlers inline onclick="...", incompatíveis com CSPs
+// estritas): um único listener no container cobre decisão, recomendação, salvar e reenviar.
+async function applyAdviceAndResubmit(id) {
+  if (!confirm("Substituir o business case e a navegação pela recomendação automática e reenviar para avaliação?")) {
+    return;
+  }
+  try {
+    await api(`/api/projects/${id}/apply-advice`, { method: "POST" });
+    loadProjects();
+  } catch (err) {
+    alert("Erro ao aplicar recomendação: " + err.message);
+  }
+}
+
+$("#projectDetail").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const { action, id, scorecard, cid, approve } = btn.dataset;
+  if (action === "decision") submitDecision(id, approve === "true");
+  else if (action === "use-recommendation") useRecommendation(id, scorecard, cid, btn);
+  else if (action === "save-complement") saveComplement(id, scorecard, cid, btn);
+  else if (action === "resubmit") resubmitProject(id);
+  else if (action === "apply-advice") applyAdviceAndResubmit(id);
+  else if (action === "copy-adapted-bc" || action === "copy-adapted-nav") {
+    const pre = btn.closest(".advice-adapted")?.querySelector(".advice-pre");
+    const text = pre?.innerText || "";
+    const label = action === "copy-adapted-nav" ? "📋 Copiar navegação" : "📋 Copiar business case";
+    if (text) navigator.clipboard?.writeText(text).then(
+      () => { btn.textContent = "✓ Copiado"; setTimeout(() => { btn.textContent = label; }, 1500); },
+      () => alert("Não foi possível copiar automaticamente — selecione o texto manualmente."),
+    );
+  }
+});
+
+function deliverables(p) {
+  const portBadge = p._port
+    ? `<span class="port-badge" title="Porta dedicada do backend">porta ${p._port}</span>`
+    : "";
+  return `<div class="links">
+    ${p.app_url ? `<button type="button" class="link-btn primary" data-action="open-app"
+      data-id="${p.id}" data-url="${p.app_url}">🚀 Abrir aplicação</button>` : ""}
+    ${p.source_url ? `<button type="button" class="link-btn" data-action="download-source"
+      data-id="${p.id}" data-name="${p.name || p.id}">📦 Código-fonte</button>` : ""}
+    ${p.docs_url ? `<a class="link-btn" href="${p.docs_url}" target="_blank" rel="noopener">📄 Documentação</a>` : ""}
+  </div>${portBadge}`;
+}
+
+async function openApp(btn) {
+  const id = btn.dataset.id;
+  const url = btn.dataset.url;
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.classList.add("busy");
+  btn.textContent = "⏳ Subindo…";
+  try {
+    const info = await api(`/api/projects/${id}/runtime/start`, { method: "POST" });
+    const card = btn.closest(".deliverable");
+    if (card && info.port) {
+      let badge = card.querySelector(".port-badge");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "port-badge";
+        card.appendChild(badge);
+      }
+      badge.textContent = `porta ${info.port}`;
+      badge.title = "Porta dedicada do backend";
+    }
+    window.open(info.app_url || url, "_blank", "noopener");
+  } catch (err) {
+    alert("Não foi possível abrir a aplicação: " + (err.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("busy");
+    btn.textContent = label;
+  }
+}
+
+function projectSlug(name, id) {
+  const slug = (name || "").trim().replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  return slug || id;
+}
+
+async function downloadSource(btn) {
+  const id = btn.dataset.id;
+  const name = btn.dataset.name || id;
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.classList.add("busy");
+  btn.textContent = "⏳ Preparando ZIP…";
+  try {
+    const res = await fetch(`/api/projects/${id}/source.zip`, { credentials: "same-origin" });
+    if (!res.ok) {
+      const detail = await res.json().catch(() => ({}));
+      throw new Error(detail.detail || res.statusText);
+    }
+    const cd = res.headers.get("Content-Disposition") || "";
+    const m = /filename="?([^"]+)"?/i.exec(cd);
+    const filename = m ? m[1] : `${projectSlug(name, id)}.zip`;
+    const blob = await res.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+  } catch (err) {
+    alert("Não foi possível baixar o código-fonte: " + (err.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("busy");
+    btn.textContent = label;
+  }
+}
+
+// ---- Consumo (vitrine curada + administração) ----
+// A vitrine pública vem SEMPRE de GET /api/catalog (curadoria no backend), nunca de um
+// filtro client-side sobre /api/projects.
+function wireDeliverableCard(d) {
+  d.querySelectorAll("[data-action=open-app]").forEach((btn) => {
+    btn.addEventListener("click", () => openApp(btn));
+  });
+  d.querySelectorAll("[data-action=download-source]").forEach((btn) => {
+    btn.addEventListener("click", () => downloadSource(btn));
+  });
+}
+
+// Zona A — Vitrine (o que o visitante vê).
+async function loadShowcase() {
+  const el = $("#catalogShowcase");
+  if (!el) return;
+  const items = await api("/api/catalog").catch(() => []);
+  if (!items.length) {
+    el.innerHTML = '<p class="empty-hint">Nenhuma aplicação na vitrine.</p>';
+    return;
+  }
+  el.innerHTML = "";
+  for (const p of items) {
+    try {
+      const st = await api(`/api/projects/${p.id}/runtime/status`);
+      if (st.port) p._port = st.port;
+    } catch { /* ignore */ }
+    const d = document.createElement("div");
+    d.className = "deliverable";
+    const star = p.catalog_featured ? '<span class="feat-badge">★ destaque</span>' : "";
+    d.innerHTML = `<h3>${p.name} ${star}</h3><div class="meta">${p.id}</div>${deliverables(p)}`;
+    wireDeliverableCard(d);
+    el.appendChild(d);
+  }
+}
+
+// Zona B — Administrar vitrine (curadoria: visível / destaque / ordem).
+async function loadCatalogAdmin() {
+  const el = $("#catalogAdmin");
+  if (!el || el.hidden) return;
+  const items = await api("/api/catalog?include_hidden=true").catch(() => []);
+  if (!items.length) {
+    el.innerHTML = '<p class="empty-hint">Nenhum projeto entregue para curar.</p>';
+    return;
+  }
+  el.innerHTML = items.map((p) => `
+    <div class="cat-row" data-id="${p.id}">
+      <div class="cat-row-main"><b>${p.name || p.id}</b><span class="meta">${p.id}</span></div>
+      <label class="cat-sw"><input type="checkbox" data-f="visible" ${p.catalog_visible ? "checked" : ""}/> Visível</label>
+      <label class="cat-sw"><input type="checkbox" data-f="featured" ${p.catalog_featured ? "checked" : ""}/> ★ Destaque</label>
+      <label class="cat-ord">Ordem <input type="number" data-f="order" value="${p.catalog_order || 0}" step="1" /></label>
+      <button type="button" class="link-btn primary" data-action="save-catalog" data-id="${p.id}">Salvar</button>
+      <span class="cat-msg" aria-live="polite"></span>
+    </div>`).join("");
+  el.querySelectorAll("[data-action=save-catalog]").forEach((btn) => {
+    btn.addEventListener("click", () => saveCatalog(btn));
+  });
+}
+
+async function saveCatalog(btn) {
+  const row = btn.closest(".cat-row");
+  const id = btn.dataset.id;
+  const body = {
+    visible: row.querySelector("[data-f=visible]").checked,
+    featured: row.querySelector("[data-f=featured]").checked,
+    order: parseInt(row.querySelector("[data-f=order]").value, 10) || 0,
+  };
+  const msg = row.querySelector(".cat-msg");
+  btn.disabled = true;
+  msg.textContent = "salvando…";
+  try {
+    await api(`/api/projects/${id}/catalog`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    msg.textContent = "✓ salvo";
+    await loadShowcase();          // reflete a curadoria na vitrine imediatamente
+  } catch (err) {
+    msg.textContent = "erro: " + (err.message || err);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// Compat: o loop e o deep-link chamam loadDeliverables() → agora carrega a vitrine.
+async function loadDeliverables() {
+  await loadShowcase();
+  await loadCatalogAdmin();
+}
+
+// Modo admin: liga/desliga a zona de gerenciamento (estado efêmero; dados vêm do backend).
+const _catToggle = $("#catalogAdminToggle");
+if (_catToggle) {
+  _catToggle.addEventListener("change", () => {
+    const panel = $("#catalogAdmin");
+    panel.hidden = !_catToggle.checked;
+    if (_catToggle.checked) loadCatalogAdmin();
+    else panel.innerHTML = "";
+  });
+}
+
+// ---- Monitoramento (observabilidade de agentes) ----
+const numBR = (n) => (n || 0).toLocaleString("pt-BR");
+function fmtMetric(m) {
+  if (m.value === null || m.value === undefined) return "—";
+  if (m.unit === "%") return `${m.value}%`;
+  if (m.unit === "USD") return `$${m.value}`;
+  if (m.unit === "ms") return `${numBR(Math.round(m.value))} ms`;
+  if (m.unit === "/100") return `${m.value}/100`;
+  return `${m.value}`;
+}
+function statCard(v, l, bar) {
+  return `<div class="stat"><div class="value">${v}</div><div class="label">${l}</div>${
+    bar != null ? `<div class="bar"><div style="width:${Math.min(100, Math.round(bar))}%"></div></div>` : ""}</div>`;
+}
+function metricCard(m) {
+  return `<div class="metric ${m.status}">
+    <div class="metric-top"><span class="metric-label">${m.label}</span>
+      <span class="mbadge ${m.status}">${m.status}</span></div>
+    <div class="metric-value">${fmtMetric(m)}</div>
+    <div class="metric-def">${m.definition || ""}</div></div>`;
+}
+
+let monWired = false;
+function monState() {
+  return {
+    scope: $("#monScope").value,
+    project_id: $("#monProject").value || "",
+    period: $("#monPeriod").value,
+    liveOnly: $("#monLiveOnly").checked,
+  };
+}
+function wireMonitoring() {
+  if (monWired) return;
+  monWired = true;
+  $("#monScope").addEventListener("change", () => {
+    $("#monProjectWrap").hidden = $("#monScope").value !== "project";
+    loadMonitoring();
+  });
+  ["#monProject", "#monPeriod"].forEach((s) => $(s).addEventListener("change", loadMonitoring));
+  $("#monLiveOnly").addEventListener("change", loadMonitoring);
+}
+async function ensureMonProjects() {
+  const sel = $("#monProject");
+  if (sel.dataset.loaded) return;
+  const projects = await api("/api/projects").catch(() => []);
+  sel.innerHTML = projects.map((p) => `<option value="${p.id}">${p.name} · ${p.id}</option>`).join("");
+  sel.dataset.loaded = "1";
+}
+
+async function loadMonitoring() {
+  wireMonitoring();
+  await ensureMonProjects();
+  const st = monState();
+  if (st.scope === "project" && !st.project_id) {
+    $("#monConsumption").innerHTML = '<p class="empty-hint">Nenhuma solução disponível ainda.</p>';
+    $("#monAgents").innerHTML = ""; $("#monDashboard").innerHTML = ""; $("#monCatalog").innerHTML = "";
+    return;
+  }
+  const qs = new URLSearchParams({ scope: st.scope, period: st.period });
+  if (st.scope === "project") qs.set("project_id", st.project_id);
+  const s = await api(`/api/monitoring/summary?${qs}`).catch(() => null);
+  if (!s) { $("#monConsumption").innerHTML = '<p class="empty-hint">Indisponível.</p>'; return; }
+  renderConsumption(s.consumption);
+  renderAgents(s.consumption.agents);
+  renderDashboard(s.dashboard, st.liveOnly);
+  await renderCatalog(st.liveOnly);
+}
+
+function renderConsumption(c) {
+  const cards = [
+    statCard(numBR(c.tokens_total), `Tokens (in ${numBR(c.tokens_in)} · out ${numBR(c.tokens_out)})`),
+    statCard(`$${c.cost_period.toFixed(4)}`, "Custo no período"),
+    statCard(`$${c.cost_today.toFixed(2)}`, `Custo hoje · orçamento $${c.daily_budget}`,
+             (c.pct_daily || 0) * 100),
+    statCard(`$${c.cost_month.toFixed(2)}`, `Custo no mês · orçamento $${c.monthly_budget}`,
+             (c.pct_monthly || 0) * 100),
+  ];
+  if (c.project_id != null) {
+    cards.push(statCard(`${Math.round((c.pct_project || 0) * 100)}%`,
+      `Orçamento da solução ($${c.per_project_budget})`, (c.pct_project || 0) * 100));
+  }
+  $("#monConsumption").innerHTML = cards.join("");
+}
+
+function renderAgents(agents) {
+  if (!agents || !agents.length) {
+    $("#monAgents").innerHTML = '<p class="empty-hint">Sem consumo por agente no período.</p>'; return;
+  }
+  const rows = agents.map((a) => `<tr>
+    <td>${a.label || a.agent_id}</td>
+    <td class="num">${numBR(a.tokens_in)}</td>
+    <td class="num">${numBR(a.tokens_out)}</td>
+    <td class="num">$${(a.cost_usd || 0).toFixed(4)}</td>
+    <td class="num">${numBR(a.calls)}</td>
+    <td class="num">${a.avg_latency_ms != null ? numBR(Math.round(a.avg_latency_ms)) + " ms" : "—"}</td>
+  </tr>`).join("");
+  $("#monAgents").innerHTML = `<table class="mon-table">
+    <thead><tr><th>Agente</th><th class="num">Tokens in</th><th class="num">out</th>
+      <th class="num">Custo</th><th class="num">Chamadas</th><th class="num">Latência méd.</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
+
+function renderDashboard(d, liveOnly) {
+  let items = [...(d.core || []), ...(d.multiagent || [])];
+  if (liveOnly) items = items.filter((m) => m.status === "live");
+  $("#monDashboard").innerHTML = items.map(metricCard).join("")
+    || '<p class="empty-hint">Nenhuma métrica no filtro atual.</p>';
+}
+
+async function renderCatalog(liveOnly) {
+  const cat = await api("/api/monitoring/catalog").catch(() => null);
+  if (!cat) { $("#monCatalog").innerHTML = ""; return; }
+  $("#monCatalog").innerHTML = cat.groups.map((g) => {
+    let metrics = g.metrics;
+    if (liveOnly) metrics = metrics.filter((m) => m.status === "live");
+    if (!metrics.length) return "";
+    const chips = metrics.map((m) =>
+      `<span class="cat-metric ${m.status}">${m.label}<span class="mbadge ${m.status}">${m.status}</span></span>`).join("");
+    return `<details class="cat-group"><summary>${g.group}. ${g.title}
+      <span class="cat-count">${metrics.length}</span></summary>
+      <div class="cat-metrics">${chips}</div></details>`;
+  }).join("");
+}
+
+// ---- Administração (CRUD das bases RAG) ----
+const admState = { collection: "", q: "", offset: 0, limit: 20, editing: null };
+let admWired = false;
+
+function wireAdmin() {
+  if (admWired) return;
+  admWired = true;
+  $("#admCollection").addEventListener("change", () => {
+    admState.collection = $("#admCollection").value; admState.offset = 0;
+    admState.editing = null; $("#admForm").hidden = true; loadAdminDocs();
+  });
+  $("#admRefresh").addEventListener("click", () => { admState.editing = null; $("#admForm").hidden = true; loadAdminDocs(true); });
+  $("#admSearch").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { admState.q = $("#admSearch").value.trim(); admState.offset = 0; loadAdminDocs(); }
+  });
+  $("#admNew").addEventListener("click", () => openAdminForm(null));
+  $("#admFile").addEventListener("change", () => ingestAdminFiles());
+  // Delegação: ações da tabela (editar/excluir) e do formulário (salvar/cancelar) e paginação.
+  $("#admin").addEventListener("click", onAdminClick);
+}
+
+async function loadAdmin() {
+  wireAdmin();
+  const cols = await api("/api/admin/rag/collections").catch(() => null);
+  if (!cols) { $("#admDocs").innerHTML = '<p class="empty-hint">Indisponível.</p>'; return; }
+  const sel = $("#admCollection");
+  if (!sel.dataset.loaded) {
+    sel.innerHTML = cols.map((c) => `<option value="${c.name}">${c.label} (${c.count})</option>`).join("");
+    sel.dataset.loaded = "1";
+    admState.collection = sel.value;
+  } else {
+    // Atualiza contagens preservando a seleção.
+    const cur = sel.value;
+    sel.innerHTML = cols.map((c) => `<option value="${c.name}">${c.label} (${c.count})</option>`).join("");
+    sel.value = cur; admState.collection = cur;
+  }
+  loadAdminDocs();
+}
+
+async function loadAdminDocs(force) {
+  const { collection, q, limit, offset } = admState;
+  if (!collection) return;
+  const qs = new URLSearchParams({ q, limit, offset });
+  const res = await api(`/api/admin/rag/collections/${encodeURIComponent(collection)}/documents?${qs}`)
+    .catch(() => null);
+  if (!res) { $("#admDocs").innerHTML = '<p class="empty-hint">Erro ao listar.</p>'; return; }
+  $("#admCount").textContent = `${res.total} documento(s) · coleção ${collection}`;
+  if (!res.items.length) {
+    $("#admDocs").innerHTML = '<p class="empty-hint">Nenhum documento. Use “＋ Novo” ou ingira um arquivo.</p>';
+    $("#admPager").innerHTML = ""; return;
+  }
+  const rows = res.items.map((it) => {
+    const m = it.meta || {};
+    const preview = (it.text || "").slice(0, 160).replace(/</g, "&lt;");
+    const metaTxt = [m.source, m.author_or_org, m.locator, m.updated_at]
+      .filter(Boolean).join(" · ");
+    return `<tr>
+      <td class="mono adm-id" title="${it.id}">${it.id}</td>
+      <td class="adm-prev">${preview}${(it.text || "").length > 160 ? "…" : ""}
+        <div class="adm-meta">${metaTxt}</div></td>
+      <td class="adm-actions">
+        <button type="button" class="link-btn" data-adm="edit" data-id="${it.id}">✎ Editar</button>
+        <button type="button" class="link-btn danger" data-adm="delete" data-id="${it.id}">🗑 Excluir</button>
+      </td></tr>`;
+  }).join("");
+  $("#admDocs").innerHTML = `<table class="mon-table adm-table">
+    <thead><tr><th>ID</th><th>Prévia · metadados</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+  const page = Math.floor(offset / limit) + 1, pages = Math.ceil(res.total / limit) || 1;
+  $("#admPager").innerHTML = `
+    <button type="button" class="link-btn" data-adm="prev" ${offset <= 0 ? "disabled" : ""}>← Anterior</button>
+    <span class="kv">Página ${page} de ${pages}</span>
+    <button type="button" class="link-btn" data-adm="next" ${offset + limit >= res.total ? "disabled" : ""}>Próxima →</button>`;
+  void force;
+}
+
+function openAdminForm(doc) {
+  admState.editing = doc ? doc.id : null;
+  const m = (doc && doc.meta) || {};
+  const title = doc ? "Editar documento" : "Novo documento";
+  $("#admForm").hidden = false;
+  $("#admForm").innerHTML = `
+    <h4>${title} <span class="kv mono">${doc ? doc.id : admState.collection}</span></h4>
+    <label class="field"><span>Texto <em>(obrigatório)</em></span>
+      <textarea id="admText" rows="6" placeholder="Conteúdo do documento…">${doc ? (doc.text || "").replace(/</g, "&lt;") : ""}</textarea></label>
+    <div class="field-row">
+      <label class="field"><span>Source / título</span>
+        <input id="admMetaSource" value="${m.source || ""}" /></label>
+      <label class="field"><span>Autor / org</span>
+        <input id="admMetaAuthor" value="${m.author_or_org || ""}" /></label>
+      <label class="field"><span>Página / seção</span>
+        <input id="admMetaPage" value="${m.locator || ""}" /></label>
+    </div>
+    <div class="admin-form-actions">
+      <button type="button" class="btn-primary" data-adm="save">💾 Salvar</button>
+      <button type="button" class="link-btn" data-adm="cancel">Cancelar</button>
+    </div>`;
+  $("#admForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function saveAdminDoc() {
+  const text = $("#admText").value.trim();
+  if (!text) { admResult("error", "Texto é obrigatório."); return; }
+  const metadata = JSON.stringify({
+    source: $("#admMetaSource").value.trim(),
+    author: $("#admMetaAuthor").value.trim(),
+    page: $("#admMetaPage").value.trim(),
+  });
+  const col = encodeURIComponent(admState.collection);
+  const fd = new FormData();
+  fd.append("text", text); fd.append("metadata", metadata);
+  try {
+    if (admState.editing) {
+      await api(`/api/admin/rag/collections/${col}/documents/${encodeURIComponent(admState.editing)}`,
+        { method: "PUT", body: fd });
+      admResult("ok", "Documento atualizado.");
+    } else {
+      const r = await api(`/api/admin/rag/collections/${col}/documents`, { method: "POST", body: fd });
+      admResult("ok", `Documento criado (${r.chunks} chunk[s]).`);
+    }
+    $("#admForm").hidden = true; admState.editing = null;
+    loadAdmin();
+  } catch (err) { admResult("error", err.message); }
+}
+
+async function deleteAdminDoc(id) {
+  if (!confirm(`Excluir o documento?\n\n${id}\n\nColeção: ${admState.collection}`)) return;
+  const col = encodeURIComponent(admState.collection);
+  try {
+    await api(`/api/admin/rag/collections/${col}/documents/${encodeURIComponent(id)}`, { method: "DELETE" });
+    admResult("ok", "Documento excluído.");
+    loadAdmin();
+  } catch (err) { admResult("error", err.message); }
+}
+
+async function ingestAdminFiles() {
+  const input = $("#admFile");
+  if (!input.files.length) return;
+  $("#admUploadName").textContent = [...input.files].map((f) => f.name).join(", ");
+  const fd = new FormData();
+  for (const f of input.files) fd.append("files", f);
+  const col = encodeURIComponent(admState.collection);
+  try {
+    const r = await api(`/api/admin/rag/collections/${col}/ingest`, { method: "POST", body: fd });
+    admResult("ok", `Ingerido: ${r.chunks} chunk(s) de ${r.ingested.length} arquivo(s).`);
+    input.value = ""; $("#admUploadName").textContent = "";
+    loadAdmin();
+  } catch (err) { admResult("error", err.message); input.value = ""; }
+}
+
+function admResult(kind, msg) {
+  $("#admResult").innerHTML = `<span class="${kind}">${kind === "ok" ? "✅" : "⚠"} ${msg}</span>`;
+  setTimeout(() => { if ($("#admResult")) $("#admResult").innerHTML = ""; }, 6000);
+}
+
+async function onAdminClick(e) {
+  const btn = e.target.closest("[data-adm]");
+  if (!btn) return;
+  const { adm, id } = btn.dataset;
+  if (adm === "next") { admState.offset += admState.limit; loadAdminDocs(); }
+  else if (adm === "prev") { admState.offset = Math.max(0, admState.offset - admState.limit); loadAdminDocs(); }
+  else if (adm === "edit") {
+    const col = encodeURIComponent(admState.collection);
+    const doc = await api(`/api/admin/rag/documents/${col}/${encodeURIComponent(id)}`).catch(() => null);
+    if (doc) openAdminForm(doc);
+  }
+  else if (adm === "delete") deleteAdminDoc(id);
+  else if (adm === "save") saveAdminDoc();
+  else if (adm === "cancel") { $("#admForm").hidden = true; admState.editing = null; }
+}
+
+// ---- Loop ----
+function activeTab() { return document.querySelector(".panel.active")?.id; }
+// loadProjects() já atualiza o medidor de tokens; nas demais abas o medidor é atualizado
+// à parte. Assim o mesmo ciclo não chama refreshTokenMeter() e loadProjects() em duplicado.
+function refreshActive() {
+  const t = activeTab();
+  if (t === "track") return loadProjects();
+  refreshTokenMeter();
+  // Só a vitrine no tick periódico — não re-renderiza a zona admin (não perde edições de ordem).
+  if (t === "consume") return loadShowcase();
+  if (t === "monitoring") return loadMonitoring();
+  if (t === "admin") return loadAdmin();
+  return Promise.resolve();
+}
+
+// Trava in-flight: não dispara um novo refresh enquanto o anterior ainda está rodando.
+let refreshInFlight = false;
+async function periodicRefresh() {
+  if (refreshInFlight) return;
+  // Enquanto o usuário edita um complemento não re-renderiza a lista/detalhe (perderia o
+  // texto não salvo), mas mantém o medidor de tokens vivo.
+  if (activeTab() === "track" && hasUnsavedComplementEdits()) {
+    refreshTokenMeter();
+    return;
+  }
+  refreshInFlight = true;
+  try {
+    await refreshActive();
+  } catch { /* silencioso — o próximo ciclo tenta de novo */ } finally {
+    refreshInFlight = false;
+  }
+}
+setInterval(periodicRefresh, 5000);
+
+applyHashTab();
+bootstrap().then(refreshActive);
+window.addEventListener("hashchange", () => { applyHashTab(); refreshActive(); });

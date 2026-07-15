@@ -1,0 +1,88 @@
+model_version: "1.0"
+name: Quality Risk Priority Model
+
+scales:
+  impact:
+    1: negligible inconvenience or internal-only issue
+    2: limited user or operational impact with easy workaround
+    3: material feature degradation, moderate data or revenue impact
+    4: major business interruption, security/privacy impact, or difficult recovery
+    5: safety, legal, systemic security, irreversible data, or mission-critical impact
+  likelihood:
+    1: rare under exceptional conditions
+    2: unlikely but plausible
+    3: possible in normal variation
+    4: likely for meaningful user or system segments
+    5: frequent or expected
+  exposure:
+    1: isolated internal path or tiny population
+    2: limited cohort, optional path, or short duration
+    3: common path or meaningful population
+    4: broad population, core journey, or long duration
+    5: universal, automated at scale, or rapidly propagating
+  detectability:
+    description: Higher values mean easier pre-impact detection.
+    1: latent; normally discovered after harm
+    2: weak telemetry or difficult diagnosis
+    3: detectable with targeted checks or monitoring
+    4: readily detected before broad impact
+    5: deterministically prevented or detected immediately
+
+formula:
+  expression: impact * likelihood * exposure * (6 - detectability)
+  minimum: 1
+  maximum: 625
+  notes:
+    - Use evidence-based values and document uncertainty.
+    - Apply regulatory, security, safety, irreversibility, and blast-radius modifiers when needed.
+
+risk_tiers:
+  CRITICAL:
+    minimum_score: 300
+    treatment: Must have explicit controls, execution evidence, owner, and risk decision before release.
+  HIGH:
+    minimum_score: 150
+    maximum_score: 299
+    treatment: Must be directly covered or explicitly accepted with mitigation and monitoring.
+  MEDIUM:
+    minimum_score: 50
+    maximum_score: 149
+    treatment: Cover proportionally; may be scheduled with documented residual risk.
+  LOW:
+    minimum_score: 1
+    maximum_score: 49
+    treatment: Use lightweight checks or accept when cost exceeds exposure.
+
+mandatory_escalation_tags:
+  - safety
+  - regulated_data
+  - authentication
+  - authorization
+  - tenant_isolation
+  - money_movement
+  - irreversible_action
+  - destructive_migration
+  - production_secret
+  - child_or_vulnerable_user
+  - autonomous_external_side_effect
+
+risk_record_required_fields:
+  - risk_id
+  - title
+  - failure_mode
+  - affected_users_or_systems
+  - causes
+  - consequences
+  - impact
+  - likelihood
+  - exposure
+  - detectability
+  - calculated_score
+  - tier
+  - prevention_controls
+  - detection_controls
+  - test_coverage
+  - evidence
+  - owner
+  - residual_risk
+  - decision

@@ -1,0 +1,67 @@
+contract:
+  name: customer_orders_contract
+  version: 1.0.0
+  status: proposed
+  domain: commercial
+  owner:
+    business: "<business_owner>"
+    technical: "<technical_owner>"
+    steward: "<data_steward>"
+  producer:
+    system: "<source_system>"
+    team: "<producer_team>"
+  consumers:
+    - name: "<consumer_or_data_product>"
+      purpose: "<analytics|ml|rag|operational>"
+  dataset:
+    name: "<schema.table_or_collection>"
+    description: "<business_description>"
+    grain: "one row per <business_event_or_entity>"
+    freshness_sla: "PT1H"
+    availability_sla: "99.5%"
+    retention: "P5Y"
+    classification: "internal|confidential|sensitive|regulated"
+  schema:
+    - name: customer_id
+      type: string
+      nullable: false
+      description: Unique customer identifier
+      pii: false
+      quality:
+        - rule: not_null
+        - rule: unique_when_combined
+          columns: [customer_id, order_id]
+    - name: order_id
+      type: string
+      nullable: false
+      description: Unique order identifier
+      pii: false
+    - name: order_timestamp
+      type: timestamp
+      nullable: false
+      description: Timestamp when order was placed
+      quality:
+        - rule: max_delay
+          threshold: PT1H
+  quality:
+    checks:
+      - name: row_count_minimum
+        rule: row_count > 0
+        severity: critical
+      - name: duplicate_order_check
+        rule: duplicate_count(order_id) = 0
+        severity: critical
+  access:
+    policy: least_privilege
+    roles:
+      read: ["data_consumer"]
+      write: ["data_producer"]
+      admin: ["platform_admin"]
+  lineage:
+    upstream:
+      - "<source_table_or_topic>"
+    downstream:
+      - "<dashboard_or_model_or_agent>"
+  change_management:
+    compatibility: backward_compatible_required
+    deprecation_notice: P90D

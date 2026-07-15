@@ -1,0 +1,70 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Login e acesso",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 2,
+      "screen": "Escolher, selecionar e preencher formulário",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 3,
+      "screen": "Confirmar e acompanhar status",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 4,
+      "screen": "Menu, botão, voltar e próximo entre telas e páginas com navegação. Produto/app/plataforma simples, com foco, MVP mínimo, intuitivo, claro e rápido. MVP viável na primeira versão com escopo",
+      "interaction": "click/submit"
+    }
+  ],
+  "interaction_map": {
+    "Login e acesso": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Escolher, selecionar e preencher formulário": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Confirmar e acompanhar status": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Menu, botão, voltar e próximo entre telas e páginas com navegação. Produto/app/plataforma simples, com foco, MVP mínimo, intuitivo, claro e rápido. MVP viável na primeira versão com escopo": [
+      "hover",
+      "click",
+      "validate"
+    ]
+  },
+  "ui_sketches_ref": [],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "# Mapeamento de Jornada do Usuário — MVP\n\n## 1. Fluxo Macro (Journey Map)\n\n```\n[Login] → [Menu/Home] → [Escolher] → [Selecionar] → [Preencher Form] → [Confirmar] → [Acompanhar Status]\n   │           │             │            │               │                │              │\n   └───────────┴─── voltar ──┴── voltar ──┴─── voltar ────┴──── voltar ────┘         (estado final)\n```\n\n---\n\n## 2. Detalhamento por Etapa\n\n### Etapa 1 — Login e Acesso\n| Elemento | Interação | Componente (ref.) |\n|---|---|---|\n| Campos e-mail/senha | Input + validação inline | `shadcn Input` + `Form` |\n| Botão \"Entrar\" | Submit com loading state | `Button` + `magicui Shimmer/Spinner` |\n| Auth social (opcional) | OAuth (1 clique) | `precedent` auth pattern |\n\n**Objetivo:** entrada em ≤ 2 campos. Sessão persistente para evitar re-login.\n\n**⚠️ Fricção:**\n- Erro genérico (\"credenciais inválidas\") sem indicar campo → usar validação por campo.\n- Ausência de \"esqueci a senha\" e feedback de loading.\n- Não expor OAuth no MVP se não houver infra de backend pronta (mantém escopo).\n\n---\n\n### Etapa 2 — Menu / Home\n| Elemento | Interação | Componente |\n|---|---|---|\n| Menu principal | Navegação lateral/topo | `platforms` (vercel) app shell |\n| CTA primário \"Iniciar\" | Entrada direta no fluxo | `magicui` animated button |\n\n**Objetivo:** 1 ação primária visível acima da dobra. Reduzir cognição.\n\n**⚠️ Fricção:**\n- Muitas opções competindo com o CTA principal → hierarquia clara (1 primário, resto secundário).\n\n---\n\n### Etapa 3 — Escolher + Selecionar\n| Elemento | Interação | Componente |\n|---|---|---|\n| Cards/lista de opções | Seleção por clique/tap | `page-ui blocks` (grid cards) |\n| Estado selecionado | Highlight visual | `magicui` border-beam / glow |\n| Botões \"Voltar / Próximo\" | Navegação sequencial | `Button` variants |\n\n**Objetivo:** seleção visual imediata com feedback de estado ativo.\n\n**⚠️ Fricção:**\n- Seleção não persiste ao voltar → manter estado no contexto/URL.\n- \"Próximo\" habilitado sem seleção → **desabilitar até validar**.\n\n---\n\n### Etapa 4 — Preencher Formulário\n| Elemento | Interação | Componente |\n|---|---|---|\n| Campos agrupados | Progressive disclosure | `shadcn Form` + `zod` |\n| Validação | Inline, on-blur | react-hook-form |\n| Progresso | Stepper/barra | `magicui` progress |\n| Voltar / Próximo | Persistência de dados | app router state |\n\n**Objetivo:** formulário curto, dividido em blocos, com validação imediata.\n\n**⚠️ Fricção (crítico):**\n- **Perda de dados ao navegar/voltar** → persistir em estado ou localStorage.\n- Formulário longo em tela única → **quebrar em steps** (máx. 5-7 campos/tela).\n- Validação só no submit → mover para on-",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/release-gate-result.schema.json",
+  "title": "Release Gate Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "release_allowed",
+    "review_id",
+    "output_version",
+    "reason_codes",
+    "required_actions"
+  ],
+  "properties": {
+    "release_allowed": {
+      "type": "boolean"
+    },
+    "review_id": {
+      "type": "string"
+    },
+    "output_version": {
+      "type": "string"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approved_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

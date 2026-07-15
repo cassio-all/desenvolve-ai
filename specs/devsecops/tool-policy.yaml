@@ -1,0 +1,59 @@
+version: "1.0.0"
+
+general:
+  - use_only_authorized_targets
+  - prefer_read_only_and_local_analysis
+  - record_tool_name_version_configuration_and_command
+  - pin_tool_versions_in_ci
+  - verify_tool_and_rule_source
+  - treat_output_as_untrusted
+  - sanitize_secrets_and_personal_data
+  - do_not_upload_private_code_without_authorization
+  - avoid_mutable_latest_tags
+  - fail_securely_when_mandatory_control_cannot_run
+
+execution_classes:
+  safe_local:
+    examples:
+      - syntax_validation
+      - static_analysis
+      - dependency_inventory
+      - sbom_generation
+      - policy_evaluation
+      - manifest_linting
+      - unit_and_security_regression_tests
+    default: allowed_within_repository_scope
+
+  controlled_active:
+    examples:
+      - dast
+      - api_fuzzing
+      - container_runtime_testing
+      - cloud_posture_query
+      - cluster_query
+    default: explicit_target_and_non_production_or_written_authorization
+    requirements:
+      - rate_and_scope_limits
+      - test_account
+      - stop_conditions
+      - data_handling_plan
+      - owner_notification
+
+  prohibited_without_specific_human_authorization:
+    examples:
+      - production_exploitation
+      - destructive_changes
+      - credential_rotation
+      - resource_deletion
+      - denial_of_service
+      - persistence
+      - control_bypass
+      - force_push_to_protected_branch
+
+preferred_interchange:
+  findings: SARIF_or_finding_schema
+  sbom:
+    preferred: CycloneDX_1_7
+    alternative: SPDX_3_0_1
+  provenance: SLSA_approved_attestation
+  artifacts: immutable_digest_and_signature

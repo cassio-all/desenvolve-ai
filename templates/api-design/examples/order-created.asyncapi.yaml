@@ -1,0 +1,76 @@
+asyncapi: 3.0.0
+info:
+  title: Commerce Events API
+  version: 1.0.0
+  description: Event-driven API contract for commerce domain events.
+servers:
+  production:
+    host: kafka.example.com:9092
+    protocol: kafka
+    description: Production Kafka cluster
+channels:
+  commerce.order.created.v1:
+    address: commerce.order.created.v1
+    messages:
+      OrderCreated:
+        $ref: '#/components/messages/OrderCreated'
+operations:
+  publishOrderCreated:
+    action: send
+    channel:
+      $ref: '#/channels/commerce.order.created.v1'
+    messages:
+      - $ref: '#/channels/commerce.order.created.v1/messages/OrderCreated'
+components:
+  messages:
+    OrderCreated:
+      name: OrderCreated
+      title: Order created event
+      summary: Published when an order is created.
+      contentType: application/json
+      payload:
+        $ref: '#/components/schemas/OrderCreatedEvent'
+      examples:
+        - name: default
+          payload:
+            eventId: evt_123
+            eventType: commerce.order.created.v1
+            occurredAt: '2026-07-09T12:00:00Z'
+            producer: orders-service
+            correlationId: 01JABC
+            subject: orders/ord_123
+            data:
+              orderId: ord_123
+              customerId: cus_123
+              status: created
+  schemas:
+    EventEnvelope:
+      type: object
+      additionalProperties: false
+      required: [eventId, eventType, occurredAt, producer, correlationId, subject, data]
+      properties:
+        eventId: {type: string}
+        eventType: {type: string}
+        occurredAt: {type: string, format: date-time}
+        producer: {type: string}
+        correlationId: {type: string}
+        causationId: {type: string}
+        subject: {type: string}
+        data: {type: object}
+    OrderCreatedEvent:
+      allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/OrderCreatedData'
+    OrderCreatedData:
+      type: object
+      additionalProperties: false
+      required: [orderId, customerId, status]
+      properties:
+        orderId: {type: string}
+        customerId: {type: string}
+        status:
+          type: string
+          enum: [created]

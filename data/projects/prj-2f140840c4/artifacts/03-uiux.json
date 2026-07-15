@@ -1,0 +1,267 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Acesso e entrada",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 2,
+      "screen": "Meus alunos",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 3,
+      "screen": "Novo aluno",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 4,
+      "screen": "Acompanhar aluno",
+      "interaction": "click/submit"
+    }
+  ],
+  "screens": [
+    {
+      "id": "acesso-e-entrada",
+      "name": "Acesso e entrada",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "meus-alunos"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "meus-alunos",
+      "name": "Meus alunos",
+      "kind": "list",
+      "route": "/meus-alunos",
+      "purpose": "Listar e acompanhar os alunos do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "novo-aluno"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "novo-aluno",
+      "name": "Novo aluno",
+      "kind": "create",
+      "route": "/novo-aluno",
+      "purpose": "Registrar um novo aluno com os dados necessários.",
+      "primary_actions": [
+        "novo",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-aluno",
+          "entity": "aluno",
+          "fields": [
+            {
+              "name": "nome",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false
+            },
+            {
+              "name": "data",
+              "type": "date",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createAluno",
+          "method": "POST",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "acompanhar-aluno"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "acompanhar-aluno",
+      "name": "Acompanhar aluno",
+      "kind": "list",
+      "route": "/acompanhar-aluno",
+      "purpose": "Listar e acompanhar os alunos do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "acesso-e-entrada",
+        "meus-alunos",
+        "novo-aluno",
+        "acompanhar-aluno"
+      ]
+    },
+    {
+      "alternates": [
+        [
+          "novo-aluno",
+          "erro-validacao"
+        ]
+      ]
+    }
+  ],
+  "navigation_mode": "designed",
+  "navigation_source": "designed",
+  "navigation_graph": {
+    "navigation_mode": "designed",
+    "entry": "acesso-e-entrada",
+    "screens": [
+      {
+        "id": "acesso-e-entrada",
+        "title": "Acesso e entrada",
+        "kind": "auth",
+        "purpose": "Autenticar o usuário para acessar o sistema."
+      },
+      {
+        "id": "meus-alunos",
+        "title": "Meus alunos",
+        "kind": "list",
+        "purpose": "Listar e acompanhar os alunos do usuário."
+      },
+      {
+        "id": "novo-aluno",
+        "title": "Novo aluno",
+        "kind": "create",
+        "purpose": "Registrar um novo aluno com os dados necessários."
+      },
+      {
+        "id": "acompanhar-aluno",
+        "title": "Acompanhar aluno",
+        "kind": "list",
+        "purpose": "Listar e acompanhar os alunos do usuário."
+      }
+    ],
+    "transitions": [
+      {
+        "from": "acesso-e-entrada",
+        "to": "meus-alunos",
+        "trigger": "avançar"
+      },
+      {
+        "from": "meus-alunos",
+        "to": "novo-aluno",
+        "trigger": "avançar"
+      },
+      {
+        "from": "novo-aluno",
+        "to": "acompanhar-aluno",
+        "trigger": "avançar"
+      },
+      {
+        "from": "novo-aluno",
+        "to": "novo-aluno",
+        "trigger": "erro de validação"
+      }
+    ],
+    "happy_path": [
+      "acesso-e-entrada",
+      "meus-alunos",
+      "novo-aluno",
+      "acompanhar-aluno"
+    ]
+  },
+  "interaction_map": {
+    "Acesso e entrada": [
+      "entrar"
+    ],
+    "Meus alunos": [
+      "filtrar",
+      "abrir item"
+    ],
+    "Novo aluno": [
+      "novo",
+      "salvar"
+    ],
+    "Acompanhar aluno": [
+      "filtrar",
+      "abrir item"
+    ]
+  },
+  "ui_sketches_ref": [
+    "projects/prj-2f140840c4/input/interface/fluxo_de navegação.png"
+  ],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "# Mapeamento de Jornada do Usuário — Domínio de Gestão de Alunos\n\n> **Nota metodológica:** navegação não informada. Abaixo proponho a arquitetura de navegação inferida do fluxo de domínio, seguida da jornada detalhada, interações de interface e pontos de fricção. Referências de design (MCP) mapeadas ao final de cada etapa.\n\n---\n\n## 0. Arquitetura de Navegação Inferida\n\n```\n[Acesso/Entrada] → [Dashboard: Meus Alunos] → { [Novo Aluno] | [Acompanhar Aluno] }\n```\n\n**Padrão recomendado:** App shell com sidebar persistente (`vercel/platforms`) + área de conteúdo. Persona-alvo inferida: professor/tutor/mentor (usuário gestor de alunos).\n\n| Zona | Componente | Referência |\n|------|-----------|------------|\n| Shell / layout multi-tenant | Sidebar + topbar | `vercel/platforms`, `shadcn-ui/taxonomy` |\n| Entrada / auth | Split-screen login | `steven-tey/precedent` |\n| Blocos de conteúdo | Cards, tabelas, forms | `PageAI-Pro/page-ui` |\n| Micro-efeitos premium | Shimmer, animated list, number ticker | `magicuidesign/magicui` |\n\n---\n\n## 1. Acesso e Entrada\n\n### Jornada\nUsuário chega → autentica → é direcionado ao contexto padrão (Meus Alunos).\n\n### Interações de interface\n- **Tela de login split** (`precedent`): branding à esquerda, form à direita.\n- Auth social + magic link (reduz fricção de senha).\n- Estado de loading com **skeleton shimmer** (Magic UI) durante hidratação.\n- Redirect inteligente: se 0 alunos → onboarding; se ≥1 → dashboard.\n\n### Efeito premium sugerido\n- `Magic UI – Animated Grid Pattern` / `Dot Pattern` no fundo do painel de branding.\n- `Number Ticker` em métricas de boas-vindas (\"X alunos ativos\").\n\n### 🔴 Pontos de fricção\n| Fricção | Impacto | Mitigação |\n|---------|---------|-----------|\n| Falta de indicação de destino pós-login | Desorientação | Redirect contextual + toast \"Bem-vindo de volta\" |\n| Erro de credencial genérico | Retrabalho | Mensagens de erro inline específicas |\n| Ausência de estado \"primeiro acesso\" | Tela vazia confusa | Empty state com CTA \"Cadastrar primeiro aluno\" |\n\n---\n\n## 2. Meus Alunos (Hub / Dashboard)\n\n### Jornada\nUsuário visualiza carteira de alunos → filtra/busca → decide criar novo ou acompanhar existente.\n\n### Interações de interface\n- **Header** com título, contador (`Number Ticker`) e CTA primário **\"Novo aluno\"** (botão fixo top-right).\n- **Barra de busca + filtros** (status, turma, progresso) — padrão `dub` (data-dense mas limpo).\n- **Listagem**: alternância entre **table view** (`taxonomy`) e **card grid**.\n  - Cada item: avatar, nome, status (badge), progresso (barra), última interação.\n- Empty state ilustrado quando sem resultados.\n- **Animated List** (Magic UI) para entrada progressiva dos it",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

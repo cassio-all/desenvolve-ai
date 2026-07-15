@@ -1,0 +1,28 @@
+handoff_id: HO-1001
+from_agent: devsecops-specialist
+to_agent: backend-developer
+status: REQUESTED
+objective: Enforce object-level authorization on invoice retrieval
+context: The endpoint authenticates the caller but retrieves invoices by URL identifier without checking tenant ownership.
+affected_assets:
+  - src/api/invoices.py
+  - GET /v1/invoices/{invoice_id}
+evidence:
+  - src/api/invoices.py:42-58
+  - test_other_tenant_invoice_is_denied currently fails
+required_action: Enforce tenant-scoped lookup or explicit authorization policy before returning invoice data.
+acceptance_criteria:
+  - Same-tenant invoice access succeeds.
+  - Cross-tenant access receives a non-enumerating denial.
+  - Admin access follows documented policy.
+  - Security regression tests pass.
+verification: Run authorization tests and inspect the final policy call.
+priority: P0
+due_condition: Before release
+dependencies:
+  - Confirm administrator policy with business-analyst.
+residual_risk: Cross-tenant disclosure remains possible until verified.
+related_findings: [SEC-1002]
+constraints:
+  - Do not rely on client-side filtering.
+response_location: security/handoffs/HO-1001.yaml

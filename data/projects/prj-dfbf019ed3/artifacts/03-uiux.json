@@ -1,0 +1,1017 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Tela 1: Login/Cadastro",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 2,
+      "screen": "Ações: entrar com Google, LinkedIn, Microsoft, e-mail.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 3,
+      "screen": "Próxima: Dashboard.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 4,
+      "screen": "Tela 2: Dashboard de Carreira",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 5,
+      "screen": "Mostra: score geral, vagas recomendadas, últimos currículos",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 6,
+      "screen": "Ações: analisar nova vaga, otimizar currículo, iniciar entre",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 7,
+      "screen": "Tela 3: Perfil Profissional",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 8,
+      "screen": "Campos: nome, cargo alvo, senioridade, localização, skills,",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 9,
+      "screen": "Tela 4: Upload/Importação de Currículo",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 10,
+      "screen": "Ações: upload PDF/DOCX, importar LinkedIn, revisar dados ext",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 11,
+      "screen": "Erros: arquivo inválido, currículo ilegível, campos obrigató",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 12,
+      "screen": "Tela 5: Cadastro/Importação de Vaga",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 13,
+      "screen": "Campos: URL da vaga ou descrição colada, empresa, cargo, sen",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 14,
+      "screen": "Ações: analisar vaga.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 15,
+      "screen": "Tela 6: ATS Match Score",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 16,
+      "screen": "Mostra: score de aderência, hard skills presentes, skills au",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 17,
+      "screen": "Ações: otimizar currículo, salvar análise.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 18,
+      "screen": "Tela 7: Otimizador de Currículo",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 19,
+      "screen": "Mostra: sugestões de reescrita sem inventar informações.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 20,
+      "screen": "Ações: gerar PDF, Word, versão LinkedIn.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 21,
+      "screen": "Tela 8: Simulador de Entrevista",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 22,
+      "screen": "Ações: iniciar entrevista técnica, comportamental ou executi",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 23,
+      "screen": "Mostra: nota, feedback, clareza, assertividade.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 24,
+      "screen": "Tela 9: Roadmap de Carreira",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 25,
+      "screen": "Mostra: plano de evolução, cursos recomendados, certificaçõe",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 26,
+      "screen": "Tela 10: Acompanhamento de Candidaturas",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 27,
+      "screen": "Mostra: vagas aplicadas, status, score, histórico e próximos",
+      "interaction": "click/submit"
+    }
+  ],
+  "screens": [
+    {
+      "id": "tela-1-login-cadastro",
+      "name": "Tela 1: Login/Cadastro",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "a-es-entrar-com-google-linkedin-microsoft-e-mail"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "a-es-entrar-com-google-linkedin-microsoft-e-mail",
+      "name": "Ações: entrar com Google, LinkedIn, Microsoft, e-mail.",
+      "kind": "auth",
+      "route": "/a-es-entrar-com-google-linkedin-microsoft-e-mail",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "pr-xima-dashboard"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "pr-xima-dashboard",
+      "name": "Próxima: Dashboard.",
+      "kind": "list",
+      "route": "/pr-xima-dashboard",
+      "purpose": "Listar e acompanhar os alunos do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "tela-2-dashboard-de-carreira"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "tela-2-dashboard-de-carreira",
+      "name": "Tela 2: Dashboard de Carreira",
+      "kind": "list",
+      "route": "/tela-2-dashboard-de-carreira",
+      "purpose": "Listar e acompanhar os alunos do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "mostra-score-geral-vagas-recomendadas-ltimos-curr-culos"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "mostra-score-geral-vagas-recomendadas-ltimos-curr-culos",
+      "name": "Mostra: score geral, vagas recomendadas, últimos currículos",
+      "kind": "generic",
+      "route": "/mostra-score-geral-vagas-recomendadas-ltimos-curr-culos",
+      "purpose": "Etapa 'Mostra: score geral, vagas recomendadas, últimos currículos' do fluxo do usuário.",
+      "primary_actions": [
+        "mostra:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "a-es-analisar-nova-vaga-otimizar-curr-culo-iniciar-entre"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "a-es-analisar-nova-vaga-otimizar-curr-culo-iniciar-entre",
+      "name": "Ações: analisar nova vaga, otimizar currículo, iniciar entre",
+      "kind": "create",
+      "route": "/a-es-analisar-nova-vaga-otimizar-curr-culo-iniciar-entre",
+      "purpose": "Registrar um novo aluno com os dados necessários.",
+      "primary_actions": [
+        "ações:",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-aluno",
+          "entity": "aluno",
+          "fields": [
+            {
+              "name": "nome",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false
+            },
+            {
+              "name": "data",
+              "type": "date",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createAluno",
+          "method": "POST",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "tela-3-perfil-profissional"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "tela-3-perfil-profissional",
+      "name": "Tela 3: Perfil Profissional",
+      "kind": "generic",
+      "route": "/tela-3-perfil-profissional",
+      "purpose": "Etapa 'Tela 3: Perfil Profissional' do fluxo do usuário.",
+      "primary_actions": [
+        "tela"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "campos-nome-cargo-alvo-senioridade-localiza-o-skills"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "campos-nome-cargo-alvo-senioridade-localiza-o-skills",
+      "name": "Campos: nome, cargo alvo, senioridade, localização, skills,",
+      "kind": "generic",
+      "route": "/campos-nome-cargo-alvo-senioridade-localiza-o-skills",
+      "purpose": "Etapa 'Campos: nome, cargo alvo, senioridade, localização, skills,' do fluxo do usuário.",
+      "primary_actions": [
+        "campos:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "tela-4-upload-importa-o-de-curr-culo"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "tela-4-upload-importa-o-de-curr-culo",
+      "name": "Tela 4: Upload/Importação de Currículo",
+      "kind": "generic",
+      "route": "/tela-4-upload-importa-o-de-curr-culo",
+      "purpose": "Etapa 'Tela 4: Upload/Importação de Currículo' do fluxo do usuário.",
+      "primary_actions": [
+        "tela"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "a-es-upload-pdf-docx-importar-linkedin-revisar-dados-ext"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "a-es-upload-pdf-docx-importar-linkedin-revisar-dados-ext",
+      "name": "Ações: upload PDF/DOCX, importar LinkedIn, revisar dados ext",
+      "kind": "detail",
+      "route": "/a-es-upload-pdf-docx-importar-linkedin-revisar-dados-ext",
+      "purpose": "Revisar e confirmar um aluno.",
+      "primary_actions": [
+        "confirmar",
+        "voltar"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "getAluno",
+          "method": "GET",
+          "path": "/v1/alunos/{alunoId}"
+        }
+      ],
+      "next_screens": [
+        "erros-arquivo-inv-lido-curr-culo-ileg-vel-campos-obrigat"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "item não encontrado (404)",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "erros-arquivo-inv-lido-curr-culo-ileg-vel-campos-obrigat",
+      "name": "Erros: arquivo inválido, currículo ilegível, campos obrigató",
+      "kind": "generic",
+      "route": "/erros-arquivo-inv-lido-curr-culo-ileg-vel-campos-obrigat",
+      "purpose": "Etapa 'Erros: arquivo inválido, currículo ilegível, campos obrigató' do fluxo do usuário.",
+      "primary_actions": [
+        "erros:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "tela-5-cadastro-importa-o-de-vaga"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "tela-5-cadastro-importa-o-de-vaga",
+      "name": "Tela 5: Cadastro/Importação de Vaga",
+      "kind": "create",
+      "route": "/tela-5-cadastro-importa-o-de-vaga",
+      "purpose": "Registrar um novo aluno com os dados necessários.",
+      "primary_actions": [
+        "tela",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-aluno",
+          "entity": "aluno",
+          "fields": [
+            {
+              "name": "nome",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false
+            },
+            {
+              "name": "data",
+              "type": "date",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createAluno",
+          "method": "POST",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "campos-url-da-vaga-ou-descri-o-colada-empresa-cargo-sen"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "campos-url-da-vaga-ou-descri-o-colada-empresa-cargo-sen",
+      "name": "Campos: URL da vaga ou descrição colada, empresa, cargo, sen",
+      "kind": "generic",
+      "route": "/campos-url-da-vaga-ou-descri-o-colada-empresa-cargo-sen",
+      "purpose": "Etapa 'Campos: URL da vaga ou descrição colada, empresa, cargo, sen' do fluxo do usuário.",
+      "primary_actions": [
+        "campos:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "a-es-analisar-vaga"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "a-es-analisar-vaga",
+      "name": "Ações: analisar vaga.",
+      "kind": "generic",
+      "route": "/a-es-analisar-vaga",
+      "purpose": "Etapa 'Ações: analisar vaga.' do fluxo do usuário.",
+      "primary_actions": [
+        "ações:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "tela-6-ats-match-score"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "tela-6-ats-match-score",
+      "name": "Tela 6: ATS Match Score",
+      "kind": "generic",
+      "route": "/tela-6-ats-match-score",
+      "purpose": "Etapa 'Tela 6: ATS Match Score' do fluxo do usuário.",
+      "primary_actions": [
+        "tela"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "mostra-score-de-ader-ncia-hard-skills-presentes-skills-au"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "mostra-score-de-ader-ncia-hard-skills-presentes-skills-au",
+      "name": "Mostra: score de aderência, hard skills presentes, skills au",
+      "kind": "generic",
+      "route": "/mostra-score-de-ader-ncia-hard-skills-presentes-skills-au",
+      "purpose": "Etapa 'Mostra: score de aderência, hard skills presentes, skills au' do fluxo do usuário.",
+      "primary_actions": [
+        "mostra:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "a-es-otimizar-curr-culo-salvar-an-lise"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "a-es-otimizar-curr-culo-salvar-an-lise",
+      "name": "Ações: otimizar currículo, salvar análise.",
+      "kind": "generic",
+      "route": "/a-es-otimizar-curr-culo-salvar-an-lise",
+      "purpose": "Etapa 'Ações: otimizar currículo, salvar análise.' do fluxo do usuário.",
+      "primary_actions": [
+        "ações:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "tela-7-otimizador-de-curr-culo"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "tela-7-otimizador-de-curr-culo",
+      "name": "Tela 7: Otimizador de Currículo",
+      "kind": "generic",
+      "route": "/tela-7-otimizador-de-curr-culo",
+      "purpose": "Etapa 'Tela 7: Otimizador de Currículo' do fluxo do usuário.",
+      "primary_actions": [
+        "tela"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "mostra-sugest-es-de-reescrita-sem-inventar-informa-es"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "mostra-sugest-es-de-reescrita-sem-inventar-informa-es",
+      "name": "Mostra: sugestões de reescrita sem inventar informações.",
+      "kind": "generic",
+      "route": "/mostra-sugest-es-de-reescrita-sem-inventar-informa-es",
+      "purpose": "Etapa 'Mostra: sugestões de reescrita sem inventar informações.' do fluxo do usuário.",
+      "primary_actions": [
+        "mostra:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "a-es-gerar-pdf-word-vers-o-linkedin"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "a-es-gerar-pdf-word-vers-o-linkedin",
+      "name": "Ações: gerar PDF, Word, versão LinkedIn.",
+      "kind": "generic",
+      "route": "/a-es-gerar-pdf-word-vers-o-linkedin",
+      "purpose": "Etapa 'Ações: gerar PDF, Word, versão LinkedIn.' do fluxo do usuário.",
+      "primary_actions": [
+        "ações:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "tela-8-simulador-de-entrevista"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "tela-8-simulador-de-entrevista",
+      "name": "Tela 8: Simulador de Entrevista",
+      "kind": "generic",
+      "route": "/tela-8-simulador-de-entrevista",
+      "purpose": "Etapa 'Tela 8: Simulador de Entrevista' do fluxo do usuário.",
+      "primary_actions": [
+        "tela"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "a-es-iniciar-entrevista-t-cnica-comportamental-ou-executi"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "a-es-iniciar-entrevista-t-cnica-comportamental-ou-executi",
+      "name": "Ações: iniciar entrevista técnica, comportamental ou executi",
+      "kind": "generic",
+      "route": "/a-es-iniciar-entrevista-t-cnica-comportamental-ou-executi",
+      "purpose": "Etapa 'Ações: iniciar entrevista técnica, comportamental ou executi' do fluxo do usuário.",
+      "primary_actions": [
+        "ações:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "mostra-nota-feedback-clareza-assertividade"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "mostra-nota-feedback-clareza-assertividade",
+      "name": "Mostra: nota, feedback, clareza, assertividade.",
+      "kind": "generic",
+      "route": "/mostra-nota-feedback-clareza-assertividade",
+      "purpose": "Etapa 'Mostra: nota, feedback, clareza, assertividade.' do fluxo do usuário.",
+      "primary_actions": [
+        "mostra:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "tela-9-roadmap-de-carreira"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "tela-9-roadmap-de-carreira",
+      "name": "Tela 9: Roadmap de Carreira",
+      "kind": "generic",
+      "route": "/tela-9-roadmap-de-carreira",
+      "purpose": "Etapa 'Tela 9: Roadmap de Carreira' do fluxo do usuário.",
+      "primary_actions": [
+        "tela"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "mostra-plano-de-evolu-o-cursos-recomendados-certifica-e"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "mostra-plano-de-evolu-o-cursos-recomendados-certifica-e",
+      "name": "Mostra: plano de evolução, cursos recomendados, certificaçõe",
+      "kind": "generic",
+      "route": "/mostra-plano-de-evolu-o-cursos-recomendados-certifica-e",
+      "purpose": "Etapa 'Mostra: plano de evolução, cursos recomendados, certificaçõe' do fluxo do usuário.",
+      "primary_actions": [
+        "mostra:"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "tela-10-acompanhamento-de-candidaturas"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "tela-10-acompanhamento-de-candidaturas",
+      "name": "Tela 10: Acompanhamento de Candidaturas",
+      "kind": "list",
+      "route": "/tela-10-acompanhamento-de-candidaturas",
+      "purpose": "Listar e acompanhar os alunos do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [
+        "mostra-vagas-aplicadas-status-score-hist-rico-e-pr-ximos"
+      ],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "mostra-vagas-aplicadas-status-score-hist-rico-e-pr-ximos",
+      "name": "Mostra: vagas aplicadas, status, score, histórico e próximos",
+      "kind": "list",
+      "route": "/mostra-vagas-aplicadas-status-score-hist-rico-e-pr-ximos",
+      "purpose": "Listar e acompanhar os alunos do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listAlunos",
+          "method": "GET",
+          "path": "/v1/alunos"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "Nenhum aluno ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "tela-1-login-cadastro",
+        "a-es-entrar-com-google-linkedin-microsoft-e-mail",
+        "pr-xima-dashboard",
+        "tela-2-dashboard-de-carreira",
+        "mostra-score-geral-vagas-recomendadas-ltimos-curr-culos",
+        "a-es-analisar-nova-vaga-otimizar-curr-culo-iniciar-entre",
+        "tela-3-perfil-profissional",
+        "campos-nome-cargo-alvo-senioridade-localiza-o-skills",
+        "tela-4-upload-importa-o-de-curr-culo",
+        "a-es-upload-pdf-docx-importar-linkedin-revisar-dados-ext",
+        "erros-arquivo-inv-lido-curr-culo-ileg-vel-campos-obrigat",
+        "tela-5-cadastro-importa-o-de-vaga",
+        "campos-url-da-vaga-ou-descri-o-colada-empresa-cargo-sen",
+        "a-es-analisar-vaga",
+        "tela-6-ats-match-score",
+        "mostra-score-de-ader-ncia-hard-skills-presentes-skills-au",
+        "a-es-otimizar-curr-culo-salvar-an-lise",
+        "tela-7-otimizador-de-curr-culo",
+        "mostra-sugest-es-de-reescrita-sem-inventar-informa-es",
+        "a-es-gerar-pdf-word-vers-o-linkedin",
+        "tela-8-simulador-de-entrevista",
+        "a-es-iniciar-entrevista-t-cnica-comportamental-ou-executi",
+        "mostra-nota-feedback-clareza-assertividade",
+        "tela-9-roadmap-de-carreira",
+        "mostra-plano-de-evolu-o-cursos-recomendados-certifica-e",
+        "tela-10-acompanhamento-de-candidaturas",
+        "mostra-vagas-aplicadas-status-score-hist-rico-e-pr-ximos"
+      ]
+    },
+    {
+      "alternates": [
+        [
+          "a-es-analisar-nova-vaga-otimizar-curr-culo-iniciar-entre",
+          "erro-validacao"
+        ]
+      ]
+    }
+  ],
+  "interaction_map": {
+    "Tela 1: Login/Cadastro": [
+      "entrar"
+    ],
+    "Ações: entrar com Google, LinkedIn, Microsoft, e-mail.": [
+      "entrar"
+    ],
+    "Próxima: Dashboard.": [
+      "filtrar",
+      "abrir item"
+    ],
+    "Tela 2: Dashboard de Carreira": [
+      "filtrar",
+      "abrir item"
+    ],
+    "Mostra: score geral, vagas recomendadas, últimos currículos": [
+      "mostra:"
+    ],
+    "Ações: analisar nova vaga, otimizar currículo, iniciar entre": [
+      "ações:",
+      "salvar"
+    ],
+    "Tela 3: Perfil Profissional": [
+      "tela"
+    ],
+    "Campos: nome, cargo alvo, senioridade, localização, skills,": [
+      "campos:"
+    ],
+    "Tela 4: Upload/Importação de Currículo": [
+      "tela"
+    ],
+    "Ações: upload PDF/DOCX, importar LinkedIn, revisar dados ext": [
+      "confirmar",
+      "voltar"
+    ],
+    "Erros: arquivo inválido, currículo ilegível, campos obrigató": [
+      "erros:"
+    ],
+    "Tela 5: Cadastro/Importação de Vaga": [
+      "tela",
+      "salvar"
+    ],
+    "Campos: URL da vaga ou descrição colada, empresa, cargo, sen": [
+      "campos:"
+    ],
+    "Ações: analisar vaga.": [
+      "ações:"
+    ],
+    "Tela 6: ATS Match Score": [
+      "tela"
+    ],
+    "Mostra: score de aderência, hard skills presentes, skills au": [
+      "mostra:"
+    ],
+    "Ações: otimizar currículo, salvar análise.": [
+      "ações:"
+    ],
+    "Tela 7: Otimizador de Currículo": [
+      "tela"
+    ],
+    "Mostra: sugestões de reescrita sem inventar informações.": [
+      "mostra:"
+    ],
+    "Ações: gerar PDF, Word, versão LinkedIn.": [
+      "ações:"
+    ],
+    "Tela 8: Simulador de Entrevista": [
+      "tela"
+    ],
+    "Ações: iniciar entrevista técnica, comportamental ou executi": [
+      "ações:"
+    ],
+    "Mostra: nota, feedback, clareza, assertividade.": [
+      "mostra:"
+    ],
+    "Tela 9: Roadmap de Carreira": [
+      "tela"
+    ],
+    "Mostra: plano de evolução, cursos recomendados, certificaçõe": [
+      "mostra:"
+    ],
+    "Tela 10: Acompanhamento de Candidaturas": [
+      "filtrar",
+      "abrir item"
+    ],
+    "Mostra: vagas aplicadas, status, score, histórico e próximos": [
+      "filtrar",
+      "abrir item"
+    ]
+  },
+  "ui_sketches_ref": [
+    "projects/prj-dfbf019ed3/input/interface/Fluxo de navegação V2.png"
+  ],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "# Mapeamento de Jornada do Usuário — Plataforma de Carreira com IA\n\n## 1. Visão Macro da Jornada\n\n```\n[Aquisição] → [Onboarding] → [Diagnóstico] → [Ação/Otimização] → [Preparação] → [Acompanhamento]\n   Login       Perfil+CV      ATS Match      Otimizador+       Simulador+      Candidaturas+\n                                             Currículo         Roadmap         Recorrência\n```\n\n**Objetivo central:** conduzir o usuário do estado \"inseguro sobre empregabilidade\" → \"candidato otimizado e preparado\".\n\n---\n\n## 2. Jornada Detalhada por Fase\n\n### FASE 1 — Entrada (Tela 1)\n| Etapa | Interação | Estado UI | Componente de referência |\n|-------|-----------|-----------|---------------------------|\n| Autenticação | OAuth (Google, LinkedIn, Microsoft) + e-mail | Botões sociais destacados, e-mail secundário | `precedent` (auth) + Magic UI `Shimmer Button` |\n| Feedback | Loading pós-login | Skeleton + transição para Dashboard | `taxonomy` layout |\n\n**⚠️ Fricções:**\n- LinkedIn como login **e** fonte de importação de dados gera ambiguidade — deixar claro que login ≠ importação de currículo.\n- Não há fluxo definido para recuperação de senha (e-mail).\n\n---\n\n### FASE 2 — Onboarding e Coleta de Dados (Telas 3 e 4)\n> **Decisão crítica de UX:** o Dashboard (Tela 2) pressupõe dados que só existem após Perfil + CV. O fluxo especificado joga o usuário direto ao Dashboard vazio.\n\n**Reordenação recomendada:**\n```\nLogin → Onboarding guiado (Perfil + Upload CV) → Dashboard populado\n```\n\n| Tela | Interações-chave | Estados de erro |\n|------|------------------|-----------------|\n| 4 — Upload | Drag & drop PDF/DOCX, importar LinkedIn, revisar extração | arquivo inválido / ilegível / campos ausentes |\n| 3 — Perfil | Autopreenchimento a partir do CV extraído, edição inline | validação de skills/senioridade |\n\n**Padrão de revisão de extração (Tela 4):**\n- Split view: documento original × dados extraídos editáveis.\n- Campos com baixa confiança de OCR/parse sinalizados em amarelo.\n\n**⚠️ Fricções:**\n- \"Currículo ilegível\" precisa de ação clara: reenviar, preencher manual ou importar LinkedIn (fallback obrigatório).\n- Duplicação de esforço: importar LinkedIn na Tela 4 vs. campo LinkedIn na Tela 3.\n\n---\n\n### FASE 3 — Diagnóstico (Telas 2, 5, 6)\n\n**Dashboard (Tela 2)** — hub central:\n- Score geral (Magic UI `Number Ticker` + `Animated Circular Progress`).\n- Cards: vagas recomendadas, últimos CVs, próximos passos.\n- CTAs primários: analisar vaga / otimizar CV / entrevista.\n\n**Fluxo de análise:**\n```\nTela 5 (cadastro vaga) → processamento → Tela 6 (ATS Match Score)\n```\n\n| Tela 6 — ATS Match | Visualização |\n|--------------------|",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

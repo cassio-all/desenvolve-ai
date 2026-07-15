@@ -1,0 +1,188 @@
+{
+  "pipeline_executed": [
+    "test (obrigatório: pytest da app)",
+    "secret-scan (gitleaks)",
+    "SAST (bandit)",
+    "SCA (pip-audit)"
+  ],
+  "pipeline_optional": [
+    "build imagem",
+    "SBOM (syft)",
+    "image-scan (trivy)",
+    "assinatura (cosign) + proveniência (SLSA)",
+    "policy-gate (conftest)",
+    "deploy"
+  ],
+  "security_scans_executed": [
+    "segredos (gitleaks)",
+    "SAST (bandit)",
+    "SCA (pip-audit)"
+  ],
+  "security_scans_optional": [
+    "IaC (checkov)",
+    "imagem (trivy)",
+    "DAST (ZAP)"
+  ],
+  "supply_chain": [
+    "SBOM CycloneDX",
+    "assinatura (cosign)",
+    "proveniência (SLSA)",
+    "pin por digest"
+  ],
+  "hardening": [
+    "imagem não-root",
+    "menor privilégio de permissões CI",
+    "runners efêmeros",
+    "policy-as-code (OPA/conftest)"
+  ],
+  "ssdf_aligned": [
+    "PO (org)",
+    "PS (proteger releases)",
+    "PW (produzir seguro)",
+    "RV (responder a vulnerabilidades)"
+  ],
+  "release_gates": [
+    "sem findings críticos/altos abertos",
+    "SBOM gerado",
+    "artefato assinado e verificado",
+    "políticas OPA aprovadas",
+    "veredito de QA (10) = passed"
+  ],
+  "app_url": "/apps/prj-c2cc5e7f65/",
+  "source_url": "/api/projects/prj-c2cc5e7f65/source.zip",
+  "docs_url": "/api/projects/prj-c2cc5e7f65/docs",
+  "applied_frameworks": [
+    "Artifact Integrity",
+    "CI/CD Security",
+    "K8s Hardening",
+    "NIST AI RMF",
+    "NIST SSDF",
+    "NSA K8s",
+    "Resilience",
+    "SRE Security",
+    "Secrets Management"
+  ],
+  "references": [
+    {
+      "source": "Building Secure and Reliable Systems (SRE)",
+      "owner": "Google/O'Reilly",
+      "framework": "SRE Security",
+      "url": "https://sre.google/books/building-secure-reliable-systems/",
+      "locator": "p. 1",
+      "snippet": "Segurança e confiabilidade compartilham objetivos: sistemas que falham de forma segura e se recuperam. Práticas SRE úteis ao DevSecOps: SLOs (inclusive de segurança) e error budget, defesa em profundi",
+      "query": "esteira CI/CD segura gates SAST SCA DAST scan de segredos"
+    },
+    {
+      "source": "Gestão de segredos",
+      "owner": "comunidade",
+      "framework": "Secrets Management",
+      "url": "https://owasp.org/",
+      "locator": "p. 1",
+      "snippet": "Segredos (chaves, tokens, senhas) nunca ficam no código ou na imagem: use um cofre (Vault, cloud secret manager) ou variáveis de ambiente injetadas em runtime, com rotação e revogação. Detecte vazamen",
+      "query": "esteira CI/CD segura gates SAST SCA DAST scan de segredos"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Spec: Architecture Assessment Rubric\n\n## Escala\n\n- 0-49: fraca, não pronta para implementação.\n- 50-69: parcial, precisa revisão importante.\n- 70-84: aceitável com ressalvas.\n- 85-94: boa, pronta pa",
+      "query": "esteira CI/CD segura gates SAST SCA DAST scan de segredos"
+    },
+    {
+      "source": "Segurança de CI/CD e supply chain",
+      "owner": "NSA/CISA / SLSA",
+      "framework": "CI/CD Security",
+      "url": "https://media.defense.gov/2023/Jun/28/2003249466/-1/-1/0/CSI_DEFENDING_CI_CD_ENVIRONMENTS.PDF",
+      "locator": "p. 1",
+      "snippet": "A cadeia de CI/CD é alvo de ataques de supply chain (dependências maliciosas, comprometimento do build, credenciais expostas). Defesas: isolar código não confiável de segredos e redes protegidas, míni",
+      "query": "SBOM proveniência assinatura de artefatos integridade supply chain"
+    },
+    {
+      "source": "Integridade de artefatos e proveniência",
+      "owner": "Sigstore / SLSA",
+      "framework": "Artifact Integrity",
+      "url": "https://media.defense.gov/2023/Jun/28/2003249466/-1/-1/0/CSI_DEFENDING_CI_CD_ENVIRONMENTS.PDF",
+      "locator": "p. 1",
+      "snippet": "Garanta que o que roda é o que foi construído: build único num contexto confiável, artefatos imutáveis, assinatura (cosign/Sigstore) e proveniência (in-toto/SLSA) gerada no build. Antes do deploy, ver",
+      "query": "SBOM proveniência assinatura de artefatos integridade supply chain"
+    },
+    {
+      "source": "docs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Os 12 agentes\n\nCada agente é definido em `.claude/agents/` (papel, entradas/saídas, comunicação, memória,\nMCP) e implementado como nó do grafo em `src/factory/orchestration/agents/registry.py`.\n\n| #",
+      "query": "SBOM proveniência assinatura de artefatos integridade supply chain"
+    },
+    {
+      "source": "Hardening de Kubernetes (NSA/CISA)",
+      "owner": "NSA/CISA",
+      "framework": "K8s Hardening",
+      "url": "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF",
+      "locator": "p. 1",
+      "snippet": "O guia NSA/CISA de hardening de Kubernetes recomenda: escanear pods/containers por vulnerabilidade e misconfiguração; rodar com menor privilégio (Pod Security Standards, sem root, sem privilégio); iso",
+      "query": "scan de IaC e hardening de container e kubernetes"
+    },
+    {
+      "source": "Kubernetes Hardening Guidance (NSA/CISA)",
+      "owner": "NSA/CISA",
+      "framework": "NSA K8s",
+      "url": "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF",
+      "locator": "p. 4",
+      "snippet": "ations.  Run containers and Pods with the least privileges possible.  Use network separation to control the amount of damage a compromise can\ncause.  Use firewalls to limit unneeded network connect",
+      "query": "scan de IaC e hardening de container e kubernetes"
+    },
+    {
+      "source": "NIST SSDF (SP 800-218)",
+      "owner": "NIST",
+      "framework": "NIST SSDF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-218.pdf",
+      "locator": "p. 1",
+      "snippet": "O SSDF organiza o desenvolvimento seguro em quatro grupos de práticas: Preparar a Organização (PO — papéis, ferramentas, treino, requisitos de segurança), Proteger o Software (PS — proteger código e r",
+      "query": "NIST SSDF práticas de desenvolvimento seguro"
+    },
+    {
+      "source": "NIST SP 800-218 — Secure Software Development Framework (SSDF)",
+      "owner": "NIST (U.S. Dept. of Commerce)",
+      "framework": "NIST SSDF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-218.pdf",
+      "locator": "p. 34–35",
+      "snippet": "NIST SP 800-218 SSDF VERSION 1.1 26\nThis publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-218 SOAR State-of-the-Art Resources\nSSDF Secure Software Development Framewor",
+      "query": "NIST SSDF práticas de desenvolvimento seguro"
+    },
+    {
+      "source": "NIST AI Risk Management Framework",
+      "owner": "NIST",
+      "framework": "NIST AI RMF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "locator": "p. 1",
+      "snippet": "O NIST AI RMF organiza a gestão de risco de IA em quatro funções: GOVERN (cultura, papéis, políticas e responsabilização que permeiam as demais), MAP (contextualizar o sistema, seus usos e riscos), ME",
+      "query": "requisitos não-funcionais de segurança e operação"
+    },
+    {
+      "source": "Resiliência e confiabilidade",
+      "owner": "comunidade",
+      "framework": "Resilience",
+      "url": "https://learn.microsoft.com/azure/architecture/patterns/",
+      "locator": "p. 1",
+      "snippet": "Serviços resilientes assumem que dependências falham: aplique retry com backoff+jitter (apenas em erros transitórios e idempotentes), circuit breaker para não martelar dependências caídas, timeouts em",
+      "query": "resiliência e segurança do back-end a publicar"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-OPS01",
+      "title": "Esteira DevSecOps com gates de segurança shift-left, SBOM e assinatura",
+      "status": "aceito",
+      "context": "Publicar a aplicação com segurança de supply chain e conformidade alinhada ao NIST SSDF e às guias DoD/NSA, sem travar a entrega.",
+      "decision": "CI com secret-scan/SAST/SCA/IaC-scan/image-scan, build único, SBOM CycloneDX, assinatura (cosign) + proveniência (SLSA), policy-as-code (OPA/conftest) e verificação antes do deploy; imagem endurecida não-root.",
+      "consequences": "Maior garantia de integridade e menor risco de supply chain; custo de runtime do pipeline e gestão de falsos positivos."
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Monte a esteira DevSecOps segura (gates shift-left: secret/SAST/SCA/IaC/imagem; build único; SBOM; assinatura + proveniência; policy-as-code; deploy verificado) e publique a aplicação. Fundamente nas referências e cite as fontes. Base recuperada + contexto 05/09: Building Secure  Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

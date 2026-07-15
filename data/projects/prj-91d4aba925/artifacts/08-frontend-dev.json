@@ -1,0 +1,28 @@
+{
+  "screens": [
+    "Login e acesso",
+    "Escolher, selecionar e preencher formulário",
+    "Confirmar e acompanhar status",
+    "Menu, botão, voltar e próximo entre telas e páginas com navegação. Produto/app/plataforma simples, com foco, MVP mínimo, intuitivo, claro e rápido. MVP viável na primeira versão com escopo"
+  ],
+  "framework": "vanilla SPA (design premium self-contained)",
+  "entrypoint": "app/frontend/index.html",
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "# Portal de Reembolsos — Front-end Premium (MVP)\n\nVou entregar a arquitetura e implementação focada nas 4 telas essenciais, seguindo padrões do Magic UI + shadcn/ui.\n\n## Stack & Setup\n\n```bash\n# Base: precedent + taxonomy pattern\nNext.js 14 (App Router) + TypeScript\nTailwind CSS + shadcn/ui\nMagic UI (efeitos premium)\nFramer Motion (transições)\nZustand (estado leve MVP)\nreact-hook-form + zod (formulários)\n```\n\n```\nsrc/\n├── app/\n│   ├── (auth)/login/page.tsx\n│   ├── (dashboard)/\n│   │   ├── layout.tsx          # menu + navegação\n│   │   ├── novo/page.tsx       # formulário\n│   │   ├── confirmar/page.tsx  # revisão\n│   │   └── status/page.tsx     # acompanhamento\n├── components/\n│   ├── ui/                     # shadcn\n│   ├── magic/                  # efeitos premium\n│   └── flow/                   # navegação/stepper\n└── lib/\n```\n\n---\n\n## 1. Login e Acesso\n\n```tsx\n// app/(auth)/login/page.tsx\nimport { BorderBeam } from \"@/components/magic/border-beam\";\nimport { AnimatedGridPattern } from \"@/components/magic/animated-grid\";\n\nexport default function LoginPage() {\n  return (\n    <main className=\"relative flex min-h-screen items-center justify-center overflow-hidden bg-background\">\n      {/* Fundo premium Magic UI */}\n      <AnimatedGridPattern\n        className=\"absolute inset-0 opacity-30 [mask-image:radial-gradient(500px_circle_at_center,white,transparent)]\"\n      />\n\n      <div className=\"relative z-10 w-full max-w-md px-6\">\n        <div className=\"relative rounded-2xl border bg-card/80 p-8 shadow-xl backdrop-blur-sm\">\n          <BorderBeam size={120} duration={8} />\n\n          <div className=\"mb-8 text-center\">\n            <div className=\"mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10\">\n              <ReceiptIcon className=\"h-6 w-6 text-primary\" />\n            </div>\n            <h1 className=\"text-2xl font-semibold tracking-tight\">\n              Portal de Reembolsos\n            </h1>\n            <p className=\"mt-1 text-sm text-muted-foreground\">\n              Solicite em minutos, não em horas.\n            </p>\n          </div>\n\n          <LoginForm />\n        </div>\n      </div>\n    </main>\n  );\n}\n```\n\n```tsx\n// components/flow/login-form.tsx\n\"use client\";\nimport { useForm } from \"react-hook-form\";\nimport { zodResolver } from \"@hookform/resolvers/zod\";\nimport { z } from \"zod\";\nimport { ShimmerButton } from \"@/components/magic/shimmer-button\";\n\nconst schema = z.object({\n  email: z.string().email(\"E-mail corporativo inválido\"),\n  password: z.string().min(6, \"Mínimo 6 caracteres\"),\n});\n\nexport function LoginForm() {\n  const { register, handleSubmit, formState } = useForm({\n    resolver: zodResolver(schema),\n  });\n\n  return (\n    <form onSubmit={handleSubmit(login)} className=\"space-y-4\">\n      <div className=\"space-y-2\">\n        <Label htmlFor=\"email\">E-mail corporativo</Label>\n",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

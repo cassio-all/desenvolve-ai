@@ -1,0 +1,22 @@
+task_id: DST-0004
+objective: Produce a formal security gate decision for the exact release artifact.
+authorized_scope:
+  - release_commit
+  - release_artifact
+  - security_evidence
+  - deployment_configuration
+environment: PRODUCTION
+requested_outputs:
+  - evidence_inventory
+  - unresolved_findings
+  - exception_validation
+  - gate_decision
+  - conditions_or_blockers
+constraints:
+  - read_only
+  - no_deployment
+  - exact_artifact_identity_required
+receiving_agents:
+  - product-manager
+  - sre-platform
+  - qa-specialist

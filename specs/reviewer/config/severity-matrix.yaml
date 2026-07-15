@@ -1,0 +1,35 @@
+schema_version: "1.0.0"
+dimensions:
+  impact: [negligible, limited, material, severe, catastrophic]
+  likelihood: [rare, unlikely, possible, likely, almost_certain]
+mapping:
+  negligible:
+    rare: info
+    unlikely: low
+    possible: low
+    likely: medium
+    almost_certain: medium
+  limited:
+    rare: low
+    unlikely: low
+    possible: medium
+    likely: medium
+    almost_certain: high
+  material:
+    rare: low
+    unlikely: medium
+    possible: medium
+    likely: high
+    almost_certain: high
+  severe:
+    rare: medium
+    unlikely: medium
+    possible: high
+    likely: high
+    almost_certain: critical
+  catastrophic:
+    rare: high
+    unlikely: high
+    possible: critical
+    likely: critical
+    almost_certain: critical

@@ -1,0 +1,49 @@
+{
+  "required_skills": [
+    "generate-spec",
+    "scaffold-frontend",
+    "scaffold-backend",
+    "design-api-contract",
+    "author-tests",
+    "provision-cicd",
+    "seed-app-data"
+  ],
+  "existing_skills": [
+    "generate-spec",
+    "scaffold-frontend",
+    "scaffold-backend",
+    "design-api-contract",
+    "author-tests",
+    "provision-cicd",
+    "seed-app-data"
+  ],
+  "created_skills": [],
+  "spec_validation": {
+    "ok": true,
+    "needs_input": false,
+    "missing": []
+  },
+  "pipeline_plan": [
+    "discovery (03 UX, 04 BA)",
+    "arquitetura (05 Solução, 06 Dados, 07 API)",
+    "engenharia (08 Front, 09 Back)",
+    "qualidade (10 QA)",
+    "entrega (11 DevSecOps, 12 Reviewer)"
+  ],
+  "handoff_notes": [
+    "01→02: intake aprovado"
+  ],
+  "generate_spec": {
+    "files": [
+      "specs/api-contract.md",
+      "specs/business-case.md",
+      "specs/data-spec.md",
+      "specs/ui-navigation.md"
+    ],
+    "gaps": [],
+    "project_name": "CareerMatch AI"
+  },
+  "analysis": "# Confirmação de Skills — Project Manager\n\n## Status da Verificação\n\nRealizada a checagem entre as skills **necessárias** e as **existentes** no catálogo da fábrica.\n\n| Skill | Necessária | Existente | Status |\n|-------|:---:|:---:|:---:|\n| `generate-spec` | ✅ | ✅ | OK |\n| `scaffold-frontend` | ✅ | ✅ | OK |\n| `scaffold-backend` | ✅ | ✅ | OK |\n| `design-api-contract` | ✅ | ✅ | OK |\n| `author-tests` | ✅ | ✅ | OK |\n| `provision-cicd` | ✅ | ✅ | OK |\n| `seed-app-data` | ✅ | ✅ | OK |\n\n## Resultado\n\n**Cobertura: 7/7 (100%)**\n\n✅ **Todas as skills necessárias existem no catálogo.**\n\n## Skills a Criar\n\n**Nenhuma.** O conjunto `A criar` está vazio (`[]`), portanto **não há justificativa de criação a ser apresentada**.\n\n## Conclusão e Próximos Passos\n\n- Não há bloqueios de capacidade para o pipeline proposto.\n- Fluxo de execução sugerido, respeitando dependências:\n  1. `generate-spec`\n  2. `design-api-contract`\n  3. `scaffold-backend` + `scaffold-frontend` (paralelizáveis)\n  4. `seed-app-data`\n  5. `author-tests`\n  6. `provision-cicd`\n- **Liberado para prosseguir** à fase de planejamento/execução.\n\nAlguma skill adicional a ser considerada no escopo, ou seguimos com o baseline atual?",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

@@ -1,0 +1,167 @@
+{
+  "test_plan": [
+    "unidade/componente",
+    "integração/contrato de API (vs OpenAPI do 07)",
+    "sistema/E2E (jornada do 03)",
+    "aceitação (regras do 04)"
+  ],
+  "non_functional": [
+    "acessibilidade (WCAG)",
+    "performance (SLOs do 05)",
+    "segurança (OWASP)",
+    "qualidade de IA/LLM (groundedness, alucinação, viés)"
+  ],
+  "test_design_techniques": [
+    "partição de equivalência",
+    "valor limite",
+    "tabela de decisão",
+    "transição de estados"
+  ],
+  "risk_based": {
+    "approach": "probabilidade × impacto",
+    "high_risk_first": [
+      "autenticação",
+      "dados sensíveis",
+      "pagamento/mutação"
+    ]
+  },
+  "automation": {
+    "pyramid": "unidade > integração/contrato > E2E",
+    "flakiness": "esperas explícitas, dados isolados, quarentena"
+  },
+  "cases_total": 26,
+  "cases_passed": 26,
+  "cases_failed": 0,
+  "cases": [
+    {
+      "name": "contrato: GET /health → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/consultas → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/consultas/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar consulta válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: consulta sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: consulta valor>0 → 422",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/pacientes → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/pacientes/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar paciente válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: paciente sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: paciente valor>0 → 422",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/medicos → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/medicos/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar medico válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: medico sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: medico valor>0 → 422",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/horarios → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/horarios/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar horario válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: horario sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: horario valor>0 → 422",
+      "ok": true
+    },
+    {
+      "name": "contrato: GET /v1/especialidades → 200",
+      "ok": true
+    },
+    {
+      "name": "contrato: /v1/especialidades/inexistente → 404",
+      "ok": true
+    },
+    {
+      "name": "regra: criar especialidade válido → 201",
+      "ok": true
+    },
+    {
+      "name": "regra: especialidade sem obrigatórios → 422",
+      "ok": true
+    },
+    {
+      "name": "regra: especialidade valor>0 → 422",
+      "ok": true
+    }
+  ],
+  "smoke_e2e": {
+    "ok": true,
+    "n_checks": 5,
+    "failures": []
+  },
+  "coverage_pct": 100,
+  "exit_criteria": [
+    "contrato de API validado (executado)",
+    "regras de negócio verificadas",
+    "sem casos falhando",
+    "risco residual explícito"
+  ],
+  "verdict": "passed",
+  "executed": true,
+  "screens_covered": [
+    "Entrar e acesso",
+    "Buscar especialidade",
+    "Escolher horário",
+    "Confirmar consulta",
+    "Menu, botão, voltar e próximo entre telas e páginas com nave"
+  ],
+  "applied_frameworks": [],
+  "references": [],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Elabore e execute a estratégia de teste **baseada em risco** (níveis: unidade, contrato de API, E2E, aceitação; não-funcionais: ['acessibilidade (WCAG)', 'performance (SLOs do 05)', 'segurança (OWASP)', 'qualidade de IA/LLM (groundedness, alucinação, viés)']) para os endpoints [' Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

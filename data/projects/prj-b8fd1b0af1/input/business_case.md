@@ -1,0 +1,1 @@
+Colaboradores solicitam ferias por email e o RH perde controle; queremos um portal com solicitacao, aprovacao do gestor e saldo, reduzindo o ciclo e o retrabalho de forma mensuravel e clara.

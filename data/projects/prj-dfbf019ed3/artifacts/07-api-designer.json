@@ -1,0 +1,274 @@
+{
+  "endpoints": [
+    "/health",
+    "/v1/alunos",
+    "/v1/alunos/{alunoId}",
+    "/v1/cursos",
+    "/v1/cursos/{cursoId}",
+    "/v1/matriculas",
+    "/v1/matriculas/{matriculaId}",
+    "/v1/avaliacaos",
+    "/v1/avaliacaos/{avaliacaoId}"
+  ],
+  "operations": [
+    {
+      "operationId": "",
+      "method": "GET",
+      "path": "/health"
+    },
+    {
+      "operationId": "listAlunos",
+      "method": "GET",
+      "path": "/v1/alunos"
+    },
+    {
+      "operationId": "createAluno",
+      "method": "POST",
+      "path": "/v1/alunos"
+    },
+    {
+      "operationId": "getAluno",
+      "method": "GET",
+      "path": "/v1/alunos/{alunoId}"
+    },
+    {
+      "operationId": "updateAluno",
+      "method": "PATCH",
+      "path": "/v1/alunos/{alunoId}"
+    },
+    {
+      "operationId": "deleteAluno",
+      "method": "DELETE",
+      "path": "/v1/alunos/{alunoId}"
+    },
+    {
+      "operationId": "listCursos",
+      "method": "GET",
+      "path": "/v1/cursos"
+    },
+    {
+      "operationId": "createCurso",
+      "method": "POST",
+      "path": "/v1/cursos"
+    },
+    {
+      "operationId": "getCurso",
+      "method": "GET",
+      "path": "/v1/cursos/{cursoId}"
+    },
+    {
+      "operationId": "updateCurso",
+      "method": "PATCH",
+      "path": "/v1/cursos/{cursoId}"
+    },
+    {
+      "operationId": "deleteCurso",
+      "method": "DELETE",
+      "path": "/v1/cursos/{cursoId}"
+    },
+    {
+      "operationId": "listMatriculas",
+      "method": "GET",
+      "path": "/v1/matriculas"
+    },
+    {
+      "operationId": "createMatricula",
+      "method": "POST",
+      "path": "/v1/matriculas"
+    },
+    {
+      "operationId": "getMatricula",
+      "method": "GET",
+      "path": "/v1/matriculas/{matriculaId}"
+    },
+    {
+      "operationId": "updateMatricula",
+      "method": "PATCH",
+      "path": "/v1/matriculas/{matriculaId}"
+    },
+    {
+      "operationId": "deleteMatricula",
+      "method": "DELETE",
+      "path": "/v1/matriculas/{matriculaId}"
+    },
+    {
+      "operationId": "listAvaliacaos",
+      "method": "GET",
+      "path": "/v1/avaliacaos"
+    },
+    {
+      "operationId": "createAvaliacao",
+      "method": "POST",
+      "path": "/v1/avaliacaos"
+    },
+    {
+      "operationId": "getAvaliacao",
+      "method": "GET",
+      "path": "/v1/avaliacaos/{avaliacaoId}"
+    },
+    {
+      "operationId": "updateAvaliacao",
+      "method": "PATCH",
+      "path": "/v1/avaliacaos/{avaliacaoId}"
+    },
+    {
+      "operationId": "deleteAvaliacao",
+      "method": "DELETE",
+      "path": "/v1/avaliacaos/{avaliacaoId}"
+    }
+  ],
+  "style": "REST/JSON (resource-oriented, OpenAPI 3.1)",
+  "auth": "OAuth2 Bearer (scopes por operação) + API key",
+  "versioning": "path (/v1) com política de deprecação (Deprecation/Sunset)",
+  "pagination": "cursor (pageToken/nextPageToken) para coleções",
+  "error_format": "application/problem+json (RFC 9457: type/title/status/detail/instance + code/correlationId/errors)",
+  "idempotency": "Idempotency-Key em POST com efeito colateral",
+  "status_codes": [
+    200,
+    201,
+    202,
+    204,
+    400,
+    401,
+    403,
+    404,
+    409,
+    422,
+    429,
+    500
+  ],
+  "applied_frameworks": [
+    "API DX",
+    "Contract-First",
+    "Idempotency",
+    "OAuth 2.1",
+    "OWASP API Security",
+    "Pagination",
+    "REST Design",
+    "RFC 9110",
+    "RFC 9457"
+  ],
+  "references": [
+    {
+      "source": "RFC 9110 — HTTP Semantics",
+      "owner": "IETF",
+      "framework": "RFC 9110",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.pdf",
+      "locator": "p. 145",
+      "snippet": "tus codes are generic; they are potentially\napplicable to any resource, not just one particular media type, kind of resource, or application of\nHTTP . As such, it is preferred that new status codes be",
+      "query": "design de recursos REST métodos e status codes"
+    },
+    {
+      "source": "Resource-oriented API design",
+      "owner": "Google AIP / Zalando / Microsoft",
+      "framework": "REST Design",
+      "url": "https://docs.cloud.google.com/apis/design",
+      "locator": "p. 1",
+      "snippet": "APIs REST devem ser orientadas a recursos (substantivos), não a ações (RPC). Use coleções no plural e identificadores no path: GET/POST /customers, GET/PATCH/DELETE /customers/{customerId}, GET /custo",
+      "query": "design de recursos REST métodos e status codes"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Contrato de API — {{nome_do_projeto}}\n\n## Convenções\n- Estilo: REST/JSON\n- Autenticação: Bearer token\n- Versionamento: path (`/v1`)\n- Paginação: `?page`, `?size`\n\n## Endpoints\n| Método | Rota | Desc",
+      "query": "design de recursos REST métodos e status codes"
+    },
+    {
+      "source": "RFC 9457 — Problem Details for HTTP APIs",
+      "owner": "IETF",
+      "framework": "RFC 9457",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.pdf",
+      "locator": "p. 12–13",
+      "snippet": "t of the specification, the latter prevails. [JSON-SCHEMA]\nRFC 9457 Problem Details for HTTP APIs July 2023\nNottingham, et al. Standards Track Page 12 # NOTE: '\\' line wrapping per RFC 8792\n{\n\"$schema",
+      "query": "tratamento de erros problem+json RFC 9457"
+    },
+    {
+      "source": "RFC 9457 — Problem Details for HTTP APIs",
+      "owner": "IETF",
+      "framework": "RFC 9457",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457.pdf",
+      "locator": "p. 3–4",
+      "snippet": "ection 12.1 of [HTTP]\nSection 12.5.4 of [HTTP]\n[RFC7807]\nRFC 9457 Problem Details for HTTP APIs July 2023\nNottingham, et al. Standards Track Page 3 2. Requirements Language\nThe key words \"\", \" \", \" \",",
+      "query": "tratamento de erros problem+json RFC 9457"
+    },
+    {
+      "source": "Paginação, filtros e ordenação",
+      "owner": "Google AIP / GitHub / Stripe",
+      "framework": "Pagination",
+      "url": "https://docs.cloud.google.com/apis/design",
+      "locator": "p. 1",
+      "snippet": "Para coleções, prefira cursor pagination (pageToken/nextPageToken) em listas grandes ou mutáveis — é estável sob inserções/remoções; offset/limit é simples mas sofre com drift e custo em páginas profu",
+      "query": "paginação por cursor e versionamento de API"
+    },
+    {
+      "source": "Developer Experience e documentação",
+      "owner": "Nordic APIs / Redocly",
+      "framework": "API DX",
+      "url": "https://nordicapis.com/ebooks/",
+      "locator": "p. 1",
+      "snippet": "A qualidade de uma API se mede pela facilidade de consumo (DX): documentação gerada do contrato com exemplos executáveis, mensagens de erro acionáveis (problem+json com code), consistência de convençõ",
+      "query": "paginação por cursor e versionamento de API"
+    },
+    {
+      "source": "Autenticação e autorização",
+      "owner": "IETF (OAuth 2.1)",
+      "framework": "OAuth 2.1",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/",
+      "locator": "p. 1",
+      "snippet": "Para APIs de terceiros/usuário, use OAuth 2.1: authorization code flow com PKCE, tokens de acesso Bearer de vida curta e refresh tokens; escopos declaram permissões por operação. Para serviço-a-serviç",
+      "query": "autenticação OAuth bearer e segurança OWASP API"
+    },
+    {
+      "source": "OWASP API Security Project (API Top 10)",
+      "owner": "OWASP",
+      "framework": "OWASP API Security",
+      "url": "https://owasp.org/www-project-api-security/",
+      "locator": "Fonte recomendada (referência)",
+      "snippet": "OWASP API Security Project (API Top 10) — OWASP. Referência de arquitetura (OWASP API Security). Tópicos: bola, broken-auth, bfla, ssrf, rate-limiting, inventory.  Fonte: https://owasp.org/www-project",
+      "query": "autenticação OAuth bearer e segurança OWASP API"
+    },
+    {
+      "source": "docs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Arquitetura\n\nImplementação local/open-source da arquitetura de referência Azure do diagrama.\n\n## Camadas e mapeamento Azure ⇄ local\n\n| # | Camada (diagrama) | Azure | Local (este repo) |\n|---|---|--",
+      "query": "autenticação OAuth bearer e segurança OWASP API"
+    },
+    {
+      "source": "Idempotência de requisições",
+      "owner": "Stripe / IETF",
+      "framework": "Idempotency",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "locator": "p. 1",
+      "snippet": "Operações com efeito colateral e risco de retry (POST de criação/pagamento) devem aceitar um header Idempotency-Key (UUID gerado pelo cliente). O servidor persiste a chave e a resposta; um replay com",
+      "query": "idempotência de requisições com efeito colateral"
+    },
+    {
+      "source": "Contract-first e geração de código",
+      "owner": "OpenAPITools",
+      "framework": "Contract-First",
+      "url": "https://github.com/openapitools/openapi-generator/",
+      "locator": "p. 1",
+      "snippet": "No fluxo design-first, o contrato OpenAPI é escrito/revisado antes do código e vira a fonte da verdade: gere SDKs de cliente, stubs de servidor, documentação e mocks com OpenAPI Generator, e valide im",
+      "query": "idempotência de requisições com efeito colateral"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-API01",
+      "title": "REST resource-oriented com OpenAPI 3.1, problem+json e cursor pagination",
+      "status": "aceito",
+      "context": "Contrato como fonte da verdade entre front (08) e back (09); consumo previsível e seguro alinhado às guidelines (Google AIP/Zalando/MS).",
+      "decision": "Recursos no plural, métodos padrão HTTP, erros em application/problem+json (RFC 9457), versão no path (/v1), paginação por cursor, OAuth2 Bearer com scopes e Idempotency-Key em criações.",
+      "consequences": "Consistência e DX; disciplina de versionamento/linting (Spectral) necessária para evitar breaking changes silenciosos."
+    }
+  ],
+  "analysis": "# Contrato de API — Sistema Acadêmico\n\n## 1. Convenções Gerais\n\n**Estilo e formato**\n- REST orientado a recursos (substantivos, coleções no plural), não a ações RPC. [REST Design, p.1]\n- Formato: `application/json` (padrão) e `application/problem+json` (erros).\n- OpenAPI 3.1 (JSON Schema 2020-12 compatível). [OpenAPI 3.1]\n\n**Versionamento**\n- Prefixo de rota: `/v1`. Mudanças breaking → `/v2`.\n\n**Autenticação/Autorização**\n- OAuth 2.0 Bearer (JWT) via `Authorization: Bearer <token>`.\n- Escopos por operação (ex.: `aluno:read`, `matricula:write`). [OWASP API Security]\n\n**Idempotência**\n- `POST` de criação aceita header `Idempotency-Key` (UUID). Repetição retorna a mesma resposta.\n- `PUT`/`DELETE` são idempotentes por semântica HTTP. [RFC 9110]\n\n**Paginação, filtros e ordenação** [Pagination, p.1]\n- Coleções usam **cursor pagination**: query `pageToken`, `pageSize` (default 20, máx 100).\n- Resposta inclui `nextPageToken` (vazio no fim).\n- Filtros: `?status=ATIVA&cursoId=...`. Ordenação: `?sort=nome,-criadoEm`.\n\n**Concorrência**\n- `ETag` em respostas de recurso; `If-Match` obrigatório em `PUT`/`PATCH` (→ 412 se divergente). [RFC 9110]\n\n**Status codes** — genéricos e aplicáveis a qualquer recurso. [RFC 9110, p.145]\n- 200 OK, 201 Created, 204 No Content, 400, 401, 403, 404, 409, 412, 422, 429, 500.\n\n**Erros** — sempre `application/problem+json`. [RFC 9457, p.3–4,12–13]\n\n---\n\n## 2. Modelo de Erro (RFC 9457)\n\n```json\n{\n  \"type\": \"https://api.exemplo.edu/problems/validation-error\",\n  \"title\": \"Requisição inválida\",\n  \"status\": 422,\n  \"detail\": \"O campo 'email' é inválido.\",\n  \"instance\": \"/v1/alunos\",\n  \"errors\": [\n    { \"field\": \"email\", \"message\": \"formato inválido\" }\n  ]\n}\n```\n`type`, `title`, `status`, `detail`, `instance` conforme RFC 9457; extensão `errors` para validação. [RFC 9457]\n\n---\n\n## 3. OpenAPI 3.1 (trecho consolidado)\n\n```yaml\nopenapi: 3.1.0\ninfo:\n  title: API Sistema Acadêmico\n  version: 1.0.0\nservers:\n  - url: https://api.exemplo.edu/v1\n\nsecurity:\n  - oauth2: []\n\ncomponents:\n  securitySchemes:\n    oauth2:\n      type: oauth2\n      flows:\n        clientCredentials:\n          tokenUrl: https://auth.exemplo.edu/oauth/token\n          scopes:\n            aluno:read: Ler alunos\n            aluno:write: Gerenciar alunos\n            curso:read: Ler cursos\n            curso:write: Gerenciar cursos\n            matricula:read: Ler matrículas\n            matricula:write: Gerenciar matrículas\n            avaliacao:read: Ler avaliações\n            avaliacao:write: G",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

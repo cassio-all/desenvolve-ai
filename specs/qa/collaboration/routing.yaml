@@ -1,0 +1,30 @@
+version: "1.0"
+routes:
+  - event: requirements_created_or_changed
+    qa_action: review acceptance criteria, risks, testability, and observability
+    timing: before implementation
+  - event: architecture_created_or_changed
+    qa_action: review quality attributes, failure modes, interfaces, environments, and test seams
+    timing: before implementation commitment
+  - event: source_code_changed
+    condition: behavior, interface, data, security boundary, or critical workflow changed
+    qa_action: impact analysis, targeted tests, and regression recommendation
+    timing: before merge
+  - event: test_or_ci_failure
+    qa_action: classify, reproduce, isolate, and hand off root cause
+    timing: immediately
+  - event: api_schema_or_event_changed
+    qa_action: compatibility and contract analysis
+    timing: before provider or consumer merge
+  - event: migration_or_destructive_operation
+    qa_action: rehearsal, invariants, backup/restore, rollback, and reconciliation strategy
+    timing: before production approval
+  - event: release_candidate_ready
+    qa_action: independent release quality gate
+    timing: before deployment
+  - event: production_deployment
+    qa_action: smoke, telemetry, business KPI, error budget, and rollback verification
+    timing: during controlled rollout
+  - event: incident_closed
+    qa_action: validate regression prevention and update durable quality memory
+    timing: before closure

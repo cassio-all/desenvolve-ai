@@ -1,0 +1,377 @@
+{
+  "catalog": {
+    "project_id": "prj-07626ade8e",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "colaborador",
+      "solicitacao",
+      "aprovacao",
+      "anexo"
+    ],
+    "records_per_entity": 8,
+    "total_records": 32
+  },
+  "data": {
+    "colaborador": [
+      {
+        "id": 1,
+        "codigo": "COL-5862",
+        "nome": "Ana Colaborador",
+        "status": "concluido",
+        "valor": 168.62,
+        "descricao": "Registro sintético de colaborador #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "email": "ana.colaborador1@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 2,
+        "codigo": "COL-8999",
+        "nome": "Bruno Colaborador",
+        "status": "cancelado",
+        "valor": 249.99,
+        "descricao": "Registro sintético de colaborador #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "email": "bruno.colaborador2@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 3,
+        "codigo": "COL-1247",
+        "nome": "Carla Colaborador",
+        "status": "cancelado",
+        "valor": 392.47,
+        "descricao": "Registro sintético de colaborador #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "email": "carla.colaborador3@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 4,
+        "codigo": "COL-8119",
+        "nome": "Diego Colaborador",
+        "status": "cancelado",
+        "valor": 61.19,
+        "descricao": "Registro sintético de colaborador #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "email": "diego.colaborador4@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 5,
+        "codigo": "COL-5857",
+        "nome": "Elena Colaborador",
+        "status": "pendente",
+        "valor": 388.57,
+        "descricao": "Registro sintético de colaborador #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "email": "elena.colaborador5@exemplo.local",
+        "papel": "operador"
+      },
+      {
+        "id": 6,
+        "codigo": "COL-6106",
+        "nome": "Fábio Colaborador",
+        "status": "concluido",
+        "valor": 181.06,
+        "descricao": "Registro sintético de colaborador #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "email": "fábio.colaborador6@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 7,
+        "codigo": "COL-8651",
+        "nome": "Gisele Colaborador",
+        "status": "cancelado",
+        "valor": 226.51,
+        "descricao": "Registro sintético de colaborador #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "email": "gisele.colaborador7@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 8,
+        "codigo": "COL-1447",
+        "nome": "Hugo Colaborador",
+        "status": "cancelado",
+        "valor": 104.47,
+        "descricao": "Registro sintético de colaborador #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "email": "hugo.colaborador8@exemplo.local",
+        "papel": "usuario"
+      }
+    ],
+    "solicitacao": [
+      {
+        "id": 1,
+        "codigo": "SOL-2764",
+        "nome": "Ana Solicitacao",
+        "status": "ativo",
+        "valor": 317.64,
+        "descricao": "Registro sintético de solicitacao #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "referencia": "REF-80764",
+        "prioridade": "baixa"
+      },
+      {
+        "id": 2,
+        "codigo": "SOL-1313",
+        "nome": "Bruno Solicitacao",
+        "status": "pendente",
+        "valor": 253.13,
+        "descricao": "Registro sintético de solicitacao #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "referencia": "REF-24313",
+        "prioridade": "media"
+      },
+      {
+        "id": 3,
+        "codigo": "SOL-7648",
+        "nome": "Carla Solicitacao",
+        "status": "ativo",
+        "valor": 426.48,
+        "descricao": "Registro sintético de solicitacao #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "referencia": "REF-91648",
+        "prioridade": "baixa"
+      },
+      {
+        "id": 4,
+        "codigo": "SOL-5995",
+        "nome": "Diego Solicitacao",
+        "status": "cancelado",
+        "valor": 459.95,
+        "descricao": "Registro sintético de solicitacao #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "referencia": "REF-44995",
+        "prioridade": "baixa"
+      },
+      {
+        "id": 5,
+        "codigo": "SOL-1565",
+        "nome": "Elena Solicitacao",
+        "status": "pendente",
+        "valor": 195.65,
+        "descricao": "Registro sintético de solicitacao #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "referencia": "REF-68565",
+        "prioridade": "media"
+      },
+      {
+        "id": 6,
+        "codigo": "SOL-4905",
+        "nome": "Fábio Solicitacao",
+        "status": "pendente",
+        "valor": 339.05,
+        "descricao": "Registro sintético de solicitacao #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "referencia": "REF-32905",
+        "prioridade": "alta"
+      },
+      {
+        "id": 7,
+        "codigo": "SOL-9310",
+        "nome": "Gisele Solicitacao",
+        "status": "concluido",
+        "valor": 273.1,
+        "descricao": "Registro sintético de solicitacao #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "referencia": "REF-26310",
+        "prioridade": "baixa"
+      },
+      {
+        "id": 8,
+        "codigo": "SOL-5207",
+        "nome": "Hugo Solicitacao",
+        "status": "cancelado",
+        "valor": 412.07,
+        "descricao": "Registro sintético de solicitacao #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e",
+        "referencia": "REF-90207",
+        "prioridade": "media"
+      }
+    ],
+    "aprovacao": [
+      {
+        "id": 1,
+        "codigo": "APR-9685",
+        "nome": "Ana Aprovacao",
+        "status": "pendente",
+        "valor": 386.85,
+        "descricao": "Registro sintético de aprovacao #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 2,
+        "codigo": "APR-6858",
+        "nome": "Bruno Aprovacao",
+        "status": "concluido",
+        "valor": 508.58,
+        "descricao": "Registro sintético de aprovacao #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 3,
+        "codigo": "APR-7059",
+        "nome": "Carla Aprovacao",
+        "status": "cancelado",
+        "valor": 240.59,
+        "descricao": "Registro sintético de aprovacao #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 4,
+        "codigo": "APR-6021",
+        "nome": "Diego Aprovacao",
+        "status": "pendente",
+        "valor": 330.21,
+        "descricao": "Registro sintético de aprovacao #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 5,
+        "codigo": "APR-2602",
+        "nome": "Elena Aprovacao",
+        "status": "concluido",
+        "valor": 186.02,
+        "descricao": "Registro sintético de aprovacao #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 6,
+        "codigo": "APR-2940",
+        "nome": "Fábio Aprovacao",
+        "status": "ativo",
+        "valor": 319.4,
+        "descricao": "Registro sintético de aprovacao #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 7,
+        "codigo": "APR-7922",
+        "nome": "Gisele Aprovacao",
+        "status": "concluido",
+        "valor": 109.22,
+        "descricao": "Registro sintético de aprovacao #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 8,
+        "codigo": "APR-4275",
+        "nome": "Hugo Aprovacao",
+        "status": "cancelado",
+        "valor": 232.75,
+        "descricao": "Registro sintético de aprovacao #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      }
+    ],
+    "anexo": [
+      {
+        "id": 1,
+        "codigo": "ANE-7679",
+        "nome": "Ana Anexo",
+        "status": "cancelado",
+        "valor": 46.79,
+        "descricao": "Registro sintético de anexo #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 2,
+        "codigo": "ANE-3588",
+        "nome": "Bruno Anexo",
+        "status": "ativo",
+        "valor": 475.88,
+        "descricao": "Registro sintético de anexo #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 3,
+        "codigo": "ANE-2692",
+        "nome": "Carla Anexo",
+        "status": "ativo",
+        "valor": 236.92,
+        "descricao": "Registro sintético de anexo #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 4,
+        "codigo": "ANE-8650",
+        "nome": "Diego Anexo",
+        "status": "concluido",
+        "valor": 116.5,
+        "descricao": "Registro sintético de anexo #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 5,
+        "codigo": "ANE-5636",
+        "nome": "Elena Anexo",
+        "status": "ativo",
+        "valor": 286.36,
+        "descricao": "Registro sintético de anexo #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 6,
+        "codigo": "ANE-3985",
+        "nome": "Fábio Anexo",
+        "status": "pendente",
+        "valor": 449.85,
+        "descricao": "Registro sintético de anexo #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 7,
+        "codigo": "ANE-7755",
+        "nome": "Gisele Anexo",
+        "status": "cancelado",
+        "valor": 207.55,
+        "descricao": "Registro sintético de anexo #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      },
+      {
+        "id": 8,
+        "codigo": "ANE-3934",
+        "nome": "Hugo Anexo",
+        "status": "concluido",
+        "valor": 19.34,
+        "descricao": "Registro sintético de anexo #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-07626ade8e"
+      }
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "endpoints": [
+    "/health",
+    "/v1/reembolsos",
+    "/v1/reembolsos/{reembolsoId}",
+    "/v1/despesas",
+    "/v1/despesas/{despesaId}",
+    "/v1/colaboradors",
+    "/v1/colaboradors/{colaboradorId}"
+  ],
+  "operations": [
+    {
+      "operationId": "health",
+      "method": "GET",
+      "path": "/health"
+    },
+    {
+      "operationId": "listReembolsos",
+      "method": "GET",
+      "path": "/v1/reembolsos"
+    },
+    {
+      "operationId": "createReembolso",
+      "method": "POST",
+      "path": "/v1/reembolsos"
+    },
+    {
+      "operationId": "getReembolso",
+      "method": "GET",
+      "path": "/v1/reembolsos/{reembolsoId}"
+    },
+    {
+      "operationId": "updateReembolso",
+      "method": "PATCH",
+      "path": "/v1/reembolsos/{reembolsoId}"
+    },
+    {
+      "operationId": "deleteReembolso",
+      "method": "DELETE",
+      "path": "/v1/reembolsos/{reembolsoId}"
+    },
+    {
+      "operationId": "listDespesas",
+      "method": "GET",
+      "path": "/v1/despesas"
+    },
+    {
+      "operationId": "createDespesa",
+      "method": "POST",
+      "path": "/v1/despesas"
+    },
+    {
+      "operationId": "getDespesa",
+      "method": "GET",
+      "path": "/v1/despesas/{despesaId}"
+    },
+    {
+      "operationId": "updateDespesa",
+      "method": "PATCH",
+      "path": "/v1/despesas/{despesaId}"
+    },
+    {
+      "operationId": "deleteDespesa",
+      "method": "DELETE",
+      "path": "/v1/despesas/{despesaId}"
+    },
+    {
+      "operationId": "listColaboradors",
+      "method": "GET",
+      "path": "/v1/colaboradors"
+    },
+    {
+      "operationId": "createColaborador",
+      "method": "POST",
+      "path": "/v1/colaboradors"
+    },
+    {
+      "operationId": "getColaborador",
+      "method": "GET",
+      "path": "/v1/colaboradors/{colaboradorId}"
+    },
+    {
+      "operationId": "updateColaborador",
+      "method": "PATCH",
+      "path": "/v1/colaboradors/{colaboradorId}"
+    },
+    {
+      "operationId": "deleteColaborador",
+      "method": "DELETE",
+      "path": "/v1/colaboradors/{colaboradorId}"
+    }
+  ],
+  "app_contract": {
+    "project_id": "prj-518f053c2f",
+    "base_path": "/apps/prj-518f053c2f",
+    "api_prefix": "/apps/prj-518f053c2f/api",
+    "entry_screen": "acesso-e-entrada",
+    "primary_entity": "reembolso",
+    "screens": [
+      {
+        "id": "acesso-e-entrada",
+        "title": "Acesso e entrada",
+        "type": "hub",
+        "purpose": "Autenticar o usuário para acessar o sistema.",
+        "binds": []
+      },
+      {
+        "id": "meus-reembolsos",
+        "title": "Meus reembolsos",
+        "type": "list",
+        "purpose": "Listar e acompanhar os reembolsos do usuário.",
+        "binds": [
+          {
+            "on": "mount",
+            "method": "GET",
+            "path": "/v1/reembolsos",
+            "map_to": "rows"
+          }
+        ]
+      },
+      {
+        "id": "novo-reembolso",
+        "title": "Novo reembolso",
+        "type": "form",
+        "purpose": "Registrar um novo reembolso com os dados necessários.",
+        "binds": [
+          {
+            "on": "submit",
+            "method": "POST",
+            "path": "/v1/reembolsos",
+            "body_from": "form",
+            "success_to": "confirm",
+            "error_to": "error"
+          }
+        ],
+        "fields": [
+          {
+            "name": "nome",
+            "label": "Nome",
+            "type": "text",
+            "required": true
+          },
+          {
+            "name": "valor",
+            "label": "Valor",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "codigo",
+            "label": "Codigo",
+            "type": "text",
+            "required": false
+          },
+          {
+            "name": "status",
+            "label": "Status",
+            "type": "text",
+            "required": false
+          },
+          {
+            "name": "descricao",
+            "label": "Descricao",
+            "type": "text",
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "acompanhar-reembolso",
+        "title": "Acompanhar reembolso",
+        "type": "list",
+        "purpose": "Listar e acompanhar os reembolsos do usuário.",
+        "binds": [
+          {
+            "on": "mount",
+            "method": "GET",
+            "path": "/v1/reembolsos",
+            "map_to": "rows"
+          }
+        ]
+      },
+      {
+        "id": "confirm",
+        "title": "Tudo certo",
+        "type": "confirm",
+        "purpose": "Reembolso registrado com sucesso.",
+        "binds": []
+      },
+      {
+        "id": "error",
+        "title": "Algo deu errado",
+        "type": "error",
+        "purpose": "Revise os dados e tente novamente.",
+        "binds": []
+      }
+    ],
+    "transitions": [
+      {
+        "from": "acesso-e-entrada",
+        "to": "meus-reembolsos",
+        "trigger": "cta_next"
+      },
+      {
+        "from": "meus-reembolsos",
+        "to": "novo-reembolso",
+        "trigger": "cta_next"
+      },
+      {
+        "from": "novo-reembolso",
+        "to": "acompanhar-reembolso",
+        "trigger": "cta_next"
+      },
+      {
+        "from": "confirm",
+        "to": "meus-reembolsos",
+        "trigger": "cta_back"
+      },
+      {
+        "from": "error",
+        "to": "novo-reembolso",
+        "trigger": "cta_retry"
+      },
+      {
+        "from": "acesso-e-entrada",
+        "to": "novo-reembolso",
+        "trigger": "cta_create"
+      },
+      {
+        "from": "*",
+        "to": "acesso-e-entrada",
+        "trigger": "brand"
+      }
+    ]
+  },
+  "app_contract_valid": true,
+  "app_contract_problems": [],
+  "style": "REST/JSON (resource-oriented, OpenAPI 3.1)",
+  "auth": "pública (app de demonstração sob /apps/<id>/api; sem auth no runtime)",
+  "versioning": "path (/v1) com política de deprecação (Deprecation/Sunset)",
+  "pagination": "cursor (pageToken/nextPageToken) para coleções",
+  "error_format": "application/problem+json (RFC 9457: type/title/status/detail/instance + code/correlationId/errors)",
+  "idempotency": "Idempotency-Key em POST com efeito colateral",
+  "status_codes": [
+    200,
+    201,
+    202,
+    204,
+    400,
+    401,
+    403,
+    404,
+    409,
+    422,
+    429,
+    500
+  ],
+  "applied_frameworks": [],
+  "references": [],
+  "adrs": [
+    {
+      "id": "ADR-API01",
+      "title": "REST resource-oriented com OpenAPI 3.1, problem+json e cursor pagination",
+      "status": "aceito",
+      "context": "Contrato como fonte da verdade entre front (08) e back (09); consumo previsível e seguro alinhado às guidelines (Google AIP/Zalando/MS).",
+      "decision": "Recursos no plural, métodos padrão HTTP, erros em application/problem+json (RFC 9457), versão no path (/v1), paginação por cursor, OAuth2 Bearer com scopes e Idempotency-Key em criações.",
+      "consequences": "Consistência e DX; disciplina de versionamento/linting (Spectral) necessária para evitar breaking changes silenciosos."
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Especifique os contratos de API (REST/JSON, OpenAPI 3.1) entre front e back cobrindo as entidades ['reembolso', 'despesa', 'colaborador']. Aplique as guidelines e cite as fontes. Base recuperada (REST/RFC 9110/RFC 9457/OpenAPI/OAuth/OWASP): (base de conhecimento vazia — rode make Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

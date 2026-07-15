@@ -1,0 +1,68 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Login",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 2,
+      "screen": "Novo reembolso",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 3,
+      "screen": "Upload da nota",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 4,
+      "screen": "Aprovação do gestor",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 5,
+      "screen": "Acompanhamento",
+      "interaction": "click/submit"
+    }
+  ],
+  "interaction_map": {
+    "Login": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Novo reembolso": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Upload da nota": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Aprovação do gestor": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Acompanhamento": [
+      "hover",
+      "click",
+      "validate"
+    ]
+  },
+  "ui_sketches_ref": [
+    "input/sketch-home.png",
+    "input/sketch-form.png"
+  ],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Mapeie a jornada do usuário e as interações de interface a partir da especificação de navegação: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

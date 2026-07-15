@@ -1,0 +1,21 @@
+schema_version: "1.0.0"
+targets:
+  exact_verdict_agreement: 0.85
+  critical_recall: 0.98
+  high_or_critical_recall: 0.95
+  false_approval_rate_max: 0.02
+  false_rejection_rate_max: 0.08
+  cohen_kappa_min: 0.70
+bias_tests:
+  position_bias: true
+  verbosity_bias: true
+  self_preference: true
+  identity_blinding: true
+  order_randomization: true
+recalibration_triggers:
+  - "Rubric version changed"
+  - "Model or prompt changed"
+  - "Tool catalog changed"
+  - "Policy changed"
+  - "False approval incident"
+  - "Kappa below target"

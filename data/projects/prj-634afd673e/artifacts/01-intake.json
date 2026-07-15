@@ -1,0 +1,261 @@
+{
+  "suggested_name": "pessoas que querem aprimorar seu CV",
+  "is_business_case": true,
+  "navigability_ok": true,
+  "navigation_mode": "designed",
+  "navigation_deferred": true,
+  "auto_cutoff": true,
+  "user_approved": false,
+  "cutoff": 80,
+  "value_score": 83.2,
+  "clarity_score": null,
+  "business_case_evaluation": {
+    "total": 83.2,
+    "classification": "Bom",
+    "approved": true,
+    "criteria": [
+      {
+        "id": "clareza_problema",
+        "name": "Clareza do problema ou oportunidade",
+        "weight": 10,
+        "what": "O problema é real, relevante, mensurável e prioritário? Há dor e urgência?",
+        "score": 100,
+        "weighted": 10.0,
+        "signals_found": [
+          "problema",
+          "impacto",
+          "mensuráv"
+        ],
+        "signals_missing": [],
+        "reason": "Pontuação 100/100. Sinais presentes: problema, impacto, mensuráv. Ausentes: nenhum. Referência: Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers (Alexander Osterwalder; Yves Pigneur), p. 260–262 · Business Model Design Process.",
+        "reference": {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 260–262 · Business Model Design Process",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "bmg_p260_262_c0092_e74bca4760f9cde0",
+          "snippet": "[Page 260] seek alternative revenue streams, and explore the value of multiple distribution channels. Try out different business model patterns (see p. 52) to explore and test new "
+        },
+        "persisted": false
+      },
+      {
+        "id": "alinhamento_estrategico",
+        "name": "Alinhamento estratégico",
+        "weight": 12,
+        "what": "Conectado a objetivos estratégicos, OKRs, crescimento, eficiência, risco?",
+        "score": 100,
+        "weighted": 12.0,
+        "signals_found": [
+          "estratégi",
+          "crescimento",
+          "risco"
+        ],
+        "signals_missing": [],
+        "reason": "Pontuação 100/100. Sinais presentes: estratégi, crescimento, risco. Ausentes: nenhum. Referência: Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers (Alexander Osterwalder; Yves Pigneur), p. 218–221 · Evaluating Business Models.",
+        "reference": {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 218–221 · Evaluating Business Models",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "bmg_p218_221_c0074_1210c17b1c332e9f",
+          "snippet": "[Page 218] evaluating business models Like seeing the doctor for an annual exam, regularly assessing a business model is an important management activity that allows an organizatio"
+        },
+        "persisted": false
+      },
+      {
+        "id": "proposta_valor",
+        "name": "Proposta de valor",
+        "weight": 12,
+        "what": "Resolve uma dor importante? Valor claro e diferenciado frente a alternativas?",
+        "score": 100,
+        "weighted": 12.0,
+        "signals_found": [
+          "valor",
+          "diferenc",
+          "cliente"
+        ],
+        "signals_missing": [],
+        "reason": "Pontuação 100/100. Sinais presentes: valor, diferenc, cliente. Ausentes: nenhum. Referência: Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers (Alexander Osterwalder; Yves Pigneur), p. 29–33 · The 9 Building Blocks.",
+        "reference": {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 29–33 · The 9 Building Blocks",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "bmg_p029_033_c0007_2659b4adc0c0075c",
+          "snippet": "[Page 29] A Value Proposition creates value for a Customer Segment through a distinct mix of elements catering to that segment's needs. Values may be quantitative (e.g. price, spee"
+        },
+        "persisted": false
+      },
+      {
+        "id": "beneficios_quantificados",
+        "name": "Benefícios quantificados",
+        "weight": 15,
+        "what": "Ganhos objetivos: receita, redução de custo, produtividade, NPS, tempo, qualidade.",
+        "score": 80,
+        "weighted": 12.0,
+        "signals_found": [
+          "receita",
+          "%"
+        ],
+        "signals_missing": [
+          "redução de custo"
+        ],
+        "reason": "Pontuação 80/100. Sinais presentes: receita, %. Ausentes: redução de custo. Referência: Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers (Alexander Osterwalder; Yves Pigneur), p. 38–44 · The 9 Building Blocks.",
+        "reference": {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 38–44 · The 9 Building Blocks",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "bmg_p038_044_c0011_feaae050e3544898",
+          "snippet": "[Page 38] Brokerage fees This Revenue Stream derives from intermediation services performed on behalf of two or more parties. Credit card providers, for example, earn revenues by t"
+        },
+        "persisted": false
+      },
+      {
+        "id": "atratividade_financeira",
+        "name": "Atratividade financeira",
+        "weight": 18,
+        "what": "ROI, NPV/VPL, IRR/TIR, payback, margem, cash flow, CAPEX, OPEX, TCO, sensibilidade.",
+        "score": 60,
+        "weighted": 10.8,
+        "signals_found": [
+          "roi"
+        ],
+        "signals_missing": [
+          "npv",
+          "capex"
+        ],
+        "reason": "Pontuação 60/100. Sinais presentes: roi. Ausentes: npv, capex. Referência: Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers (Alexander Osterwalder; Yves Pigneur), p. 22–28 · The 9 Building Blocks.",
+        "reference": {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 22–28 · The 9 Building Blocks",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "bmg_p022_028_c0005_934cb9f3da4d4889",
+          "snippet": "[Page 22] Customer Segments An organization serves one or several Customer Segments. Value Propositions It seeks to solve customer problems and satisfy customer needs with value pr"
+        },
+        "persisted": false
+      },
+      {
+        "id": "viabilidade_op_tec",
+        "name": "Viabilidade operacional e tecnológica",
+        "weight": 10,
+        "what": "Implementável com recursos, tecnologia, dados, processos e capacidades disponíveis?",
+        "score": 80,
+        "weighted": 8.0,
+        "signals_found": [
+          "tecnologia",
+          "processo"
+        ],
+        "signals_missing": [
+          "dependênc"
+        ],
+        "reason": "Pontuação 80/100. Sinais presentes: tecnologia, processo. Ausentes: dependênc. Referência: Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers (Alexander Osterwalder; Yves Pigneur), p. 38–44 · The 9 Building Blocks.",
+        "reference": {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 38–44 · The 9 Building Blocks",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "bmg_p038_044_c0012_cd0dee4df4da48ba",
+          "snippet": "proceeds to provide vendor financing to equipment customers, thus ensuring that orders are placed with Ericsson rather than competitors. What Key Resources do our Value Proposition"
+        },
+        "persisted": false
+      },
+      {
+        "id": "riscos_mitigadores",
+        "name": "Riscos e mitigadores",
+        "weight": 10,
+        "what": "Riscos financeiros, regulatórios, técnicos, segurança, dados, adoção — e mitigação?",
+        "score": 80,
+        "weighted": 8.0,
+        "signals_found": [
+          "risco",
+          "mitig"
+        ],
+        "signals_missing": [
+          "jurídic"
+        ],
+        "reason": "Pontuação 80/100. Sinais presentes: risco, mitig. Ausentes: jurídic. Referência: Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers (Alexander Osterwalder; Yves Pigneur), p. 260–262 · Business Model Design Process.",
+        "reference": {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 260–262 · Business Model Design Process",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "bmg_p260_262_c0093_cf76e5c7419e6287",
+          "snippet": "indeed willing to pay for mobile connectivity, and Grameenphone became Bangladesh's leading telecommunications provider. Working from the Established Company Perspective } Prevent "
+        },
+        "persisted": false
+      },
+      {
+        "id": "plano_execucao",
+        "name": "Plano de execução / roadmap",
+        "weight": 8,
+        "what": "Fases, milestones, owners, governança, cronograma, orçamento, critérios de sucesso?",
+        "score": 80,
+        "weighted": 6.4,
+        "signals_found": [
+          "fase",
+          "indicador"
+        ],
+        "signals_missing": [
+          "owner"
+        ],
+        "reason": "Pontuação 80/100. Sinais presentes: fase, indicador. Ausentes: owner. Referência: Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers (Alexander Osterwalder; Yves Pigneur), p. 254–256 · Business Model Design Process.",
+        "reference": {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 254–256 · Business Model Design Process",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "bmg_p254_256_c0089_0afc78d893ba2518",
+          "snippet": "[Page 254] The business model design process we propose has five phases: Mobilize, Understand, Design, Implement, and Manage. As previously mentioned, the progression through these"
+        },
+        "persisted": false
+      },
+      {
+        "id": "evidencias_premissas",
+        "name": "Evidências e qualidade das premissas",
+        "weight": 5,
+        "what": "Baseado em dados, benchmarks, piloto, PoC, entrevistas? Premissas transparentes?",
+        "score": 80,
+        "weighted": 4.0,
+        "signals_found": [
+          "dado",
+          "entrevista"
+        ],
+        "signals_missing": [
+          "transparent"
+        ],
+        "reason": "Pontuação 80/100. Sinais presentes: dado, entrevista. Ausentes: transparent. Referência: Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers (Alexander Osterwalder; Yves Pigneur), p. 137–139 · Customer Insights.",
+        "reference": {
+          "source": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+          "author": "Alexander Osterwalder; Yves Pigneur",
+          "locator": "p. 137–139 · Customer Insights",
+          "collection": "kb-01-intake-business-case",
+          "doc_id": "bmg_p137_139_c0041_7bce1c723d8c083d",
+          "snippet": "[Page 137] Customer InsIghts desIgn what does she see? describe what the customer sees in her environment • What does it look like? • Who surrounds her? • Who are her friends? • Wh"
+        },
+        "persisted": false
+      }
+    ]
+  },
+  "navigability_evaluation": {
+    "total": null,
+    "classification": "Adiada para o Design (agente 03)",
+    "approved": true,
+    "deferred": true,
+    "status": "deferred_to_design",
+    "criteria": [],
+    "note": "Navegação não informada — o fluxo será desenhado pelo agente 03 (Design)."
+  },
+  "decision": "approved",
+  "gaps": [],
+  "extracted": {
+    "objetivo": "pessoas que querem aprimorar seu CV",
+    "resumo": "pessoas que querem aprimorar seu CV\n\nCareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundial encontra-se desempregada, representando aproximadamente 230 milhões de pessoas. Paralelamente, milhões de profissionais qualificados deixam de participar de processos seletivos simplesmente porque seus",
+    "palavras": 1226
+  },
+  "fingerprint": "bc-93850d0da8993ce9",
+  "analysis": "# PARECER EXECUTIVO — INTAKE\n\n## CareerMatch AI\n\n**Decisão:** APROVADO (aprovação automática — Business Case 83.2/100 ≥ corte 80%)\n\n---\n\n## Pontos Fortes\n\n1. **Problema real e mensurável.** A dor (assimetria de informação entre candidato e ATS) é concreta, verificável e amplamente experimentada. O uso de dados de mercado (desemprego global, adoção de ATS) confere solidez ao business case.\n\n2. **Proposta de valor clara.** \"Tornar o candidato competitivo perante sistemas ATS\" é objetiva e diretamente ligada à dor — não há dispersão de escopo no núcleo da proposta.\n\n3. **Diferencial defensável.** A camada de IA que interpreta a rejeição opaca (por que foi rejeitado, o que faltou) ataca uma lacuna genuína do mercado, não apenas replica geradores de currículo existentes.\n\n---\n\n## Lacunas (a resolver nas próximas fases)\n\n1. **Business Case truncado.** O texto foi cortado (\"demora na recolocaç...\"). Faltam seções críticas: **solução detalhada, modelo de negócio/monetização, público-alvo segmentado, concorrência e métricas de sucesso (KPIs)**. A nota 83.2 reflete relevância do problema, não completude do plano.\n\n2. **Público impreciso.** \"Pessoas que querem aprimorar seu CV\" é amplo demais. Requer segmentação (nível de senioridade, setor, geografia, B2C vs. B2B) para dimensionar mercado e priorizar features.\n\n3. **Navegação/Jornada não definida.** Corretamente **adiada ao Agente 03 (Design)**, mas isto significa que fluxos, telas-chave e pontos de conversão ainda são premissas — não há validação de viabilidade de UX nesta etapa.\n\n4. **Viabilidade técnica não endereçada.** Integração/leitura de ATS proprietários, parsing de currículos e engenharia de prompt/modelo de IA envolvem riscos técnicos não avaliados no BC atual.\n\n---\n\n## Recomendações de Encaminhamento\n\n- **Agente 03 (Design):** desenhar jornada a partir do BC, priorizando o fluxo de análise e feedback de rejeição.\n- **Complementar o BC** com modelo de negócio, segmentação de público e KPIs antes do commit de roadmap.\n- **Sinalizar para arquitetura** os riscos técnicos de parsing/ATS como itens de spike técnico.\n\n**Status final:** Aprovado para prosseguir, com dívidas de completude documentadas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "fallback"
+}

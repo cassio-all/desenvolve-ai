@@ -1,0 +1,14 @@
+{
+  "endpoints": [
+    "/health",
+    "/usuario",
+    "/transacao",
+    "/produto"
+  ],
+  "style": "REST/JSON",
+  "auth": "Bearer token",
+  "versioning": "path (v1)",
+  "analysis": "# Especificação de Contratos de API\n\n## Convenções Gerais\n\n- **Base URL:** `https://api.exemplo.com`\n- **Versionamento:** via path — `/v1/...`\n- **Formato:** `application/json` (request e response)\n- **Autenticação:** Bearer Token JWT no header `Authorization: Bearer <token>`\n- **Datas:** ISO 8601 UTC (`2025-01-15T10:30:00Z`)\n- **IDs:** UUID v4\n- **Paginação:** query params `?page=1&limit=20`\n\n### Headers padrão\n\n```\nAuthorization: Bearer <jwt>\nContent-Type: application/json\nAccept: application/json\nX-Request-Id: <uuid>   (opcional, rastreio)\n```\n\n### Envelope de erro padrão\n\n```json\n{\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"Campo 'email' é inválido.\",\n    \"details\": [\n      { \"field\": \"email\", \"issue\": \"invalid_format\" }\n    ],\n    \"requestId\": \"a1b2c3d4-...\"\n  }\n}\n```\n\n### Códigos HTTP utilizados\n\n| Código | Uso |\n|--------|-----|\n| 200 | Sucesso (GET, PUT, PATCH) |\n| 201 | Criado (POST) |\n| 204 | Sucesso sem corpo (DELETE) |\n| 400 | Erro de validação |\n| 401 | Não autenticado |\n| 403 | Sem permissão |\n| 404 | Não encontrado |\n| 409 | Conflito (duplicidade, saldo insuficiente) |\n| 422 | Regra de negócio violada |\n| 429 | Rate limit |\n| 500 | Erro interno |\n\n---\n\n## 1. Autenticação\n\n### POST /v1/auth/login\n\n**Request**\n```json\n{\n  \"email\": \"user@exemplo.com\",\n  \"password\": \"senha123\"\n}\n```\n\n**Response 200**\n```json\n{\n  \"accessToken\": \"eyJhbGciOiJIUzI1...\",\n  \"refreshToken\": \"def50200a1b2...\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 3600\n}\n```\n\n### POST /v1/auth/refresh\n\n**Request**\n```json\n{ \"refreshToken\": \"def50200a1b2...\" }\n```\n\n**Response 200** — mesmo payload do login.\n\n### POST /v1/auth/logout\n\nHeader: `Authorization: Bearer <token>` → **Response 204** (invalida refresh token).\n\n---\n\n## 2. Usuário\n\n### Modelo\n\n```json\n{\n  \"id\": \"uuid\",\n  \"nome\": \"string\",\n  \"email\": \"string\",\n  \"role\": \"admin | cliente\",\n  \"status\": \"ativo | inativo | bloqueado\",\n  \"createdAt\": \"datetime\",\n  \"updatedAt\": \"datetime\"\n}\n```\n\n### POST /v1/usuarios  *(público — cadastro)*\n\n**Request**\n```json\n{\n  \"nome\": \"Maria Silva\",\n  \"email\": \"maria@exemplo.com\",\n  \"password\": \"senha123\"\n}\n```\n**Response 201** → objeto usuário (sem senha).\n\n### GET /v1/usuarios  *(admin)*\n\nQuery: `?page=1&limit=20&status=ativo&search=maria`\n\n**Response 200**\n```json\n{\n  \"data\": [ { \"id\": \"...\", \"nome\": \"...\", \"email\": \"...\", \"role\": \"cliente\", \"status\": \"ativo\" } ],\n  \"pagination\": { \"page\": 1, \"limit\": 20, \"total\": 135, \"totalPages\": 7 }\n}\n```\n\n",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

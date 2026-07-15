@@ -1,0 +1,152 @@
+# Camada de Memória + RAG da fábrica.
+#   postgres  -> memória long-term + checkpoints do LangGraph + auditoria/FinOps
+#   redis     -> memória short-term (cache de contexto por agente)
+#   chroma    -> vector DB (RAG / recuperação de contexto)
+name: factory
+
+# Build e env de infra compartilhados pelos serviços que rodam o código da fábrica
+# (api, orchestrator, workers) — os hostnames internos sobrescrevem os localhost do .env.
+x-factory-build: &factory-build
+  context: ..
+  dockerfile: infra/Dockerfile.api
+
+x-factory-env: &factory-env
+  POSTGRES_HOST: postgres
+  POSTGRES_DSN: postgresql://${POSTGRES_USER:-factory}:${POSTGRES_PASSWORD:-factory}@postgres:5432/${POSTGRES_DB:-factory}
+  REDIS_URL: redis://redis:6379/0
+  REDIS_STREAMS_URL: redis://redis:6379/1     # streams de orquestração (DB dedicado)
+  CHROMA_HOST: chroma
+  CHROMA_PORT: "8000"
+  # Ollama no host (Mac/Win Docker Desktop). localhost:11434 dentro do container não alcança o host.
+  OSS_MODEL_BASE_URL: "${OSS_MODEL_BASE_URL_DOCKER:-http://host.docker.internal:11434/v1}"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: factory-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-factory}
+      POSTGRES_USER: ${POSTGRES_USER:-factory}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-factory}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ./volumes/postgres:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-factory}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: factory-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - ./volumes/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  chroma:
+    image: chromadb/chroma:0.5.23
+    container_name: factory-chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    ports:
+      - "${CHROMA_PORT:-8001}:8000"
+    volumes:
+      - ./volumes/chroma:/chroma/chroma
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/heartbeat"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Backend: API + orquestrador dos 12 agentes. O entrypoint sobe a API já e popula o RAG
+  # em SEGUNDO PLANO (idempotente — só o 1º boot baixa o corpus). Controle via env:
+  #   FACTORY_SEED_ON_START=1 (default) -> semeia as coleções vazias ao subir (em background).
+  #   FACTORY_SEED_ON_START=0           -> não semeia no startup; rode `make seed-all` à mão.
+  #   FACTORY_SEED_OFFLINE=0 (default)  -> online: baixa o corpus real (PDFs/RFCs) no 1º boot.
+  #   FACTORY_SEED_OFFLINE=1            -> offline: corpus interno + cartões de citação (s/ rede).
+  api:
+    build: *factory-build
+    image: factory-api          # imagem reutilizada por orchestrator/workers
+    container_name: factory-api
+    # Carrega chaves de modelo e config do .env da raiz; os hostnames de infra do anchor
+    # (postgres/redis/chroma) SOBRESCREVEM os valores localhost do .env (têm precedência).
+    env_file:
+      - ../.env
+    environment:
+      <<: *factory-env
+      # Auto-seed do RAG no boot (em segundo plano, idempotente). Só o 1º `make up` baixa o
+      # corpus real; reinícios pulam as coleções já preenchidas. Defina =0 para desligar.
+      FACTORY_SEED_ON_START: "${FACTORY_SEED_ON_START:-1}"
+      FACTORY_SEED_OFFLINE: "${FACTORY_SEED_OFFLINE:-0}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      chroma:
+        condition: service_healthy
+    ports:
+      - "${FACTORY_PORT:-8000}:8000"
+    # Persiste artefatos gerados (data/projects) e as bases de conhecimento (data/knowledge).
+    volumes:
+      - ../data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://localhost:8000/healthz').status==200 else sys.exit(1)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+
+  # ---- Orquestração assíncrona (MSG-ORCH-001), usada quando FACTORY_ORCH_MODE=async ----
+  # No modo async a API só ENFILEIRA; estes dois processam. Reusam a imagem factory-api e
+  # sobrescrevem o entrypoint (que sobe uvicorn) para rodar os scripts.
+  orchestrator:
+    image: factory-api
+    container_name: factory-orchestrator
+    env_file:
+      - ../.env
+    environment:
+      <<: *factory-env
+    entrypoint: ["python"]
+    command: ["scripts/run_orchestrator.py"]   # ÚNICO publisher de task.assigned
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../data:/app/data
+    restart: unless-stopped
+
+  workers:
+    image: factory-api
+    container_name: factory-workers
+    env_file:
+      - ../.env
+    environment:
+      <<: *factory-env
+    entrypoint: ["python"]
+    command: ["scripts/run_agent_worker.py", "--all"]   # os 12 agentes (uma thread cada)
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      chroma:
+        condition: service_healthy
+    volumes:
+      - ../data:/app/data
+    restart: unless-stopped
+
+# Volumes ficam em infra/volumes (gitignored) para inspeção fácil.

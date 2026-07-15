@@ -1,0 +1,245 @@
+openapi: 3.1.0
+info:
+  title: Example API
+  version: 1.0.0
+  description: >-
+    API designed with a design-first approach. Replace this description with
+    business purpose, consumers, lifecycle and support information.
+servers:
+  - url: https://api.example.com/v1
+    description: Production
+  - url: https://sandbox.api.example.com/v1
+    description: Sandbox
+tags:
+  - name: customers
+    description: Customer operations
+security:
+  - OAuth2: []
+paths:
+  /customers:
+    get:
+      operationId: listCustomers
+      summary: List customers
+      description: Returns a paginated list of customers visible to the authenticated principal.
+      tags: [customers]
+      security:
+        - OAuth2: [customers:read]
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/PageToken'
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Customers returned successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListCustomersResponse'
+              examples:
+                default:
+                  value:
+                    data:
+                      - customerId: cus_123
+                        displayName: Acme Corp
+                        status: active
+                        createdAt: '2026-07-09T12:00:00Z'
+                    pagination:
+                      nextPageToken: next_123
+                      hasMore: true
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+    post:
+      operationId: createCustomer
+      summary: Create customer
+      description: Creates a new customer. This operation is idempotent when Idempotency-Key is provided.
+      tags: [customers]
+      security:
+        - OAuth2: [customers:write]
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCustomerRequest'
+            examples:
+              default:
+                value:
+                  displayName: Acme Corp
+                  externalReference: ext_123
+      responses:
+        '201':
+          description: Customer created successfully.
+          headers:
+            Location:
+              description: URL of the created customer.
+              schema: {type: string, format: uri}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+  /customers/{customerId}:
+    get:
+      operationId: getCustomerById
+      summary: Get customer by ID
+      tags: [customers]
+      security:
+        - OAuth2: [customers:read]
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema: {type: string}
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Customer returned successfully.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Customer'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '500': {$ref: '#/components/responses/InternalServerError'}
+components:
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://identity.example.com/oauth2/token
+          scopes:
+            customers:read: Read customers
+            customers:write: Create or update customers
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      description: Maximum number of records to return.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 50
+    PageToken:
+      name: pageToken
+      in: query
+      description: Cursor token returned by the previous page.
+      schema: {type: string}
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema: {type: string, minLength: 8, maxLength: 128}
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema: {type: string, minLength: 16, maxLength: 128}
+  schemas:
+    Customer:
+      type: object
+      additionalProperties: false
+      required: [customerId, displayName, status, createdAt]
+      properties:
+        customerId: {type: string, example: cus_123, readOnly: true}
+        displayName: {type: string, minLength: 1, maxLength: 160}
+        externalReference: {type: string, maxLength: 120}
+        status:
+          type: string
+          enum: [active, inactive]
+        createdAt: {type: string, format: date-time, readOnly: true}
+    CreateCustomerRequest:
+      type: object
+      additionalProperties: false
+      required: [displayName]
+      properties:
+        displayName: {type: string, minLength: 1, maxLength: 160}
+        externalReference: {type: string, maxLength: 120}
+    ListCustomersResponse:
+      type: object
+      additionalProperties: false
+      required: [data, pagination]
+      properties:
+        data:
+          type: array
+          items: {$ref: '#/components/schemas/Customer'}
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    Pagination:
+      type: object
+      additionalProperties: false
+      required: [hasMore]
+      properties:
+        nextPageToken: {type: string}
+        hasMore: {type: boolean}
+    ProblemDetails:
+      type: object
+      additionalProperties: true
+      required: [type, title, status, detail, correlationId]
+      properties:
+        type: {type: string, format: uri}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string}
+        instance: {type: string}
+        code: {type: string}
+        correlationId: {type: string}
+        errors:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              field: {type: string}
+              reason: {type: string}
+  responses:
+    BadRequest:
+      description: Invalid request.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/ProblemDetails'}
+    Unauthorized:
+      description: Authentication is missing or invalid.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/ProblemDetails'}
+    Forbidden:
+      description: The principal is not allowed to perform this operation.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/ProblemDetails'}
+    NotFound:
+      description: Resource not found.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/ProblemDetails'}
+    Conflict:
+      description: Request conflicts with current resource state.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/ProblemDetails'}
+    TooManyRequests:
+      description: Rate limit exceeded.
+      headers:
+        Retry-After:
+          schema: {type: integer}
+          description: Seconds to wait before retrying.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/ProblemDetails'}
+    InternalServerError:
+      description: Internal server error.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/ProblemDetails'}

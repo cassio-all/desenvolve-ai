@@ -1,0 +1,12 @@
+CREATE TABLE usuario (
+  id BIGSERIAL PRIMARY KEY,
+  criado_em TIMESTAMPTZ DEFAULT now()
+);
+CREATE TABLE transacao (
+  id BIGSERIAL PRIMARY KEY,
+  criado_em TIMESTAMPTZ DEFAULT now()
+);
+CREATE TABLE produto (
+  id BIGSERIAL PRIMARY KEY,
+  criado_em TIMESTAMPTZ DEFAULT now()
+);

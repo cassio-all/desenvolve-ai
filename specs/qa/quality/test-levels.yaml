@@ -1,0 +1,67 @@
+model_version: "1.0"
+selection_principle: Choose the lowest-cost layer that can reliably detect the risk with a valid oracle.
+
+levels:
+  static:
+    detects:
+      - syntax and type violations
+      - schema and configuration errors
+      - dependency and policy issues
+      - selected security and quality patterns
+    strengths: fastest, deterministic, broad feedback
+    limitations: cannot establish runtime behavior
+  unit:
+    detects:
+      - local business rules and transformations
+      - boundaries, invariants, and error handling
+    strengths: fast, isolated, precise diagnosis
+    limitations: cannot establish integration or deployment behavior
+  component:
+    detects:
+      - behavior of a deployable or UI component with controlled boundaries
+    strengths: realistic behavior with bounded scope
+    limitations: may miss infrastructure and cross-component contracts
+  contract:
+    detects:
+      - consumer-provider incompatibility
+      - schema and semantic contract drift
+    strengths: scalable distributed-system confidence
+    limitations: cannot establish full environment integration
+  integration:
+    detects:
+      - real dependency, persistence, serialization, transaction, and configuration behavior
+    strengths: validates seams with higher fidelity
+    limitations: slower and more environment-sensitive
+  api_service:
+    detects:
+      - externally observable service behavior, authorization, failure handling, and workflows
+    strengths: stable and broad without UI cost
+    limitations: does not validate client rendering or native behavior
+  ui_end_to_end:
+    detects:
+      - critical cross-layer user journeys and deployed integration
+    strengths: highest user-path fidelity
+    limitations: slow, expensive, fragile, and diagnostically broad
+  exploratory:
+    detects:
+      - unknown, emergent, usability, workflow, and interaction risks
+    strengths: adaptive human or agent investigation
+    limitations: requires charter and evidence for repeatability
+  non_functional:
+    detects:
+      - performance, resilience, security, accessibility, compatibility, and recovery risks
+    strengths: validates quality attributes omitted by functional tests
+    limitations: often environment- and expertise-dependent
+  production_verification:
+    detects:
+      - deployment, configuration, observability, real-traffic, and rollout issues
+    strengths: validates actual operating conditions
+    limitations: must minimize blast radius and cannot replace pre-production evidence
+
+anti_patterns:
+  - using end-to-end tests for all business rules
+  - mocking every dependency so integration behavior is never tested
+  - duplicating identical assertions at every layer
+  - treating manual and automated testing as mutually exclusive
+  - requiring fixed coverage percentages without risk context
+  - rerunning failures until green without root-cause work

@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Reembolsos</title>
+<style>
+  body{font-family:system-ui;margin:0;background:#0f172a;color:#e2e8f0}
+  header{padding:16px 24px;background:#1e293b;font-weight:700}
+  nav{display:flex;gap:8px;padding:12px 24px;flex-wrap:wrap}
+  .tab{background:#334155;color:#e2e8f0;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}
+  .tab.active{background:#6366f1}
+  main{padding:24px}
+</style></head><body>
+<header>Portal de Reembolsos</header>
+<nav><button class="tab" data-screen="Login">Login</button><button class="tab" data-screen="Novo reembolso">Novo reembolso</button><button class="tab" data-screen="Upload da nota">Upload da nota</button><button class="tab" data-screen="Aprovação do gestor">Aprovação do gestor</button><button class="tab" data-screen="Acompanhamento">Acompanhamento</button></nav>
+<main id="view">Selecione uma etapa da jornada.</main>
+<script>
+  const api = location.pathname.replace(/\/$/,'') + '/api';
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('view').textContent =
+      'Tela: ' + b.dataset.screen + ' — conectada a ' + api;
+  });
+</script></body></html>

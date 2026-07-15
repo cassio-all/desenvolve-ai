@@ -1,0 +1,28 @@
+{
+  "jobs_to_be_done": [
+    "Quando preciso executar o processo, quero uma ferramenta simples e clara, para concluir com rapidez e sem retrabalho."
+  ],
+  "pain_points": [
+    "processo manual",
+    "falta de visibilidade",
+    "retrabalho"
+  ],
+  "business_rules": [
+    [
+      "texto",
+      ""
+    ],
+    [
+      "referencias",
+      []
+    ]
+  ],
+  "kpis": [
+    "tempo de ciclo",
+    "taxa de conversão",
+    "custo por transação"
+  ],
+  "analysis": "# Análise de Negócio – CareerMatch AI\n\n## 1. Jornada de Negócio (Business Journey)\n\n### Macro-jornada do usuário primário (candidato)\n\n| Etapa | Descrição | Módulos/Recursos envolvidos |\n|-------|-----------|----------------------------|\n| **1. Onboarding** | Cadastro via SSO (Google, Microsoft, LinkedIn, Indeed, GitHub) | Autenticação |\n| **2. Consolidação de dados** | Importação automática de currículo, LinkedIn, GitHub, certificações, portfólio → Perfil Profissional Unificado | Resume Agent, LinkedIn Agent |\n| **3. Seleção do alvo** | Usuário informa vaga (URL LinkedIn/Indeed/Workday ou PDF) | Job parser |\n| **4. Interpretação da vaga** | IA extrai hard/soft skills, senioridade, ferramentas, palavras-chave ATS, competências implícitas | ATS Agent |\n| **5. Diagnóstico** | Cálculo do ATS Match Score + Gap Analysis | Módulo 1 |\n| **6. Otimização** | Reescrita ATS-friendly do currículo (múltiplos formatos) | Módulo 2 |\n| **7. Inteligência comparativa** | Benchmark contra profissionais contratados em vagas similares | Módulo 3 |\n| **8. Planejamento estratégico** | SWOT + Roadmap plurianual + Coaching | Módulos 4, 5, 6 |\n| **9. Capacitação** | Recomendação de cursos + Simulação de entrevistas | Módulos 7, 8 |\n| **10. Aplicação inteligente** | Salary Intelligence + Job Finder + Digital Twin | Módulos 9, 10, 11 |\n| **11. Acompanhamento contínuo** | Monitoramento vitalício (Career OS) | Visão de longo prazo |\n\n**Observação:** a jornada evolui de **transacional** (aprovar em uma vaga) para **relacional/recorrente** (gestão contínua de carreira), o que sustenta o modelo de assinatura.\n\n---\n\n## 2. Jobs To Be Done (JTBD)\n\n### JTBDs funcionais\n- Quando envio meu currículo, **quero passar pelo filtro ATS**, para que um recrutador humano avalie meu perfil.\n- Quando sou rejeitado, **quero entender o motivo e quais competências faltam**, para corrigir e melhorar.\n- Quando encontro uma vaga, **quero saber minha real chance de aprovação**, para priorizar onde aplicar.\n- Quando me candidato, **quero um currículo adaptado à vaga específica**, sem reescrever manualmente.\n- Quando quero evoluir, **quero saber o que profissionais bem-sucedidos têm que eu não tenho**, para fechar o gap.\n- Quando tenho uma entrevista, **quero treinar e receber feedback objetivo**, para aumentar minha confiança.\n- Quando negocio salário, **quero saber a faixa justa de mercado**, para não ser subvalorizado.\n\n### JTBDs emocionais\n- **Quero recuperar autoestima e controle** sobre o processo (reduzir sensação de \"caixa-preta\").\n- **Quero segurança de que estou tomando a decisão certa** de carreira.\n\n### JTBDs sociais\n- **Quero ser competitivo frente a outros candidatos** com mel",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Case — Ideia vaga</title>
+<style>
+:root{--bg:#070912;--surface:rgba(20,26,46,.7);--border:rgba(255,255,255,.1);
+--text:#eef1f8;--muted:#9aa6c4;--accent:#7c86ff;--accent2:#22d3ee;--accent3:#c084fc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);
+font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+background:radial-gradient(1000px 600px at 78% -10%,#0c1020,var(--bg) 60%);overflow-x:hidden}
+.dots{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(rgba(124,134,255,.15) 1px,transparent 1px);
+background-size:26px 26px;-webkit-mask:radial-gradient(ellipse 70% 55% at 50% 0,#000 20%,transparent 75%)}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;
+backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0}
+.brand{font-weight:800;font-size:16px}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3),var(--accent));
+background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+animation:sh 6s linear infinite}@keyframes sh{to{background-position:300% 0}}
+.hero{text-align:center;padding:64px 20px 34px;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(30px,6vw,50px);margin:0 0 12px;letter-spacing:-1px;font-weight:800}
+.hero p{color:var(--muted);font-size:17px;line-height:1.6;margin:0}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 20px 0}
+.tab{background:var(--surface);border:1px solid var(--border);color:var(--muted);
+padding:9px 18px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px;transition:.2s}
+.tab:hover{color:var(--text)}.tab.active{color:#fff;border:0;
+background:linear-gradient(135deg,var(--accent),var(--accent3))}
+main{max-width:820px;margin:26px auto;padding:0 20px 60px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+padding:32px;backdrop-filter:blur(10px);box-shadow:0 20px 60px -20px rgba(0,0,0,.7);min-height:180px}
+.card h2{margin:0 0 8px}.card p{color:var(--muted);line-height:1.6}
+footer{text-align:center;color:#6b769a;font-size:12.5px;padding:24px}
+</style></head><body>
+<div class="dots"></div>
+<header><div class="brand">◆ <span class="grad">Business Case — Ideia vaga</span></div>
+<div style="font-size:12.5px;color:var(--muted)">gerado pela Fábrica de Software</div></header>
+<section class="hero"><h1>Business Case — Ideia vaga</h1><p>Quando preciso executar o processo, quero uma ferramenta simples e clara, para concluir com rapidez e sem retrabalho.</p></section>
+<nav><button class="tab active" data-screen="Objetivo do produto: permitir que o usuário resolva Fazer um app. de ponta a ponta, com uma ação principal clara — iniciar, concluir e acompanhar o fluxo sem depender de planilhas ou e-mail.">Objetivo do produto: permitir que o usuário resolva Fazer um app. de ponta a ponta, com uma ação principal clara — iniciar, concluir e acompanhar o fluxo sem depender de planilhas ou e-mail.</button><button class="tab" data-screen="Usuários-alvo (personas): solicitante/cliente interno, gestor aprovador, operador responsável pelo processamento e admin de políticas/configuração.">Usuários-alvo (personas): solicitante/cliente interno, gestor aprovador, operador responsável pelo processamento e admin de políticas/configuração.</button><button class="tab" data-screen="Jornada principal: (1) Login/acesso; (2) Escolher e selecionar o tipo de solicitação; (3) Preencher formulário e anexos; (4) Confirmar envio; (5) Acompanhar status até a conclusão.">Jornada principal: (1) Login/acesso; (2) Escolher e selecionar o tipo de solicitação; (3) Preencher formulário e anexos; (4) Confirmar envio; (5) Acompanhar status até a conclusão.</button><button class="tab" data-screen="Navegação: menu com Início, Nova solicitação, Minhas solicitações e Acompanhamento. Botões Próximo, Voltar, Enviar e Salvar rascunho; links de detalhe por item; rotas/páginas claras por etapa.">Navegação: menu com Início, Nova solicitação, Minhas solicitações e Acompanhamento. Botões Próximo, Voltar, Enviar e Salvar rascunho; links de detalhe por item; rotas/páginas claras por etapa.</button><button class="tab" data-screen="Produto simples, com foco no MVP mínimo: poucas telas, fluxo intuitivo, claro e rápido, sem excesso de opções na primeira versão.">Produto simples, com foco no MVP mínimo: poucas telas, fluxo intuitivo, claro e rápido, sem excesso de opções na primeira versão.</button><button class="tab" data-screen="MVP viável na primeira versão com escopo fechado; melhorias avançadas ficam em fase 2/backlog, de forma incremental.">MVP viável na primeira versão com escopo fechado; melhorias avançadas ficam em fase 2/backlog, de forma incremental.</button><button class="tab" data-screen="Campos e dados: nome, status, valor/preço, documento/anexo, histórico e identificadores do fluxo (formulário completo e rastreável).">Campos e dados: nome, status, valor/preço, documento/anexo, histórico e identificadores do fluxo (formulário completo e rastreável).</button><button class="tab" data-screen="Tratamento de erros: validação de campo incompleto, anexo inválido, usuário sem acesso, solicitação recusada e falha de integração — com feedback claro na tela.">Tratamento de erros: validação de campo incompleto, anexo inválido, usuário sem acesso, solicitação recusada e falha de integração — com feedback claro na tela.</button><button class="tab" data-screen="Métricas de sucesso: conversão de solicitações concluídas, tempo economizado, satisfação do usuário e taxa de sucesso do ciclo ponta a ponta.">Métricas de sucesso: conversão de solicitações concluídas, tempo economizado, satisfação do usuário e taxa de sucesso do ciclo ponta a ponta.</button></nav>
+<main><div class="card" id="view"><h2>Objetivo do produto: permitir que o usuário resolva Fazer um app. de ponta a ponta, com uma ação principal clara — iniciar, concluir e acompanhar o fluxo sem depender de planilhas ou e-mail.</h2>
+<p>Tela conectada à API em <code id="api"></code>. Conteúdo desta etapa da jornada.</p></div></main>
+<footer>Aplicação gerada automaticamente · design premium (Magic UI / shadcn) · self-contained</footer>
+<script>
+const api=location.pathname.replace(/\/$/,'')+'/api';document.getElementById('api').textContent=api;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.getElementById('view').innerHTML='<h2>'+b.dataset.screen+
+ '</h2><p>Tela conectada à API em <code>'+api+'</code>.</p>';});
+</script></body></html>

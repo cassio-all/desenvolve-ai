@@ -1,0 +1,42 @@
+{
+  "jobs_to_be_done": [
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:",
+    "Plano Estratégico de Carreira\nMódulo 5\nRoadmap de Evolução\nExemplo\nObjetivo:",
+    "Qual empresa quero trabalhar?"
+  ],
+  "pain_points": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Aprovação em ATS\nExecutive Summary\nProblema\nMais de 7% da população mundial encontra-se desempregada, representando aproximadamente 230 milhões de pessoas.",
+    "por que foi rejeitado\nquais competências estavam faltando\nse o currículo estava mal escrito\nse o ATS sequer conseguiu interpretar seu currículo\nExiste uma enorme assimetria de informação entre empresas e candidatos.",
+    "Problema de Mercado\nO candidato não conhece as regras do jogo.",
+    "\"Quero ser Diretor de Dados em cinco anos.\"\nTerciário\nEmpresas\nRecrutadores\nConsultorias de RH\nUniversidades\nOportunidade\nExistem mais de:"
+  ],
+  "kpis": [
+    "CareerMatch AI\nPlataforma de Inteligência Artificial para Maximizar Empregabilidade e Apro",
+    "Score de aderência\nExemplo\n83%\nMostrando:",
+    "\"Você possui 72% de aderência comparado aos profissionais contratados.\"\nTambém responde:",
+    "melhor custo-benefício\nmaior aderência\ntempo necessário\nretorno esperado\nMódulo 8\nSimulado"
+  ],
+  "actors": [
+    "cliente",
+    "usuário"
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "há dados pessoais no fluxo",
+      "then": "texto: ",
+      "entity": "aluno",
+      "testable": false
+    },
+    {
+      "id": "BR-02",
+      "when": "há dados pessoais no fluxo",
+      "then": "referencias: []",
+      "entity": "aluno",
+      "testable": false
+    }
+  ],
+  "analysis": "# Análise de Negócio — CareerMatch AI\n\n## 1. Jornada de Negócio (Fluxo Principal)\n\n| Etapa | Descrição | Módulos envolvidos |\n|-------|-----------|-------------------|\n| E1. Onboarding | Cadastro/login via provedores OAuth (Google, Microsoft, LinkedIn, Indeed, GitHub) | Autenticação |\n| E2. Consolidação de Perfil | Importação automática de currículo, LinkedIn, GitHub, certificações, portfólio → Perfil Profissional Unificado | Resume Agent, LinkedIn Agent |\n| E3. Seleção da Vaga | Usuário informa URL (LinkedIn/Indeed/Workday) ou PDF | Job parsing |\n| E4. Interpretação da Vaga | IA extrai hard/soft skills, senioridade, ferramentas, keywords ATS, competências implícitas | ATS Agent |\n| E5. Diagnóstico | Cálculo de ATS Match Score + Gap Analysis | Módulo 1 |\n| E6. Otimização | Reescrita do currículo (sem inventar dados) + geração de formatos | Módulo 2 |\n| E7. Inteligência Competitiva | Benchmark contra perfis contratados | Módulo 3 |\n| E8. Planejamento | SWOT + Roadmap + Coach + Cursos + Salary | Módulos 4-7, 9 |\n| E9. Preparação | Simulação de entrevistas com feedback | Módulo 8 |\n| E10. Aplicação Assistida | Job Finder + Career Digital Twin decidindo aplicação | Módulos 10-11 |\n| E11. Acompanhamento Contínuo | Monitoramento de vagas e evolução (Career OS) | Visão longo prazo |\n\n---\n\n## 2. Jobs To Be Done (JTBD)\n\n**Cliente Primário (candidatos):**\n- Quando envio meu currículo, quero saber **por que fui rejeitado**, para corrigir e não repetir o erro.\n- Quando aplico para uma vaga, quero garantir que o **ATS interprete corretamente** meu currículo, para não ser filtrado antes da avaliação humana.\n- Quando tenho pouco tempo, quero saber **quais vagas tenho real chance**, para focar esforço.\n- Quando me preparo para entrevista, quero **treinar e receber feedback objetivo**, para chegar confiante.\n\n**Cliente Secundário (empregados em crescimento):**\n- Quando planejo minha carreira, quero um **roadmap concreto** para atingir um cargo-alvo (ex.: Diretor de Dados em 5 anos).\n- Quando penso em me capacitar, quero saber **quais cursos trazem maior retorno**, para investir bem tempo/dinheiro.\n- Quando negocio salário, quero **dados de mercado confiáveis**, para negociar com base objetiva.\n\n**Cliente Terciário (empresas/universidades/RH/governos):**\n- Quando gerencio empregabilidade de alunos/beneficiários, quero **medir e melhorar taxas de recolocação**, para provar resultados.\n\n---\n\n## 3. Pain Points\n\n| # | Pain Point | Afetado |\n|---|-----------|---------|\n| P1 | Rejeição sem justificativa (\"análise criteriosa...\") | Candidato |\n| P2 | Currículo não interpretado pelo ATS | Candidato |\n| P3 |",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

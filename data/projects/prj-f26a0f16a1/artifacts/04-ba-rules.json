@@ -1,0 +1,50 @@
+{
+  "actors": [
+    "gestor",
+    "operador",
+    "administrador",
+    "colaborador",
+    "usuário",
+    "financeiro"
+  ],
+  "jobs_to_be_done": [
+    "Quando preciso lidar com reembolso, quero um fluxo digital claro, para concluir rápido e sem retrabalho."
+  ],
+  "pain_points": [
+    "Problema:",
+    "colaboradores gastam horas com planilhas de despesas e o financeiro sofre retrabalho, atraso nas aprovações e falta de visibilidade — gargalo com urgência e impacto no caixa."
+  ],
+  "kpis": [
+    {
+      "name": "reduzir o ciclo de 10 para 2 dias, cortar 30% do custo e elevar a satisfação.",
+      "target": "10"
+    },
+    {
+      "name": "ROI acima de 120%, payback em 6 meses, VPL positivo, TIR, margem, CAPEX, OPEX, TCO e orçam",
+      "target": "120%"
+    }
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "o usuário envia o formulário de reembolso",
+      "then": "os campos obrigatórios (valor, data) devem estar preenchidos",
+      "entity": "reembolso",
+      "testable": true
+    },
+    {
+      "id": "BR-02",
+      "when": "um reembolso é criado",
+      "then": "o valor deve ser maior que zero",
+      "entity": "reembolso",
+      "testable": true
+    },
+    {
+      "id": "BR-03",
+      "when": "há dados pessoais no fluxo",
+      "then": "lgpd: mascarar CPF",
+      "entity": "reembolso",
+      "testable": false
+    }
+  ]
+}

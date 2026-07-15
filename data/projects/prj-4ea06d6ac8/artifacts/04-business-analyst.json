@@ -1,0 +1,29 @@
+{
+  "jobs_to_be_done": [
+    "Quando preciso lidar com nome, quero um fluxo digital claro, para concluir rápido e sem retrabalho."
+  ],
+  "pain_points": [
+    "Problema, dor, impacto e urgência."
+  ],
+  "kpis": [
+    "Redução de custo, produtividade, receita, qualidade, 30% e R$."
+  ],
+  "actors": [
+    "cliente",
+    "gestor",
+    "administrador",
+    "usuário"
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "um registro é enviado",
+      "then": "os campos obrigatórios são validados",
+      "entity": "nome",
+      "testable": true
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Extraia jornada de negócio, Jobs To Be Done, pain points, atores e regras de negócio testáveis (quando X então Y) deste business case: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

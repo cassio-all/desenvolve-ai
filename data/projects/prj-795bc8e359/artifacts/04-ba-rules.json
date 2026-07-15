@@ -1,0 +1,52 @@
+{
+  "actors": [
+    "cliente",
+    "gestor",
+    "operador",
+    "administrador",
+    "colaborador",
+    "usuário",
+    "financeiro"
+  ],
+  "jobs_to_be_done": [
+    "Quando preciso lidar com colaborador, quero um fluxo digital claro, para concluir rápido e sem retrabalho."
+  ],
+  "pain_points": [
+    "Problema:",
+    "colaboradores perdem horas com planilhas, gerando retrabalho, impacto e urgência.",
+    "resolve a dor do cliente com solução diferenciada e única para o negócio."
+  ],
+  "kpis": [
+    {
+      "name": "redução de custo, produtividade, receita e qualidade estimados em 30% e em R$.",
+      "target": "30%"
+    },
+    {
+      "name": "ROI e payback de 6 meses, VPL/NPV positivo, TIR, margem, CAPEX, OPEX, TCO e orçamento.",
+      "target": "6"
+    }
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "o usuário envia o formulário de colaborador",
+      "then": "os campos obrigatórios (nome, email) devem estar preenchidos",
+      "entity": "colaborador",
+      "testable": true
+    },
+    {
+      "id": "BR-02",
+      "when": "um valores é criado",
+      "then": "o valor deve ser maior que zero",
+      "entity": "valores",
+      "testable": true
+    },
+    {
+      "id": "BR-03",
+      "when": "há dados pessoais no fluxo",
+      "then": "lgpd: mascarar dados",
+      "entity": "colaborador",
+      "testable": false
+    }
+  ]
+}

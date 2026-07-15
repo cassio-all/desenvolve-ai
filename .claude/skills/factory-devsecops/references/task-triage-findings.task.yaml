@@ -1,0 +1,17 @@
+task_id: DST-0005
+objective: Contextually triage imported security findings and assign remediation ownership.
+authorized_scope:
+  - security_reports
+  - repository_source
+  - dependency_metadata
+environment: MIXED
+requested_outputs:
+  - deduplicated_findings
+  - severity_and_confidence
+  - false_positive_dispositions
+  - remediation_plan
+  - agent_handoffs
+constraints:
+  - do_not_reproduce_secret_values
+  - scanner_severity_is_not_final
+  - evidence_required_for_downgrade

@@ -1,0 +1,58 @@
+{
+  "navigation_mode": "designed",
+  "entry": "acesso-e-entrada",
+  "screens": [
+    {
+      "id": "acesso-e-entrada",
+      "title": "Acesso e entrada",
+      "kind": "auth",
+      "purpose": "Autenticar o usuário para acessar o sistema."
+    },
+    {
+      "id": "meus-reembolsos",
+      "title": "Meus reembolsos",
+      "kind": "list",
+      "purpose": "Listar e acompanhar os reembolsos do usuário."
+    },
+    {
+      "id": "novo-reembolso",
+      "title": "Novo reembolso",
+      "kind": "create",
+      "purpose": "Registrar um novo reembolso com os dados necessários."
+    },
+    {
+      "id": "acompanhar-reembolso",
+      "title": "Acompanhar reembolso",
+      "kind": "list",
+      "purpose": "Listar e acompanhar os reembolsos do usuário."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "acesso-e-entrada",
+      "to": "meus-reembolsos",
+      "trigger": "avançar"
+    },
+    {
+      "from": "meus-reembolsos",
+      "to": "novo-reembolso",
+      "trigger": "avançar"
+    },
+    {
+      "from": "novo-reembolso",
+      "to": "acompanhar-reembolso",
+      "trigger": "avançar"
+    },
+    {
+      "from": "novo-reembolso",
+      "to": "novo-reembolso",
+      "trigger": "erro de validação"
+    }
+  ],
+  "happy_path": [
+    "acesso-e-entrada",
+    "meus-reembolsos",
+    "novo-reembolso",
+    "acompanhar-reembolso"
+  ]
+}

@@ -1,0 +1,51 @@
+mlops_pipeline:
+  name: "<model_name>"
+  version: 1.0.0
+  risk_tier: "low|medium|high|regulated"
+  owner:
+    business: "<business_owner>"
+    technical: "<ml_owner>"
+    model_risk: "<risk_owner>"
+  data:
+    training_dataset: "<dataset_ref>"
+    validation_dataset: "<dataset_ref>"
+    feature_store: "<feature_store_ref>"
+  experiment_tracking:
+    tool: "mlflow|wandb|custom"
+    required_artifacts:
+      - params
+      - metrics
+      - model_binary
+      - dataset_version
+      - feature_version
+  training:
+    trigger: "manual|scheduled|data_drift|performance_drop"
+    compute: "cpu|gpu|distributed"
+    pipeline: "<orchestrator_ref>"
+  evaluation:
+    metrics:
+      - name: auc
+        threshold: 0.80
+      - name: latency_ms_p95
+        threshold: 200
+    fairness_checks: true
+    explainability_required: true
+  registry:
+    stage_flow: ["candidate", "staging", "production", "archived"]
+    approval_required: true
+  deployment:
+    mode: "batch|online|streaming|edge"
+    strategy: "blue_green|canary|shadow|batch_rollout"
+    rollback: true
+  monitoring:
+    metrics:
+      - data_drift
+      - concept_drift
+      - prediction_distribution
+      - model_performance
+      - latency
+      - error_rate
+      - cost
+  retraining:
+    policy: "on_drift_or_monthly"
+    max_age_days: 90

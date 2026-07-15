@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/devsecops-task.schema.json",
+  "title": "DevSecOps Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "objective",
+    "authorized_scope",
+    "environment",
+    "requested_outputs",
+    "constraints"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^DST-[0-9]{4,}$"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "authorized_scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "environment": {
+      "enum": [
+        "LOCAL",
+        "DEV",
+        "TEST",
+        "STAGING",
+        "PRODUCTION",
+        "MIXED",
+        "UNKNOWN"
+      ]
+    },
+    "change_reference": {
+      "type": "string"
+    },
+    "architecture_reference": {
+      "type": "string"
+    },
+    "data_classification": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "applicable_controls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requested_outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_owner": {
+      "type": "string"
+    },
+    "receiving_agents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "deadline_or_gate": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "catalog": {
+    "project_id": "prj-6fef1b3915",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "nota",
+      "colaborador",
+      "valor",
+      "centro"
+    ],
+    "records_per_entity": 8,
+    "total_records": 32
+  },
+  "data": {
+    "nota": [
+      {
+        "id": 1,
+        "codigo": "NOT-7697",
+        "nome": "Ana Nota",
+        "status": "pendente",
+        "valor": 156.97,
+        "descricao": "Registro sintético de nota #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 2,
+        "codigo": "NOT-8142",
+        "nome": "Bruno Nota",
+        "status": "concluido",
+        "valor": 241.42,
+        "descricao": "Registro sintético de nota #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 3,
+        "codigo": "NOT-2229",
+        "nome": "Carla Nota",
+        "status": "pendente",
+        "valor": 162.29,
+        "descricao": "Registro sintético de nota #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 4,
+        "codigo": "NOT-6940",
+        "nome": "Diego Nota",
+        "status": "ativo",
+        "valor": 269.4,
+        "descricao": "Registro sintético de nota #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 5,
+        "codigo": "NOT-5932",
+        "nome": "Elena Nota",
+        "status": "ativo",
+        "valor": 229.32,
+        "descricao": "Registro sintético de nota #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 6,
+        "codigo": "NOT-2912",
+        "nome": "Fábio Nota",
+        "status": "ativo",
+        "valor": 459.12,
+        "descricao": "Registro sintético de nota #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 7,
+        "codigo": "NOT-9002",
+        "nome": "Gisele Nota",
+        "status": "concluido",
+        "valor": 440.02,
+        "descricao": "Registro sintético de nota #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 8,
+        "codigo": "NOT-2037",
+        "nome": "Hugo Nota",
+        "status": "pendente",
+        "valor": 190.37,
+        "descricao": "Registro sintético de nota #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      }
+    ],
+    "colaborador": [
+      {
+        "id": 1,
+        "codigo": "COL-1102",
+        "nome": "Ana Colaborador",
+        "status": "concluido",
+        "valor": 251.02,
+        "descricao": "Registro sintético de colaborador #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915",
+        "email": "ana.colaborador1@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 2,
+        "codigo": "COL-9910",
+        "nome": "Bruno Colaborador",
+        "status": "concluido",
+        "valor": 79.1,
+        "descricao": "Registro sintético de colaborador #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915",
+        "email": "bruno.colaborador2@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 3,
+        "codigo": "COL-5581",
+        "nome": "Carla Colaborador",
+        "status": "pendente",
+        "valor": 495.81,
+        "descricao": "Registro sintético de colaborador #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915",
+        "email": "carla.colaborador3@exemplo.local",
+        "papel": "operador"
+      },
+      {
+        "id": 4,
+        "codigo": "COL-8116",
+        "nome": "Diego Colaborador",
+        "status": "ativo",
+        "valor": 431.16,
+        "descricao": "Registro sintético de colaborador #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915",
+        "email": "diego.colaborador4@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 5,
+        "codigo": "COL-6426",
+        "nome": "Elena Colaborador",
+        "status": "concluido",
+        "valor": 284.26,
+        "descricao": "Registro sintético de colaborador #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915",
+        "email": "elena.colaborador5@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 6,
+        "codigo": "COL-1016",
+        "nome": "Fábio Colaborador",
+        "status": "ativo",
+        "valor": 320.16,
+        "descricao": "Registro sintético de colaborador #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915",
+        "email": "fábio.colaborador6@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 7,
+        "codigo": "COL-2237",
+        "nome": "Gisele Colaborador",
+        "status": "pendente",
+        "valor": 282.37,
+        "descricao": "Registro sintético de colaborador #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915",
+        "email": "gisele.colaborador7@exemplo.local",
+        "papel": "operador"
+      },
+      {
+        "id": 8,
+        "codigo": "COL-6284",
+        "nome": "Hugo Colaborador",
+        "status": "ativo",
+        "valor": 252.84,
+        "descricao": "Registro sintético de colaborador #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915",
+        "email": "hugo.colaborador8@exemplo.local",
+        "papel": "admin"
+      }
+    ],
+    "valor": [
+      {
+        "id": 1,
+        "codigo": "VAL-5063",
+        "nome": "Ana Valor",
+        "status": "cancelado",
+        "valor": 170.63,
+        "descricao": "Registro sintético de valor #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 2,
+        "codigo": "VAL-6222",
+        "nome": "Bruno Valor",
+        "status": "concluido",
+        "valor": 122.22,
+        "descricao": "Registro sintético de valor #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 3,
+        "codigo": "VAL-7538",
+        "nome": "Carla Valor",
+        "status": "concluido",
+        "valor": 465.38,
+        "descricao": "Registro sintético de valor #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 4,
+        "codigo": "VAL-3170",
+        "nome": "Diego Valor",
+        "status": "concluido",
+        "valor": 101.7,
+        "descricao": "Registro sintético de valor #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 5,
+        "codigo": "VAL-1609",
+        "nome": "Elena Valor",
+        "status": "pendente",
+        "valor": 186.09,
+        "descricao": "Registro sintético de valor #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 6,
+        "codigo": "VAL-1481",
+        "nome": "Fábio Valor",
+        "status": "pendente",
+        "valor": 384.81,
+        "descricao": "Registro sintético de valor #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 7,
+        "codigo": "VAL-4892",
+        "nome": "Gisele Valor",
+        "status": "ativo",
+        "valor": 378.92,
+        "descricao": "Registro sintético de valor #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 8,
+        "codigo": "VAL-4166",
+        "nome": "Hugo Valor",
+        "status": "concluido",
+        "valor": 241.66,
+        "descricao": "Registro sintético de valor #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      }
+    ],
+    "centro": [
+      {
+        "id": 1,
+        "codigo": "CEN-8652",
+        "nome": "Ana Centro",
+        "status": "ativo",
+        "valor": 146.52,
+        "descricao": "Registro sintético de centro #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 2,
+        "codigo": "CEN-7614",
+        "nome": "Bruno Centro",
+        "status": "concluido",
+        "valor": 496.14,
+        "descricao": "Registro sintético de centro #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 3,
+        "codigo": "CEN-2929",
+        "nome": "Carla Centro",
+        "status": "pendente",
+        "valor": 319.29,
+        "descricao": "Registro sintético de centro #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 4,
+        "codigo": "CEN-7786",
+        "nome": "Diego Centro",
+        "status": "concluido",
+        "valor": 327.86,
+        "descricao": "Registro sintético de centro #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 5,
+        "codigo": "CEN-8305",
+        "nome": "Elena Centro",
+        "status": "pendente",
+        "valor": 113.05,
+        "descricao": "Registro sintético de centro #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 6,
+        "codigo": "CEN-2206",
+        "nome": "Fábio Centro",
+        "status": "concluido",
+        "valor": 162.06,
+        "descricao": "Registro sintético de centro #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 7,
+        "codigo": "CEN-2407",
+        "nome": "Gisele Centro",
+        "status": "cancelado",
+        "valor": 104.07,
+        "descricao": "Registro sintético de centro #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      },
+      {
+        "id": 8,
+        "codigo": "CEN-6499",
+        "nome": "Hugo Centro",
+        "status": "cancelado",
+        "valor": 364.99,
+        "descricao": "Registro sintético de centro #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-6fef1b3915"
+      }
+    ]
+  }
+}

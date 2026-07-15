@@ -1,0 +1,14 @@
+{
+  "project_id": "prj-164d4630ef",
+  "synthetic": true,
+  "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+  "entities": [
+    "consulta",
+    "paciente",
+    "medico",
+    "horario",
+    "especialidade"
+  ],
+  "records_per_entity": 8,
+  "total_records": 40
+}

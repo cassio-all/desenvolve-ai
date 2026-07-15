@@ -1,0 +1,49 @@
+{
+  "jobs_to_be_done": [
+    "Quando preciso lidar com colaborador, quero um fluxo digital claro, para concluir rápido e sem retrabalho."
+  ],
+  "pain_points": [
+    "Problema:",
+    "colaboradores perdem horas com planilhas, retrabalho, impacto e urgência.",
+    "resolve a dor com solução diferenciada e única para o negócio."
+  ],
+  "kpis": [
+    "redução de custo, produtividade, receita e qualidade estimados em 30% e em R$.",
+    "ROI e payback de 6 meses, VPL/NPV positivo, TIR, margem, CAPEX, OPEX, TCO e orçamento."
+  ],
+  "actors": [
+    "cliente",
+    "gestor",
+    "operador",
+    "administrador",
+    "colaborador",
+    "usuário",
+    "financeiro"
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "o usuário envia o formulário de colaborador",
+      "then": "os campos obrigatórios (nome, email) devem estar preenchidos",
+      "entity": "colaborador",
+      "testable": true
+    },
+    {
+      "id": "BR-02",
+      "when": "um reembolsos é criado",
+      "then": "o valor deve ser maior que zero",
+      "entity": "reembolsos",
+      "testable": true
+    },
+    {
+      "id": "BR-03",
+      "when": "há dados pessoais no fluxo",
+      "then": "lgpd: mascarar CPF",
+      "entity": "colaborador",
+      "testable": false
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Extraia jornada de negócio, Jobs To Be Done, pain points, atores e regras de negócio testáveis (quando X então Y) deste business case: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

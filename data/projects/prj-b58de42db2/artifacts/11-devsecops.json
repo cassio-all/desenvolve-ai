@@ -1,0 +1,20 @@
+{
+  "pipeline": [
+    "build",
+    "test",
+    "scan",
+    "deploy-staging",
+    "deploy-prod"
+  ],
+  "security_scans": [
+    "SAST",
+    "dependências",
+    "segredos"
+  ],
+  "app_url": "/apps/prj-b58de42db2/",
+  "source_url": "/api/projects/prj-b58de42db2/source",
+  "docs_url": "/api/projects/prj-b58de42db2/docs",
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Monte a esteira CI/CD (build, test, scan de segurança, deploy staging→prod) e publique a aplicação, disponibilizando o link local. Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

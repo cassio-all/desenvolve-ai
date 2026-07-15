@@ -1,0 +1,122 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Objetivo do produto: permitir que o usuário resolva Business case Talent counselor de ponta a ponta, com uma ação principal clara — iniciar, concluir e acompanhar o fluxo sem depender de planilhas ou e-mail.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 2,
+      "screen": "Usuários-alvo (personas): solicitante/cliente interno, gestor aprovador, operador responsável pelo processamento e admin de políticas/configuração.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 3,
+      "screen": "Jornada principal: (1) Login/acesso; (2) Escolher e selecionar o tipo de solicitação; (3) Preencher formulário e anexos; (4) Confirmar envio; (5) Acompanhar status até a conclusão.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 4,
+      "screen": "Navegação: menu com Início, Nova solicitação, Minhas solicitações e Acompanhamento. Botões Próximo, Voltar, Enviar e Salvar rascunho; links de detalhe por item; rotas/páginas claras por etapa.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 5,
+      "screen": "Produto simples, com foco no MVP mínimo: poucas telas, fluxo intuitivo, claro e rápido, sem excesso de opções na primeira versão.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 6,
+      "screen": "MVP viável na primeira versão com escopo fechado; melhorias avançadas ficam em fase 2/backlog, de forma incremental.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 7,
+      "screen": "Campos e dados: nome, status, valor/preço, documento/anexo, histórico e identificadores do fluxo (formulário completo e rastreável).",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 8,
+      "screen": "Tratamento de erros: validação de campo incompleto, anexo inválido, usuário sem acesso, solicitação recusada e falha de integração — com feedback claro na tela.",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 9,
+      "screen": "Métricas de sucesso: conversão de solicitações concluídas, tempo economizado, satisfação do usuário e taxa de sucesso do ciclo ponta a ponta.",
+      "interaction": "click/submit"
+    }
+  ],
+  "interaction_map": {
+    "Objetivo do produto: permitir que o usuário resolva Business case Talent counselor de ponta a ponta, com uma ação principal clara — iniciar, concluir e acompanhar o fluxo sem depender de planilhas ou e-mail.": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Usuários-alvo (personas): solicitante/cliente interno, gestor aprovador, operador responsável pelo processamento e admin de políticas/configuração.": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Jornada principal: (1) Login/acesso; (2) Escolher e selecionar o tipo de solicitação; (3) Preencher formulário e anexos; (4) Confirmar envio; (5) Acompanhar status até a conclusão.": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Navegação: menu com Início, Nova solicitação, Minhas solicitações e Acompanhamento. Botões Próximo, Voltar, Enviar e Salvar rascunho; links de detalhe por item; rotas/páginas claras por etapa.": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Produto simples, com foco no MVP mínimo: poucas telas, fluxo intuitivo, claro e rápido, sem excesso de opções na primeira versão.": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "MVP viável na primeira versão com escopo fechado; melhorias avançadas ficam em fase 2/backlog, de forma incremental.": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Campos e dados: nome, status, valor/preço, documento/anexo, histórico e identificadores do fluxo (formulário completo e rastreável).": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Tratamento de erros: validação de campo incompleto, anexo inválido, usuário sem acesso, solicitação recusada e falha de integração — com feedback claro na tela.": [
+      "hover",
+      "click",
+      "validate"
+    ],
+    "Métricas de sucesso: conversão de solicitações concluídas, tempo economizado, satisfação do usuário e taxa de sucesso do ciclo ponta a ponta.": [
+      "hover",
+      "click",
+      "validate"
+    ]
+  },
+  "ui_sketches_ref": [
+    "projects/prj-66bfcc1600/input/interface/VERUMNEX_CAMP.pptx"
+  ],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "# Mapeamento de Jornada — Business Case: Talent Counselor\n\n## 1. Visão Geral da Jornada\n\n```\n[Login] → [Nova Solicitação] → [Selecionar Tipo] → [Formulário + Anexos]\n   → [Revisão/Confirmar] → [Enviar] → [Acompanhamento/Status] → [Conclusão]\n```\n\n---\n\n## 2. Jornada por Persona\n\n| Persona | Objetivo | Etapas críticas | Ação principal |\n|---------|----------|-----------------|----------------|\n| **Solicitante/Cliente interno** | Abrir e acompanhar solicitação | 2→5 | Iniciar e concluir envio |\n| **Gestor aprovador** | Aprovar/recusar | 5 (fila de aprovação) | Decidir com contexto |\n| **Operador** | Processar solicitação | 5 (fila de processamento) | Executar e atualizar status |\n| **Admin** | Configurar políticas/tipos | Config (fora do fluxo principal) | Manter regras/campos |\n\n---\n\n## 3. Mapa de Telas × Interações\n\n### Etapa 1 — Login/Acesso\n- **Rota:** `/login`\n- **Interações:** autenticação, redirecionamento por perfil (RBAC).\n- **Estados:** carregando, erro de credencial, sem acesso.\n- **Erro:** `usuário sem acesso` → tela dedicada com CTA \"Solicitar acesso\".\n\n### Etapa 2 — Início / Seleção de tipo\n- **Rota:** `/` (Início) e `/nova-solicitacao`\n- **Interações:** cards de tipo de solicitação (seleção única), CTA \"Nova solicitação\".\n- **Componente ref.:** Bento/Card grid (Magic UI + PageAI blocks).\n- **Fricção potencial:** excesso de tipos → **MVP: limitar a 1–3 tipos**.\n\n### Etapa 3 — Formulário + Anexos\n- **Rota:** `/nova-solicitacao/[tipo]/formulario`\n- **Campos:** nome, valor/preço, documento/anexo, identificadores do fluxo.\n- **Interações:** validação inline, upload com preview, `Salvar rascunho`, `Voltar`, `Próximo`.\n- **Estados:** rascunho salvo, validação em tempo real, upload em progresso.\n- **Erros:** `campo incompleto` (foco + mensagem no campo), `anexo inválido` (tipo/tamanho antes do upload).\n\n### Etapa 4 — Revisão / Confirmar envio\n- **Rota:** `/nova-solicitacao/[tipo]/revisao`\n- **Interações:** resumo read-only editável por seção, `Voltar`, `Enviar`.\n- **Fricção potencial:** não permitir corrigir sem perder dados → **manter estado no rascunho**.\n\n### Etapa 5 — Acompanhamento\n- **Rotas:** `/minhas-solicitacoes` (lista) e `/acompanhamento/[id]` (detalhe)\n- **Interações:** filtro por status, timeline/histórico, link de detalhe por item.\n- **Estados de status:** Rascunho → Enviada → Em análise → Aprovada/Recusada → Concluída.\n- **Erros:** `solicitação recusada` (motivo + próxima ação), `falha de integração` (retry + status \"sincronizando\").\n\n---\n\n## 4. Arquitetura de Navegação\n\n```\nMenu",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

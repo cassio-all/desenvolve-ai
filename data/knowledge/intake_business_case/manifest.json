@@ -1,0 +1,134 @@
+{
+  "document_title": "Business Model Generation: A Handbook for Visionaries, Game Changers, and Challengers",
+  "authors": "Alexander Osterwalder; Yves Pigneur",
+  "publisher": "John Wiley & Sons, Inc.",
+  "year": 2010,
+  "source_file": "Business-model-generation-_-a-handbook-for-visionaries-game-changers-and-challengers-PDFDrive-1.pdf",
+  "total_pdf_pages": 288,
+  "extracted_pages_with_text": 260,
+  "total_chunks": 106,
+  "chunk_strategy": "section-aware, page-aware, 750 words target, 100 words overlap",
+  "recommended_chromadb_collection": "business_model_generation",
+  "fields": {
+    "id": "stable unique chunk id",
+    "text": "cleaned chunk text to embed",
+    "metadata": "source, page range, section, subsection, counts, and provenance fields"
+  },
+  "sections": [
+    {
+      "section": "front_matter",
+      "subsection": "Cover, credits, introduction, and table of contents",
+      "start_physical_page": 1
+    },
+    {
+      "section": "Canvas",
+      "subsection": "Definition of a Business Model",
+      "start_physical_page": 20
+    },
+    {
+      "section": "Canvas",
+      "subsection": "The 9 Building Blocks",
+      "start_physical_page": 22
+    },
+    {
+      "section": "Canvas",
+      "subsection": "The Business Model Canvas Template",
+      "start_physical_page": 50
+    },
+    {
+      "section": "Patterns",
+      "subsection": "Unbundling Business Models",
+      "start_physical_page": 62
+    },
+    {
+      "section": "Patterns",
+      "subsection": "The Long Tail",
+      "start_physical_page": 72
+    },
+    {
+      "section": "Patterns",
+      "subsection": "Multi-Sided Platforms",
+      "start_physical_page": 82
+    },
+    {
+      "section": "Patterns",
+      "subsection": "FREE as a Business Model",
+      "start_physical_page": 94
+    },
+    {
+      "section": "Patterns",
+      "subsection": "Open Business Models",
+      "start_physical_page": 114
+    },
+    {
+      "section": "Design",
+      "subsection": "Customer Insights",
+      "start_physical_page": 132
+    },
+    {
+      "section": "Design",
+      "subsection": "Ideation",
+      "start_physical_page": 140
+    },
+    {
+      "section": "Design",
+      "subsection": "Visual Thinking",
+      "start_physical_page": 152
+    },
+    {
+      "section": "Design",
+      "subsection": "Prototyping",
+      "start_physical_page": 166
+    },
+    {
+      "section": "Design",
+      "subsection": "Storytelling",
+      "start_physical_page": 176
+    },
+    {
+      "section": "Design",
+      "subsection": "Scenarios",
+      "start_physical_page": 186
+    },
+    {
+      "section": "Strategy",
+      "subsection": "Business Model Environment",
+      "start_physical_page": 206
+    },
+    {
+      "section": "Strategy",
+      "subsection": "Evaluating Business Models",
+      "start_physical_page": 218
+    },
+    {
+      "section": "Strategy",
+      "subsection": "Business Model Perspective on Blue Ocean Strategy",
+      "start_physical_page": 232
+    },
+    {
+      "section": "Strategy",
+      "subsection": "Managing Multiple Business Models",
+      "start_physical_page": 238
+    },
+    {
+      "section": "Process",
+      "subsection": "Business Model Design Process",
+      "start_physical_page": 250
+    },
+    {
+      "section": "Outlook",
+      "subsection": "Outlook",
+      "start_physical_page": 268
+    },
+    {
+      "section": "Afterword",
+      "subsection": "Where did this book come from?",
+      "start_physical_page": 280
+    },
+    {
+      "section": "Afterword",
+      "subsection": "References",
+      "start_physical_page": 282
+    }
+  ]
+}

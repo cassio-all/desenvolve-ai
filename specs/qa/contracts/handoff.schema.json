@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/handoff.schema.json",
+  "title": "Agent Handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "handoff_id",
+    "source_agent",
+    "target_role",
+    "objective",
+    "reason",
+    "blocking",
+    "severity",
+    "confidence",
+    "evidence",
+    "requested_action",
+    "acceptance_condition",
+    "next_owner"
+  ],
+  "properties": {
+    "handoff_id": { "type": "string" },
+    "source_agent": { "type": "string" },
+    "target_role": { "type": "string" },
+    "objective": { "type": "string" },
+    "reason": { "type": "string" },
+    "subject_version": { "type": ["string", "null"] },
+    "artifacts": { "type": "array", "items": { "type": "string" } },
+    "blocking": { "type": "boolean" },
+    "severity": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"] },
+    "confidence": { "enum": ["LOW", "MEDIUM", "HIGH"] },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "requested_action": { "type": "string" },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "acceptance_condition": { "type": "string" },
+    "response_contract": { "type": ["string", "null"] },
+    "next_owner": { "type": "string" },
+    "due_or_review_by": { "type": ["string", "null"], "format": "date-time" }
+  }
+}

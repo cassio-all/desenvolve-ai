@@ -1,0 +1,248 @@
+{
+  "endpoints": [
+    "/health",
+    "/v1/consultas",
+    "/v1/consultas/{consultaId}",
+    "/v1/pacientes",
+    "/v1/pacientes/{pacienteId}",
+    "/v1/medicos",
+    "/v1/medicos/{medicoId}",
+    "/v1/horarios",
+    "/v1/horarios/{horarioId}",
+    "/v1/especialidades",
+    "/v1/especialidades/{especialidadeId}"
+  ],
+  "operations": [
+    {
+      "method": "GET",
+      "op": "listConsultas"
+    },
+    {
+      "method": "POST",
+      "op": "createConsulta"
+    },
+    {
+      "method": "GET",
+      "op": "getConsulta"
+    },
+    {
+      "method": "PATCH",
+      "op": "updateConsulta"
+    },
+    {
+      "method": "DELETE",
+      "op": "deleteConsulta"
+    },
+    {
+      "method": "GET",
+      "op": "listPacientes"
+    },
+    {
+      "method": "POST",
+      "op": "createPaciente"
+    },
+    {
+      "method": "GET",
+      "op": "getPaciente"
+    },
+    {
+      "method": "PATCH",
+      "op": "updatePaciente"
+    },
+    {
+      "method": "DELETE",
+      "op": "deletePaciente"
+    },
+    {
+      "method": "GET",
+      "op": "listMedicos"
+    },
+    {
+      "method": "POST",
+      "op": "createMedico"
+    },
+    {
+      "method": "GET",
+      "op": "getMedico"
+    },
+    {
+      "method": "PATCH",
+      "op": "updateMedico"
+    },
+    {
+      "method": "DELETE",
+      "op": "deleteMedico"
+    },
+    {
+      "method": "GET",
+      "op": "listHorarios"
+    },
+    {
+      "method": "POST",
+      "op": "createHorario"
+    },
+    {
+      "method": "GET",
+      "op": "getHorario"
+    },
+    {
+      "method": "PATCH",
+      "op": "updateHorario"
+    },
+    {
+      "method": "DELETE",
+      "op": "deleteHorario"
+    },
+    {
+      "method": "GET",
+      "op": "listEspecialidades"
+    },
+    {
+      "method": "POST",
+      "op": "createEspecialidade"
+    },
+    {
+      "method": "GET",
+      "op": "getEspecialidade"
+    },
+    {
+      "method": "PATCH",
+      "op": "updateEspecialidade"
+    },
+    {
+      "method": "DELETE",
+      "op": "deleteEspecialidade"
+    }
+  ],
+  "validation": {
+    "consulta": {
+      "required": [
+        "nome",
+        "valor"
+      ],
+      "positive": [
+        "valor"
+      ]
+    },
+    "paciente": {
+      "required": [
+        "nome",
+        "valor",
+        "email"
+      ],
+      "positive": [
+        "valor"
+      ]
+    },
+    "medico": {
+      "required": [
+        "nome",
+        "valor"
+      ],
+      "positive": [
+        "valor"
+      ]
+    },
+    "horario": {
+      "required": [
+        "nome",
+        "valor"
+      ],
+      "positive": [
+        "valor"
+      ]
+    },
+    "especialidade": {
+      "required": [
+        "nome",
+        "valor"
+      ],
+      "positive": [
+        "valor"
+      ]
+    }
+  },
+  "generation_mode": "scaffold",
+  "non_faithful_demo": true,
+  "faithful": false,
+  "framework": "FastAPI (Python 3.11), camadas rota→serviço→repositório",
+  "entrypoint": "app/backend/main.py",
+  "layers": [
+    "rota (I/O + validação Pydantic)",
+    "serviço (regra de negócio)",
+    "repositório (persistência)"
+  ],
+  "persistence": {
+    "db": "3FN (ER)",
+    "patterns": [
+      "repository",
+      "migrations (Alembic)",
+      "pool de conexões",
+      "evitar N+1",
+      "locking otimista",
+      "seed.json no startup se DB vazio"
+    ]
+  },
+  "seed": {
+    "project_id": "prj-0e1c0e90e2",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "consulta",
+      "paciente",
+      "medico",
+      "horario",
+      "especialidade"
+    ],
+    "records_per_entity": 8,
+    "total_records": 40
+  },
+  "error_handling": "application/problem+json (RFC 9457) com correlationId",
+  "resilience": [
+    "retry+backoff (erros transitórios)",
+    "circuit breaker",
+    "timeouts",
+    "idempotência (Idempotency-Key)"
+  ],
+  "security": [
+    "validação de entrada",
+    "authz por recurso (evitar BOLA)",
+    "segredos fora do código",
+    "logs mascarados"
+  ],
+  "arch_style": "camadas (apresentação, aplicação, dados) + eventos assíncronos",
+  "applied_frameworks": [],
+  "references": [
+    {
+      "source": "(fonte)",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "back-end FastAPI com 9 endpoints; seed sintético · 4 entidades · 32 registros; 1 refs RAG (inclui 05/06)",
+      "query": "implementação de API FastAPI camadas validação Pydantic problem+json"
+    },
+    {
+      "source": "(fonte)",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "5 entidades; ETL de 7 etapas; seed sintético · 5 entidades · 40 registros; 1 refs RAG",
+      "query": "modelo de dados, governança e contratos de dados"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-BE01",
+      "title": "FastAPI em camadas (rota→serviço→repositório) com problem+json, resiliência e seed de dados",
+      "status": "aceito",
+      "context": "Implementar o contrato do agente 07 sobre o modelo do agente 06, coerente com a arquitetura do agente 05 (camadas (apresentação, aplicação, dados) + eventos assíncronos). Sem fontes reais, a app ainda precisa subir com dados navegáveis.",
+      "decision": "FastAPI + Pydantic, separação em camadas, erros em problem+json, async em I/O, resiliência (retry/circuit breaker/idempotência) e dataset seed (sintético ou bootstrap) carregado no startup.",
+      "consequences": "Testabilidade e clareza; disciplina de camadas necessária para não vazar infraestrutura no domínio; MVP demonstrável sem ETL do cliente."
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Implemente o back-end (FastAPI) para os endpoints ['/health', '/v1/consultas', '/v1/consultas/{consultaId}', '/v1/pacientes', '/v1/pacientes/{pacienteId}', '/v1/medicos', '/v1/medicos/{medicoId}', '/v1/horarios', '/v1/horarios/{horarioId}', '/v1/especialidades', '/v1/especialidad Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

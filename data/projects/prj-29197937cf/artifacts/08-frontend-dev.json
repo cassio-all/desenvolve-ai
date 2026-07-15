@@ -1,0 +1,29 @@
+{
+  "screens": [
+    "Login",
+    "Novo reembolso",
+    "Upload da nota",
+    "Aprovacao do gestor",
+    "Acompanhamento"
+  ],
+  "framework": "vanilla SPA (design premium self-contained)",
+  "entrypoint": "app/frontend/index.html",
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Construa o front-end premium de 'Portal de Reembolsos Corporativos: colaboradores perdem hora' cobrindo as telas ['Login', 'Novo reembolso', 'Upload da nota', 'Aprovacao do gestor', 'Acompanhamento'], seguindo os repositórios de referência de design via MCP (preferência ao Magic  Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

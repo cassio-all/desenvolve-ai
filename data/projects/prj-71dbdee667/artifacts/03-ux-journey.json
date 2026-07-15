@@ -1,0 +1,116 @@
+{
+  "screens": [
+    {
+      "id": "login",
+      "name": "Login",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "escolher-selecionar-preencher"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "escolher-selecionar-preencher",
+      "name": "Escolher, selecionar, preencher",
+      "kind": "create",
+      "route": "/escolher-selecionar-preencher",
+      "purpose": "Registrar um novo usuario com os dados necessários.",
+      "primary_actions": [
+        "escolher,",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-usuario",
+          "entity": "usuario",
+          "fields": [
+            {
+              "name": "nome",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "documento",
+              "type": "text",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createUsuario",
+          "method": "POST",
+          "path": "/v1/usuarios"
+        }
+      ],
+      "next_screens": [
+        "confirmar-acompanhar-status"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "confirmar-acompanhar-status",
+      "name": "Confirmar, acompanhar, status.",
+      "kind": "detail",
+      "route": "/confirmar-acompanhar-status",
+      "purpose": "Revisar e confirmar um usuario.",
+      "primary_actions": [
+        "confirmar",
+        "voltar"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "getUsuario",
+          "method": "GET",
+          "path": "/v1/usuarios/{usuarioId}"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "",
+      "error_states": [
+        "item não encontrado (404)",
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "login",
+        "escolher-selecionar-preencher",
+        "confirmar-acompanhar-status"
+      ]
+    },
+    {
+      "alternates": [
+        [
+          "escolher-selecionar-preencher",
+          "erro-validacao"
+        ]
+      ]
+    }
+  ]
+}

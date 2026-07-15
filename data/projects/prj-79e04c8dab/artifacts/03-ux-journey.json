@@ -1,0 +1,121 @@
+{
+  "screens": [
+    {
+      "id": "login",
+      "name": "Login",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "solicitar-preencher-escolher"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "solicitar-preencher-escolher",
+      "name": "Solicitar, preencher, escolher",
+      "kind": "create",
+      "route": "/solicitar-preencher-escolher",
+      "purpose": "Registrar um novo reembolso com os dados necessários.",
+      "primary_actions": [
+        "solicitar,",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-reembolso",
+          "entity": "reembolso",
+          "fields": [
+            {
+              "name": "valor",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false
+            },
+            {
+              "name": "data",
+              "type": "date",
+              "required": true
+            },
+            {
+              "name": "solicitante",
+              "type": "text",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createReembolso",
+          "method": "POST",
+          "path": "/v1/reembolsos"
+        }
+      ],
+      "next_screens": [
+        "confirmar-acompanhar-status"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "confirmar-acompanhar-status",
+      "name": "Confirmar, acompanhar status.",
+      "kind": "detail",
+      "route": "/confirmar-acompanhar-status",
+      "purpose": "Revisar e confirmar um reembolso.",
+      "primary_actions": [
+        "confirmar",
+        "voltar"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "getReembolso",
+          "method": "GET",
+          "path": "/v1/reembolsos/{reembolsoId}"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "",
+      "error_states": [
+        "item não encontrado (404)",
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "login",
+        "solicitar-preencher-escolher",
+        "confirmar-acompanhar-status"
+      ]
+    },
+    {
+      "alternates": [
+        [
+          "solicitar-preencher-escolher",
+          "erro-validacao"
+        ]
+      ]
+    }
+  ]
+}

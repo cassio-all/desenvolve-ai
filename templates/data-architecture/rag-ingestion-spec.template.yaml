@@ -1,0 +1,73 @@
+rag_ingestion:
+  name: enterprise_knowledge_base
+  version: 1.0.0
+  owner:
+    business: "<owner>"
+    technical: "<owner>"
+    steward: "<owner>"
+  corpus:
+    description: "<documents included>"
+    sources:
+      - name: "<source_name>"
+        type: "pdf|docx|html|markdown|image|database|api"
+        location: "<path_or_connector>"
+        classification: "internal|confidential|sensitive|regulated"
+  parsing:
+    parser: "<parser_or_library>"
+    ocr_required: false
+    table_extraction: true
+    image_extraction: false
+  chunking:
+    strategy: recursive_semantic
+    chunk_size_tokens: 800
+    chunk_overlap_tokens: 120
+    preserve_headings: true
+    split_by: ["section", "paragraph"]
+  metadata:
+    required_fields:
+      - document_id
+      - source_system
+      - title
+      - author
+      - version
+      - created_at
+      - updated_at
+      - section
+      - page
+      - classification
+      - access_group
+      - checksum
+  embeddings:
+    provider: "<provider>"
+    model: "<embedding_model>"
+    dimensions: 1536
+    normalize: true
+  vector_store:
+    engine: "chroma|qdrant|milvus|pgvector|opensearch"
+    collection: "enterprise_knowledge_v1"
+    distance_metric: cosine
+    index_params: {}
+  retrieval:
+    top_k: 8
+    reranking: true
+    filters:
+      - access_group
+      - classification
+      - source_system
+      - version
+  quality:
+    checks:
+      - no_empty_chunks
+      - metadata_completeness
+      - embedding_dimension_match
+      - duplicate_checksum_detection
+  deletion:
+    hard_delete_supported: true
+    tombstone_policy: true
+  evaluation:
+    golden_dataset: "evals/rag_golden_dataset.csv"
+    metrics:
+      - retrieval_precision_at_k
+      - answer_groundedness
+      - answer_relevance
+      - citation_accuracy
