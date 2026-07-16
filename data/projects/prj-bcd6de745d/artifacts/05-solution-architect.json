@@ -1,0 +1,130 @@
+{
+  "architecture_style": "camadas (apresentação, aplicação, dados) + eventos assíncronos",
+  "components": [
+    "Frontend SPA",
+    "API Gateway",
+    "Serviço de Aplicação",
+    "Banco de Dados",
+    "Observabilidade",
+    "Fila de Eventos"
+  ],
+  "process_view": [
+    "Login e acesso",
+    "Solicitar reembolso",
+    "Aprovar despesa",
+    "Acompanhar status",
+    "Menu, botão, voltar e próximo entre telas e páginas com nave"
+  ],
+  "tech_stack": {
+    "frontend": "HTML + JS (SPA leve)",
+    "backend": "FastAPI (Python 3.11)",
+    "database": "PostgreSQL",
+    "integration": "REST/JSON",
+    "deploy": "Docker + CI/CD"
+  },
+  "non_functional": [
+    "segurança (auth, menor privilégio)",
+    "escalabilidade horizontal",
+    "observabilidade (logs, métricas, traces)",
+    "custo controlado (FinOps)",
+    "resiliência (retry, circuit breaker)"
+  ],
+  "kpis_traced": [
+    "reduzir o ciclo de 10 para 2 dias, cortar 30% do custo e elevar a satisfação.",
+    "ROI acima de 120%, payback em 6 meses, VPL positivo, TIR, margem, CAPEX, OPEX, TCO e orçam"
+  ],
+  "applied_frameworks": [
+    "AWS WAF",
+    "Cloud Patterns",
+    "MLOps",
+    "NIST AI RMF",
+    "SRE"
+  ],
+  "references": [
+    {
+      "source": "AWS Well-Architected Framework",
+      "owner": "Amazon Web Services",
+      "framework": "AWS WAF",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "locator": "p. 1",
+      "snippet": "O AWS Well-Architected Framework organiza a avaliação de uma arquitetura em seis pilares: Excelência Operacional (operar e evoluir cargas com automação e melhoria contínua), Segurança (proteger dados,",
+      "query": "drivers arquiteturais e quality attributes para Portal de Reembolsos corporativos. Problema: colaboradores gastam horas com planilhas de despesas e o financeiro sofre retrabalho, atraso nas aprovações e falta"
+    },
+    {
+      "source": "Cloud Design Patterns",
+      "owner": "Microsoft patterns & practices",
+      "framework": "Cloud Patterns",
+      "url": "https://github.com/mspnp/cloud-design-patterns",
+      "locator": "p. 1",
+      "snippet": "Catálogo de padrões de nuvem essenciais para resiliência e integração: Circuit Breaker (interromper chamadas a dependências falhas), Retry com backoff e jitter, Bulkhead (isolar recursos para conter f",
+      "query": "drivers arquiteturais e quality attributes para Portal de Reembolsos corporativos. Problema: colaboradores gastam horas com planilhas de despesas e o financeiro sofre retrabalho, atraso nas aprovações e falta"
+    },
+    {
+      "source": "specs",
+      "owner": "",
+      "framework": "",
+      "url": "",
+      "locator": "",
+      "snippet": "# Spec: Non-Functional Requirements\n\n## NFRs mínimos para qualquer solução\n\n| Categoria | Pergunta | Métrica exemplo |\n|---|---|---|\n| Disponibilidade | Quanto precisa ficar online? | 99.5%, 99.9% |\n|",
+      "query": "drivers arquiteturais e quality attributes para Portal de Reembolsos corporativos. Problema: colaboradores gastam horas com planilhas de despesas e o financeiro sofre retrabalho, atraso nas aprovações e falta"
+    },
+    {
+      "source": "NIST AI Risk Management Framework",
+      "owner": "NIST",
+      "framework": "NIST AI RMF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "locator": "p. 1",
+      "snippet": "O NIST AI RMF organiza a gestão de risco de IA em quatro funções: GOVERN (cultura, papéis, políticas e responsabilização que permeiam as demais), MAP (contextualizar o sistema, seus usos e riscos), ME",
+      "query": "pilares well-architected segurança confiabilidade custo performance"
+    },
+    {
+      "source": "NIST AI Risk Management Framework (AI RMF 1.0)",
+      "owner": "NIST (U.S. Dept. of Commerce)",
+      "framework": "NIST AI RMF",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "locator": "p. 27–29",
+      "snippet": "response plan is executed once initiated\nfrom the incident response process NIST CSWP 29 The NIST Cybersecurity Framework (CSF) 2.0\nFebruary 26, 2024 23\no RC.RP-02: Recovery actions are selected, scop",
+      "query": "padrões de resiliência circuit breaker retry escalabilidade"
+    },
+    {
+      "source": "Google SRE — SLIs, SLOs e Error Budgets",
+      "owner": "Google",
+      "framework": "SRE",
+      "url": "https://sre.google/books/",
+      "locator": "p. 1",
+      "snippet": "SRE trata confiabilidade como uma feature governada por dados. Define SLIs (indicadores de nível de serviço: latência, disponibilidade, taxa de erro, throughput, frescor), SLOs (metas sobre esses indi",
+      "query": "SLO error budget observabilidade operação"
+    },
+    {
+      "source": "Practitioners Guide to MLOps (whitepaper)",
+      "owner": "Google Cloud",
+      "framework": "MLOps",
+      "url": "https://services.google.com/fh/files/misc/practitioners_guide_to_mlops_whitepaper.pdf",
+      "locator": "p. 27–28",
+      "snippet": "skews,\nFigure 11. The continuous monitoring process 28\nand compares the computed statistics to baseline statistics to\nidentify distribution skews. 4. If the true labels (ground truth) for the serving",
+      "query": "gestão de risco de IA confiável MLOps monitoramento drift"
+    },
+    {
+      "source": "Practitioners Guide to MLOps (whitepaper)",
+      "owner": "Google Cloud",
+      "framework": "MLOps",
+      "url": "https://services.google.com/fh/files/misc/practitioners_guide_to_mlops_whitepaper.pdf",
+      "locator": "p. 26–28",
+      "snippet": "ads stored\nin the serving logs store\n• Feature attributions of the\npredictions\nCore MLOps capabilities:\n• Dataset & feature repository\n• Model serving 27\nto deviate from the properties data that was u",
+      "query": "gestão de risco de IA confiável MLOps monitoramento drift"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-001",
+      "title": "Arquitetura em camadas com API FastAPI e Postgres para o MVP",
+      "status": "aceito",
+      "context": "Solução local/híbrida, offline-first, equipe enxuta e time-to-market curto.",
+      "decision": "HTML + JS (SPA leve) + FastAPI (Python 3.11) + PostgreSQL, integração REST/JSON, deploy em Docker.",
+      "consequences": "Simplicidade operacional e portabilidade; escala vertical primeiro, com caminho para eventos/serviços quando a volumetria exigir."
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Defina a arquitetura corporativa (processos, dados, aplicações e stack) coerente com a jornada e as regras de negócio. Fundamente as decisões nos frameworks recuperados e cite as fontes. Base de conhecimento recuperada (Well-Architected/TOGAF/C4/arc42/SRE/MLOps/NIST): AWS Well-Ar Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

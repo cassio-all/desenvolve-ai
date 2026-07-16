@@ -1,0 +1,361 @@
+{
+  "catalog": {
+    "project_id": "prj-bcd6de745d",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "reembolso",
+      "despesa",
+      "colaborador",
+      "centro"
+    ],
+    "records_per_entity": 8,
+    "total_records": 32
+  },
+  "data": {
+    "reembolso": [
+      {
+        "id": 1,
+        "codigo": "REE-2555",
+        "nome": "Ana Reembolso",
+        "status": "cancelado",
+        "valor": 145.55,
+        "descricao": "Registro sintético de reembolso #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 2,
+        "codigo": "REE-9505",
+        "nome": "Bruno Reembolso",
+        "status": "pendente",
+        "valor": 505.05,
+        "descricao": "Registro sintético de reembolso #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 3,
+        "codigo": "REE-3737",
+        "nome": "Carla Reembolso",
+        "status": "pendente",
+        "valor": 47.37,
+        "descricao": "Registro sintético de reembolso #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 4,
+        "codigo": "REE-5629",
+        "nome": "Diego Reembolso",
+        "status": "pendente",
+        "valor": 86.29,
+        "descricao": "Registro sintético de reembolso #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 5,
+        "codigo": "REE-9548",
+        "nome": "Elena Reembolso",
+        "status": "ativo",
+        "valor": 265.48,
+        "descricao": "Registro sintético de reembolso #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 6,
+        "codigo": "REE-5162",
+        "nome": "Fábio Reembolso",
+        "status": "concluido",
+        "valor": 91.62,
+        "descricao": "Registro sintético de reembolso #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 7,
+        "codigo": "REE-6601",
+        "nome": "Gisele Reembolso",
+        "status": "pendente",
+        "valor": 266.01,
+        "descricao": "Registro sintético de reembolso #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 8,
+        "codigo": "REE-1992",
+        "nome": "Hugo Reembolso",
+        "status": "ativo",
+        "valor": 189.92,
+        "descricao": "Registro sintético de reembolso #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      }
+    ],
+    "despesa": [
+      {
+        "id": 1,
+        "codigo": "DES-4778",
+        "nome": "Ana Despesa",
+        "status": "concluido",
+        "valor": 437.78,
+        "descricao": "Registro sintético de despesa #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 2,
+        "codigo": "DES-9201",
+        "nome": "Bruno Despesa",
+        "status": "pendente",
+        "valor": 22.01,
+        "descricao": "Registro sintético de despesa #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 3,
+        "codigo": "DES-4519",
+        "nome": "Carla Despesa",
+        "status": "cancelado",
+        "valor": 275.19,
+        "descricao": "Registro sintético de despesa #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 4,
+        "codigo": "DES-5726",
+        "nome": "Diego Despesa",
+        "status": "concluido",
+        "valor": 377.26,
+        "descricao": "Registro sintético de despesa #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 5,
+        "codigo": "DES-5648",
+        "nome": "Elena Despesa",
+        "status": "ativo",
+        "valor": 66.48,
+        "descricao": "Registro sintético de despesa #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 6,
+        "codigo": "DES-4614",
+        "nome": "Fábio Despesa",
+        "status": "concluido",
+        "valor": 286.14,
+        "descricao": "Registro sintético de despesa #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 7,
+        "codigo": "DES-1419",
+        "nome": "Gisele Despesa",
+        "status": "cancelado",
+        "valor": 374.19,
+        "descricao": "Registro sintético de despesa #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 8,
+        "codigo": "DES-3344",
+        "nome": "Hugo Despesa",
+        "status": "ativo",
+        "valor": 283.44,
+        "descricao": "Registro sintético de despesa #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      }
+    ],
+    "colaborador": [
+      {
+        "id": 1,
+        "codigo": "COL-9197",
+        "nome": "Ana Colaborador",
+        "status": "pendente",
+        "valor": 391.97,
+        "descricao": "Registro sintético de colaborador #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d",
+        "email": "ana.colaborador1@exemplo.local",
+        "papel": "operador"
+      },
+      {
+        "id": 2,
+        "codigo": "COL-7383",
+        "nome": "Bruno Colaborador",
+        "status": "cancelado",
+        "valor": 403.83,
+        "descricao": "Registro sintético de colaborador #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d",
+        "email": "bruno.colaborador2@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 3,
+        "codigo": "COL-4279",
+        "nome": "Carla Colaborador",
+        "status": "cancelado",
+        "valor": 102.79,
+        "descricao": "Registro sintético de colaborador #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d",
+        "email": "carla.colaborador3@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 4,
+        "codigo": "COL-2151",
+        "nome": "Diego Colaborador",
+        "status": "cancelado",
+        "valor": 261.51,
+        "descricao": "Registro sintético de colaborador #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d",
+        "email": "diego.colaborador4@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 5,
+        "codigo": "COL-3344",
+        "nome": "Elena Colaborador",
+        "status": "ativo",
+        "valor": 13.44,
+        "descricao": "Registro sintético de colaborador #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d",
+        "email": "elena.colaborador5@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 6,
+        "codigo": "COL-9519",
+        "nome": "Fábio Colaborador",
+        "status": "cancelado",
+        "valor": 75.19,
+        "descricao": "Registro sintético de colaborador #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d",
+        "email": "fábio.colaborador6@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 7,
+        "codigo": "COL-2875",
+        "nome": "Gisele Colaborador",
+        "status": "cancelado",
+        "valor": 428.75,
+        "descricao": "Registro sintético de colaborador #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d",
+        "email": "gisele.colaborador7@exemplo.local",
+        "papel": "usuario"
+      },
+      {
+        "id": 8,
+        "codigo": "COL-7204",
+        "nome": "Hugo Colaborador",
+        "status": "ativo",
+        "valor": 282.04,
+        "descricao": "Registro sintético de colaborador #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d",
+        "email": "hugo.colaborador8@exemplo.local",
+        "papel": "admin"
+      }
+    ],
+    "centro": [
+      {
+        "id": 1,
+        "codigo": "CEN-5437",
+        "nome": "Ana Centro",
+        "status": "pendente",
+        "valor": 114.37,
+        "descricao": "Registro sintético de centro #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 2,
+        "codigo": "CEN-4966",
+        "nome": "Bruno Centro",
+        "status": "concluido",
+        "valor": 349.66,
+        "descricao": "Registro sintético de centro #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 3,
+        "codigo": "CEN-5626",
+        "nome": "Carla Centro",
+        "status": "concluido",
+        "valor": 316.26,
+        "descricao": "Registro sintético de centro #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 4,
+        "codigo": "CEN-4209",
+        "nome": "Diego Centro",
+        "status": "pendente",
+        "valor": 22.09,
+        "descricao": "Registro sintético de centro #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 5,
+        "codigo": "CEN-4259",
+        "nome": "Elena Centro",
+        "status": "cancelado",
+        "valor": 122.59,
+        "descricao": "Registro sintético de centro #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 6,
+        "codigo": "CEN-5957",
+        "nome": "Fábio Centro",
+        "status": "pendente",
+        "valor": 199.57,
+        "descricao": "Registro sintético de centro #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 7,
+        "codigo": "CEN-3291",
+        "nome": "Gisele Centro",
+        "status": "cancelado",
+        "valor": 212.91,
+        "descricao": "Registro sintético de centro #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      },
+      {
+        "id": 8,
+        "codigo": "CEN-1972",
+        "nome": "Hugo Centro",
+        "status": "ativo",
+        "valor": 189.72,
+        "descricao": "Registro sintético de centro #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-bcd6de745d"
+      }
+    ]
+  }
+}

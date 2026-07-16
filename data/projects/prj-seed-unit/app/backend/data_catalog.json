@@ -1,0 +1,12 @@
+{
+  "project_id": "prj-seed-unit",
+  "synthetic": true,
+  "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+  "entities": [
+    "usuario",
+    "item",
+    "transacao"
+  ],
+  "records_per_entity": 3,
+  "total_records": 9
+}

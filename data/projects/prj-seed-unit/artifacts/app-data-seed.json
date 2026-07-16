@@ -1,0 +1,23 @@
+{
+  "kind": "app-data-seed",
+  "project_id": "prj-seed-unit",
+  "catalog": {
+    "project_id": "prj-seed-unit",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "usuario",
+      "item",
+      "transacao"
+    ],
+    "records_per_entity": 3,
+    "total_records": 9
+  },
+  "files": [
+    "data/projects/prj-seed-unit/app/backend/schema.sql",
+    "data/projects/prj-seed-unit/app/backend/seed.sql",
+    "data/projects/prj-seed-unit/app/backend/seed.json",
+    "data/projects/prj-seed-unit/app/backend/data_catalog.json",
+    "data/projects/prj-seed-unit/app/docs/data-seed.md"
+  ]
+}
