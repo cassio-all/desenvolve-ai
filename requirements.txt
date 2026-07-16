@@ -26,6 +26,9 @@ httpx==0.28.1
 psycopg[binary,pool]==3.2.3   # PostgreSQL (long-term)
 redis==5.2.1                  # Redis (short-term)
 chromadb==0.5.23              # Vector DB (RAG)
+# Pin explícito: chromadb 0.5.23 chama posthog.capture(id, event, props) (3 posicionais).
+# posthog >=6 mudou a assinatura ("capture() takes 1 positional argument") e quebra o Chroma.
+posthog==3.25.0               # compatível com chromadb 0.5.23 (>=2.4.0); NÃO subir para >=4
 
 # ---- Modelagem / validação ----
 pydantic==2.10.4
