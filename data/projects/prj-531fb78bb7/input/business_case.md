@@ -1,1 +1,0 @@
-Colaboradores perdem horas lançando reembolsos em planilhas e perdem prazos; queremos um portal com upload de nota, aprovação do gestor e pagamento, reduzindo o ciclo de dez para dois dias e eliminando retrabalho, gerando economia real.

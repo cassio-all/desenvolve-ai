@@ -1,1 +1,0 @@
-Demo de vitrine (destaque).

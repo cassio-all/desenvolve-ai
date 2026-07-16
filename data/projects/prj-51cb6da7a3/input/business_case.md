@@ -1,1 +1,0 @@
-Portal de Reembolsos. Problema: colaboradores perdem horas com planilhas manuais e o financeiro faz retrabalho ao aprovar.

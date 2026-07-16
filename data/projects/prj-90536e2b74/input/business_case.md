@@ -1,1 +1,0 @@
-Ideia simples de app.

@@ -1,1 +1,0 @@
-Colaboradores gastam horas lançando reembolsos em planilhas e perdem prazos. Queremos um portal onde o colaborador anexa a nota, o gestor aprova e o financeiro paga, com visibilidade de status em tempo real. Isso reduz o tempo de ciclo de 10 para 2 dias e elimina retrabalho, gerando economia e satisfação.
