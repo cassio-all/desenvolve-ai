@@ -1,0 +1,143 @@
+{
+  "project_id": "prj-b8c7218209",
+  "base_path": "/apps/prj-b8c7218209",
+  "api_prefix": "/apps/prj-b8c7218209/api",
+  "entry_screen": "login-e-acesso",
+  "primary_entity": "nota",
+  "screens": [
+    {
+      "id": "login-e-acesso",
+      "title": "Login e acesso",
+      "type": "hub",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "binds": []
+    },
+    {
+      "id": "escolher-selecionar-e-preencher-formul-rio",
+      "title": "Escolher, selecionar e preencher formulário",
+      "type": "form",
+      "purpose": "Registrar um novo nota com os dados necessários.",
+      "binds": [
+        {
+          "on": "submit",
+          "method": "POST",
+          "path": "/v1/notas",
+          "body_from": "form",
+          "success_to": "confirm",
+          "error_to": "error"
+        }
+      ],
+      "fields": [
+        {
+          "name": "nome",
+          "label": "Nome",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "valor",
+          "label": "Valor",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "codigo",
+          "label": "Codigo",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "descricao",
+          "label": "Descricao",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "confirmar-e-acompanhar-status",
+      "title": "Confirmar e acompanhar status",
+      "type": "detail",
+      "purpose": "Revisar e confirmar um nota.",
+      "binds": [
+        {
+          "on": "mount",
+          "method": "GET",
+          "path": "/v1/notas/{notaId}",
+          "map_to": "item"
+        }
+      ]
+    },
+    {
+      "id": "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "title": "Menu, botão, voltar e próximo entre telas e páginas com nave",
+      "type": "list",
+      "purpose": "Etapa 'Menu, botão, voltar e próximo entre telas e páginas com nave' do fluxo do usuário.",
+      "binds": [
+        {
+          "on": "mount",
+          "method": "GET",
+          "path": "/v1/notas",
+          "map_to": "rows"
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "title": "Tudo certo",
+      "type": "confirm",
+      "purpose": "Nota registrado com sucesso.",
+      "binds": []
+    },
+    {
+      "id": "error",
+      "title": "Algo deu errado",
+      "type": "error",
+      "purpose": "Revise os dados e tente novamente.",
+      "binds": []
+    }
+  ],
+  "transitions": [
+    {
+      "from": "login-e-acesso",
+      "to": "escolher-selecionar-e-preencher-formul-rio",
+      "trigger": "cta_next"
+    },
+    {
+      "from": "escolher-selecionar-e-preencher-formul-rio",
+      "to": "confirmar-e-acompanhar-status",
+      "trigger": "cta_next"
+    },
+    {
+      "from": "confirmar-e-acompanhar-status",
+      "to": "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "trigger": "cta_next"
+    },
+    {
+      "from": "confirm",
+      "to": "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "trigger": "cta_back"
+    },
+    {
+      "from": "error",
+      "to": "escolher-selecionar-e-preencher-formul-rio",
+      "trigger": "cta_retry"
+    },
+    {
+      "from": "login-e-acesso",
+      "to": "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "trigger": "cta_list"
+    },
+    {
+      "from": "*",
+      "to": "login-e-acesso",
+      "trigger": "brand"
+    }
+  ]
+}

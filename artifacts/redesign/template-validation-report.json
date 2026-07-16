@@ -1,0 +1,86 @@
+{
+  "generated_by": "scripts/validate_templates.py",
+  "templates_dir": "specs/templates",
+  "template_count": 4,
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "status": "WARNING"
+  },
+  "templates": [
+    {
+      "template_id": "TPL-BUSINESS-CASE",
+      "path": "specs/templates/business-case.md",
+      "checksum": "23b30d0a755c061924ca443f4913d6528973074723e2fe58cf4eafbcf8977c30",
+      "validation_status": "valid",
+      "findings": [
+        {
+          "severity": "info",
+          "code": "TPL-DUP-EXAMPLE-ID",
+          "message": "IDs de exemplo repetidos (esperado em templates): ['BR-001', 'BRQ-001', 'CAP-001', 'EVIDENCE-001', 'JRN-001', 'OBJ-001', 'PERSONA-001', 'PROBLEM-001']"
+        },
+        {
+          "severity": "info",
+          "code": "TPL-GEN-SCAFFOLD",
+          "message": "178 de 180 placeholders são de scaffold (neutralizados como '(pendente)' e autorados pelos agentes); identidade preenchida: ['identificador_do_projeto', 'nome_do_projeto']"
+        }
+      ]
+    },
+    {
+      "template_id": "TPL-UI-NAVIGATION",
+      "path": "specs/templates/ui-navigation.md",
+      "checksum": "46fb95dcee08baa15dc844d35121f24401b000d4adef73004dd8cfd527ac270d",
+      "validation_status": "valid",
+      "findings": [
+        {
+          "severity": "info",
+          "code": "TPL-DUP-EXAMPLE-ID",
+          "message": "IDs de exemplo repetidos (esperado em templates): ['INT-042']"
+        },
+        {
+          "severity": "info",
+          "code": "TPL-GEN-SCAFFOLD",
+          "message": "57 de 58 placeholders são de scaffold (neutralizados como '(pendente)' e autorados pelos agentes); identidade preenchida: ['nome_do_projeto']"
+        }
+      ]
+    },
+    {
+      "template_id": "TPL-DATA-SPEC",
+      "path": "specs/templates/data-spec.md",
+      "checksum": "fb762b66ee52f69ea176ac3829fabe6ddc7b1313ab57e0ab1e2741dc2755e2db",
+      "validation_status": "valid",
+      "findings": [
+        {
+          "severity": "info",
+          "code": "TPL-DUP-EXAMPLE-ID",
+          "message": "IDs de exemplo repetidos (esperado em templates): ['INT-028']"
+        },
+        {
+          "severity": "info",
+          "code": "TPL-GEN-SCAFFOLD",
+          "message": "52 de 54 placeholders são de scaffold (neutralizados como '(pendente)' e autorados pelos agentes); identidade preenchida: ['entidade', 'nome_do_projeto']"
+        }
+      ]
+    },
+    {
+      "template_id": "TPL-API-CONTRACT",
+      "path": "specs/templates/api-contract.md",
+      "checksum": "feb61a0bcc3c56c980df98ae1bd08c884bd16643e0c0019a8448cada6f36b2b9",
+      "validation_status": "valid",
+      "findings": [
+        {
+          "severity": "info",
+          "code": "TPL-GEN-SCAFFOLD",
+          "message": "34 de 35 placeholders são de scaffold (neutralizados como '(pendente)' e autorados pelos agentes); identidade preenchida: ['nome_do_projeto']"
+        }
+      ]
+    }
+  ],
+  "cross_checks": [
+    {
+      "severity": "warning",
+      "code": "NAME-INCONSISTENT",
+      "message": "src/factory/orchestration/service.py referencia 'business_case.md' (canônico é 'business-case.md')"
+    }
+  ]
+}

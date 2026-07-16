@@ -1,0 +1,30 @@
+{
+  "captured_at": "2026-07-15T21:46:35.354140Z",
+  "healthz": {
+    "status": "ok"
+  },
+  "bootstrap": {
+    "ok": true,
+    "mode": "demo",
+    "offline": true
+  },
+  "containers": [
+    {
+      "name": "factory-chroma",
+      "status": "Up 11 minutes (healthy)"
+    },
+    {
+      "name": "factory-postgres",
+      "status": "Up 11 minutes (healthy)"
+    },
+    {
+      "name": "factory-redis",
+      "status": "Up 11 minutes (healthy)"
+    }
+  ],
+  "postgres": {
+    "projects_total": 31,
+    "projects_delivered": 22,
+    "artifacts_total": 452
+  }
+}

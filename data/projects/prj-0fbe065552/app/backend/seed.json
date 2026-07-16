@@ -1,0 +1,444 @@
+{
+  "catalog": {
+    "project_id": "prj-0fbe065552",
+    "synthetic": true,
+    "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+    "entities": [
+      "consulta",
+      "paciente",
+      "medico",
+      "horario",
+      "especialidade"
+    ],
+    "records_per_entity": 8,
+    "total_records": 40
+  },
+  "data": {
+    "consulta": [
+      {
+        "id": 1,
+        "codigo": "CON-6094",
+        "nome": "Ana Consulta",
+        "status": "concluido",
+        "valor": 390.94,
+        "descricao": "Registro sintético de consulta #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 2,
+        "codigo": "CON-3073",
+        "nome": "Bruno Consulta",
+        "status": "pendente",
+        "valor": 80.73,
+        "descricao": "Registro sintético de consulta #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 3,
+        "codigo": "CON-5309",
+        "nome": "Carla Consulta",
+        "status": "pendente",
+        "valor": 503.09,
+        "descricao": "Registro sintético de consulta #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 4,
+        "codigo": "CON-9593",
+        "nome": "Diego Consulta",
+        "status": "pendente",
+        "valor": 235.93,
+        "descricao": "Registro sintético de consulta #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 5,
+        "codigo": "CON-9867",
+        "nome": "Elena Consulta",
+        "status": "cancelado",
+        "valor": 378.67,
+        "descricao": "Registro sintético de consulta #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 6,
+        "codigo": "CON-5229",
+        "nome": "Fábio Consulta",
+        "status": "pendente",
+        "valor": 492.29,
+        "descricao": "Registro sintético de consulta #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 7,
+        "codigo": "CON-6399",
+        "nome": "Gisele Consulta",
+        "status": "cancelado",
+        "valor": 433.99,
+        "descricao": "Registro sintético de consulta #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 8,
+        "codigo": "CON-5054",
+        "nome": "Hugo Consulta",
+        "status": "concluido",
+        "valor": 360.54,
+        "descricao": "Registro sintético de consulta #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      }
+    ],
+    "paciente": [
+      {
+        "id": 1,
+        "codigo": "PAC-7384",
+        "nome": "Ana Paciente",
+        "status": "ativo",
+        "valor": 363.84,
+        "descricao": "Registro sintético de paciente #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552",
+        "email": "ana.paciente1@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 2,
+        "codigo": "PAC-8628",
+        "nome": "Bruno Paciente",
+        "status": "ativo",
+        "valor": 436.28,
+        "descricao": "Registro sintético de paciente #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552",
+        "email": "bruno.paciente2@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 3,
+        "codigo": "PAC-5736",
+        "nome": "Carla Paciente",
+        "status": "ativo",
+        "valor": 387.36,
+        "descricao": "Registro sintético de paciente #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552",
+        "email": "carla.paciente3@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 4,
+        "codigo": "PAC-5788",
+        "nome": "Diego Paciente",
+        "status": "ativo",
+        "valor": 307.88,
+        "descricao": "Registro sintético de paciente #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552",
+        "email": "diego.paciente4@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 5,
+        "codigo": "PAC-6434",
+        "nome": "Elena Paciente",
+        "status": "concluido",
+        "valor": 374.34,
+        "descricao": "Registro sintético de paciente #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552",
+        "email": "elena.paciente5@exemplo.local",
+        "papel": "gestor"
+      },
+      {
+        "id": 6,
+        "codigo": "PAC-1281",
+        "nome": "Fábio Paciente",
+        "status": "pendente",
+        "valor": 242.81,
+        "descricao": "Registro sintético de paciente #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552",
+        "email": "fábio.paciente6@exemplo.local",
+        "papel": "operador"
+      },
+      {
+        "id": 7,
+        "codigo": "PAC-2748",
+        "nome": "Gisele Paciente",
+        "status": "ativo",
+        "valor": 327.48,
+        "descricao": "Registro sintético de paciente #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552",
+        "email": "gisele.paciente7@exemplo.local",
+        "papel": "admin"
+      },
+      {
+        "id": 8,
+        "codigo": "PAC-5185",
+        "nome": "Hugo Paciente",
+        "status": "pendente",
+        "valor": 281.85,
+        "descricao": "Registro sintético de paciente #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552",
+        "email": "hugo.paciente8@exemplo.local",
+        "papel": "operador"
+      }
+    ],
+    "medico": [
+      {
+        "id": 1,
+        "codigo": "MED-8683",
+        "nome": "Ana Medico",
+        "status": "cancelado",
+        "valor": 316.83,
+        "descricao": "Registro sintético de medico #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 2,
+        "codigo": "MED-7914",
+        "nome": "Bruno Medico",
+        "status": "concluido",
+        "valor": 89.14,
+        "descricao": "Registro sintético de medico #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 3,
+        "codigo": "MED-8512",
+        "nome": "Carla Medico",
+        "status": "ativo",
+        "valor": 45.12,
+        "descricao": "Registro sintético de medico #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 4,
+        "codigo": "MED-9045",
+        "nome": "Diego Medico",
+        "status": "pendente",
+        "valor": 410.45,
+        "descricao": "Registro sintético de medico #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 5,
+        "codigo": "MED-2832",
+        "nome": "Elena Medico",
+        "status": "ativo",
+        "valor": 478.32,
+        "descricao": "Registro sintético de medico #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 6,
+        "codigo": "MED-7337",
+        "nome": "Fábio Medico",
+        "status": "pendente",
+        "valor": 503.37,
+        "descricao": "Registro sintético de medico #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 7,
+        "codigo": "MED-4950",
+        "nome": "Gisele Medico",
+        "status": "concluido",
+        "valor": 139.5,
+        "descricao": "Registro sintético de medico #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 8,
+        "codigo": "MED-1044",
+        "nome": "Hugo Medico",
+        "status": "ativo",
+        "valor": 400.44,
+        "descricao": "Registro sintético de medico #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      }
+    ],
+    "horario": [
+      {
+        "id": 1,
+        "codigo": "HOR-4834",
+        "nome": "Ana Horario",
+        "status": "concluido",
+        "valor": 378.34,
+        "descricao": "Registro sintético de horario #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 2,
+        "codigo": "HOR-2547",
+        "nome": "Bruno Horario",
+        "status": "cancelado",
+        "valor": 185.47,
+        "descricao": "Registro sintético de horario #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 3,
+        "codigo": "HOR-5920",
+        "nome": "Carla Horario",
+        "status": "ativo",
+        "valor": 149.2,
+        "descricao": "Registro sintético de horario #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 4,
+        "codigo": "HOR-5741",
+        "nome": "Diego Horario",
+        "status": "pendente",
+        "valor": 497.41,
+        "descricao": "Registro sintético de horario #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 5,
+        "codigo": "HOR-5165",
+        "nome": "Elena Horario",
+        "status": "pendente",
+        "valor": 391.65,
+        "descricao": "Registro sintético de horario #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 6,
+        "codigo": "HOR-9998",
+        "nome": "Fábio Horario",
+        "status": "concluido",
+        "valor": 179.98,
+        "descricao": "Registro sintético de horario #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 7,
+        "codigo": "HOR-5484",
+        "nome": "Gisele Horario",
+        "status": "ativo",
+        "valor": 344.84,
+        "descricao": "Registro sintético de horario #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 8,
+        "codigo": "HOR-3885",
+        "nome": "Hugo Horario",
+        "status": "pendente",
+        "valor": 68.85,
+        "descricao": "Registro sintético de horario #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      }
+    ],
+    "especialidade": [
+      {
+        "id": 1,
+        "codigo": "ESP-9468",
+        "nome": "Ana Especialidade",
+        "status": "ativo",
+        "valor": 14.68,
+        "descricao": "Registro sintético de especialidade #1 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 2,
+        "codigo": "ESP-1571",
+        "nome": "Bruno Especialidade",
+        "status": "cancelado",
+        "valor": 215.71,
+        "descricao": "Registro sintético de especialidade #2 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 3,
+        "codigo": "ESP-6699",
+        "nome": "Carla Especialidade",
+        "status": "cancelado",
+        "valor": 496.99,
+        "descricao": "Registro sintético de especialidade #3 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 4,
+        "codigo": "ESP-4680",
+        "nome": "Diego Especialidade",
+        "status": "ativo",
+        "valor": 76.8,
+        "descricao": "Registro sintético de especialidade #4 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 5,
+        "codigo": "ESP-1644",
+        "nome": "Elena Especialidade",
+        "status": "ativo",
+        "valor": 166.44,
+        "descricao": "Registro sintético de especialidade #5 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 6,
+        "codigo": "ESP-6882",
+        "nome": "Fábio Especialidade",
+        "status": "concluido",
+        "valor": 298.82,
+        "descricao": "Registro sintético de especialidade #6 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 7,
+        "codigo": "ESP-5229",
+        "nome": "Gisele Especialidade",
+        "status": "pendente",
+        "valor": 442.29,
+        "descricao": "Registro sintético de especialidade #7 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      },
+      {
+        "id": 8,
+        "codigo": "ESP-9489",
+        "nome": "Hugo Especialidade",
+        "status": "pendente",
+        "valor": 254.89,
+        "descricao": "Registro sintético de especialidade #8 (fábrica)",
+        "origem": "synthetic",
+        "projeto_id": "prj-0fbe065552"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# validação de artefatos — prj-18698385ee
+  [OK] artifacts/navigation-graph.json ✓ (navigation-graph.schema.json)
+  [OK] specs/domain-model.json ✓ (entity-catalog.schema.json)
+  [OK] artifacts/app-contract.json ✓ (app-contract.schema.json)
+  [OK] artifacts/04-ba-rules.json ✓ (business-rules.schema.json)
+RESULT: PASSED (4 artefato(s) válido(s))
+exit=0

@@ -14,6 +14,8 @@ import re
 import textwrap
 from typing import Any
 
+import yaml
+
 from factory.codegen.app_backend import build_validation, render_backend, render_serve
 from factory.codegen.app_frontend import render_frontend
 from factory.codegen.app_tests import render_app_tests
@@ -1000,8 +1002,11 @@ def _api_builder(state: FactoryState) -> tuple:
     contract_problems = validate_contract(contract)
 
     files = {
-        "app/backend/openapi.json": openapi_json,   # consumido pelo backend
-        "specs/openapi.json": openapi_json,          # contrato do produto (§4)
+        # §16 contract-first: openapi.yaml é a fonte canônica (legível); os .json são a
+        # serialização MÁQUINA gerada do mesmo contrato — nunca editados à mão.
+        "specs/api/openapi.yaml": yaml.safe_dump(openapi, allow_unicode=True, sort_keys=False),
+        "app/backend/openapi.json": openapi_json,   # gerado; consumido pelo backend
+        "specs/openapi.json": openapi_json,          # gerado; contrato do produto (§4)
         "artifacts/app-contract.json": json.dumps(contract, ensure_ascii=False, indent=2),
     }
 

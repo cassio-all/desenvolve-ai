@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desenvolve-ai/specs/contracts/business-rules.schema.json",
+  "title": "Business Rules & KPIs",
+  "description": "Regras de negócio testáveis, atores, JTBD, pain points e KPIs produzidos pelo agente 04 (Business Analyst). Redesign §21 (business-to-ux). Artefato real: artifacts/04-ba-rules.json.",
+  "type": "object",
+  "required": ["actors", "business_rules"],
+  "additionalProperties": true,
+  "properties": {
+    "actors": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "jobs_to_be_done": {"type": "array", "items": {"type": "string"}},
+    "pain_points": {"type": "array", "items": {"type": "string"}},
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": true,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "target": {"type": "string"}
+        }
+      }
+    },
+    "business_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "when", "then", "testable"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string", "pattern": "^BR-[0-9]{2,}$"},
+          "when": {"type": "string", "minLength": 1},
+          "then": {"type": "string", "minLength": 1},
+          "entity": {"type": "string"},
+          "testable": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

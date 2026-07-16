@@ -1,0 +1,12 @@
+# smoke live → http://localhost:8000
+  [OK]  1. health check responde 200
+  [OK]  2. OpenAPI da API acessível e válido (3.x)
+  [OK]  3. projeto submetido via HTTP: prj-fe4d49cc9b
+  [OK]  4. status evoluiu e persiste via API: delivered
+  [OK]  5. projeto entregue (delivered)
+  [OK]  6. 12 agentes produziram artefato
+  [OK]  7. URLs de app, source e docs presentes
+  [OK]  8. docs da app entregue acessíveis (HTTP 200)
+  [OK]  9. persistência Postgres: projects.status=delivered, artifacts=12
+
+RESULT: PASSED — jornada principal concluída no servidor vivo (prj-fe4d49cc9b)

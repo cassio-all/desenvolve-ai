@@ -1,10 +1,20 @@
 """Materializa specs a partir da submissão (skill generate-spec).
 
-Preenche os templates de `specs/templates/` com conteúdo **derivado da submissão** — o
-business case, a navegação, as restrições, os dados e as entidades inferidas do domínio —
-em vez de placeholders cegos. Campos genuinamente ausentes viram lacunas rastreadas
-(`gaps`); as lacunas em campos **obrigatórios** alimentam `validate_specs_inputs`, que o
-pipeline usa para parar em `needs_input` (hard gate G1) antes da engenharia.
+Os templates de `specs/templates/` são **scaffolds ricos autorados pelos agentes** (contêm
+centenas de placeholders que exigem raciocínio, ex.: `{{oportunidade_em_uma_frase}}`). Este
+gerador NÃO tenta preenchê-los todos por substituição cega — isso produziria `TODO:` em massa
+(violando §30). Em vez disso ele:
+
+  1. preenche os placeholders de **identidade** derivávies da submissão
+     (`nome_do_projeto`, `entidade`, `identificador_do_projeto`);
+  2. **neutraliza** os demais placeholders com um marcador limpo `(pendente)` — nunca deixa
+     `{{...}}` cru nem `TODO:` na spec materializada (§30);
+  3. insere, logo após o título, um bloco **"Contexto derivado da submissão"** com o conteúdo
+     real extraído do business case, da navegação, das restrições e das entidades — de onde os
+     agentes especialistas partem para aprofundar o documento canônico.
+
+`validate_specs_inputs` (hard gate G1) continua sendo a fonte de verdade sobre insumos
+obrigatórios (problema/navegação/domínio) — inalterada.
 """
 
 from __future__ import annotations
@@ -18,7 +28,6 @@ from factory.domain.vocab import (
     entity_fields,
     first_meaningful_line,
     kpi_lines,
-    pick,
     sentences,
 )
 from factory.models.schemas import NAV_MODE_DESIGNED, infer_navigation_mode
@@ -36,145 +45,117 @@ SPEC_MAP = {
 # o pipeline deve parar em `needs_input` — não vale gerar app sobre spec vazia.
 REQUIRED_INPUTS = ("problema", "navegacao", "dominio")
 
-
-def _todo(hint: str) -> str:
-    return f"TODO: {hint}"
+PLACEHOLDER_RE = re.compile(r"\{\{([^}]+)\}\}")
 
 
 # --------------------------------------------------------------------------- #
-# Extração de conteúdo do texto da submissão (primitivas em factory.domain.vocab)
+# Extração de conteúdo da submissão                                           #
 # --------------------------------------------------------------------------- #
-def _fill_placeholders(template: str, values: dict[str, str], gaps: list[str]) -> str:
-    """Substitui {{chave}} por valor derivado ou TODO (registrando a lacuna)."""
-
-    def repl(match: re.Match[str]) -> str:
-        key = match.group(1).strip()
-        if key in values and values[key].strip():
-            return values[key].strip()
-        gaps.append(key)
-        return _todo(key)
-
-    return re.sub(r"\{\{([^}]+)\}\}", repl, template)
-
-
-# --------------------------------------------------------------------------- #
-# Valores por spec (derivados da submissão)
-# --------------------------------------------------------------------------- #
-def _business_case_values(submission: dict[str, Any], name: str) -> dict[str, str]:
-    bc = (submission.get("business_case") or "").strip()
-    sents = sentences(bc)
-    constraints = submission.get("constraints") or {}
-    constraint_lines = "\n".join(f"- {k}: {v}" for k, v in constraints.items())
-
-    problem = pick(sents, ("problema", "dor", "ineficiên", "retrabalho", "hoje",
-                            "dificuldade", "gargalo")) or first_meaningful_line(bc)
-    value = pick(sents, ("proposta de valor", "valor", "benefício", "beneficio",
-                          "resolve", "ganho"))
-    users = pick(sents, ("usuário", "usuario", "cliente", "persona", "stakeholder",
-                          "gestor", "operador", "colaborador", "solicitante"))
-    kpis = kpi_lines(sents)
-    risks = pick(sents, ("risco", "regulat", "lgpd", "compliance", "segurança", "seguranca"))
-    scope_in = ", ".join(
-        s.get("screen", "") if isinstance(s, dict) else str(s)
-        for s in (submission.get("navigation_spec", "").splitlines()[:3])) or ""
-
-    return {
-        "nome_do_projeto": name,
-        "Qual dor/ineficiência queremos resolver?": problem or _todo("descrever o problema"),
-        "Quem são os usuários e stakeholders?": users or _todo("definir público e stakeholders"),
-        "Como a solução gera valor? Qual o ganho mensurável?": value or _todo("proposta de valor"),
-        "KPI 1 — ex.: reduzir tempo de ciclo de 10 para 2 dias": (kpis[0] if kpis else _todo("KPI principal")),
-        "KPI 2": (kpis[1] if len(kpis) > 1 else _todo("KPI secundário")),
-        "...": (scope_in or _todo("detalhar escopo")),
-        "ex.: LGPD — mascarar dados pessoais": constraint_lines or _todo("restrições de negócio"),
-        "ex.: SLA — aprovação em 24h": (risks or _todo("SLAs e regras operacionais")),
-    }
-
-
 def _screens_from_nav(nav: str) -> list[str]:
     return [ln.strip("-•→ ").strip() for ln in (nav or "").splitlines() if ln.strip()]
 
 
-def _ui_navigation_values(submission: dict[str, Any], name: str) -> dict[str, str]:
-    nav = (submission.get("navigation_spec") or "").strip()
-    sketches = submission.get("ui_sketches") or []
-    steps = _screens_from_nav(nav)
-    screen_list = "\n".join(f"{i}. {s}" for i, s in enumerate(steps, 1)) if steps \
-        else _todo("mapa de telas")
-    if steps:
-        journey_rows = "\n".join(
-            f"| {i} | {s} | concluir a etapa | click/submit | confirmação/erro |"
-            for i, s in enumerate(steps, 1))
-    else:
-        journey_rows = f"| 1 | {_todo('tela inicial')} | | | |"
-    sketch_ref = ", ".join(sketches) if sketches else _todo("anexar esboços em input/interface/")
-    return {
-        "nome_do_projeto": name,
-        "Tela — objetivo": (steps[0] if steps else _todo("objetivo da tela")),
-        "": "",
-        "click/submit": "click/submit",
-        "...": (" → ".join(steps) if steps else _todo("fluxo feliz")),
-        "caminho do esboço em input/": sketch_ref,
-        "__screens__": screen_list,
-        "__journey__": journey_rows,
-    }
+# Rótulos que encerram o segmento do "Problema" numa frase corrida do business case.
+_BC_SECTION_STOP = re.compile(
+    r"\b(?:Proposta de valor|Estrat[ée]gia|Meta|Metas|Benef[íi]cios|Riscos|Roadmap|"
+    r"Financeiro|Viabilidade|Evid[êe]ncias)\b"
+)
 
 
-def _data_spec_values(submission: dict[str, Any], name: str) -> dict[str, str]:
-    data = (submission.get("data_spec") or "").strip()
-    constraints = submission.get("constraints") or {}
-    privacy = constraints.get("lgpd", constraints.get("LGPD", ""))
-    entities = infer_entities(submission)
-    entity_rows = "\n".join(
-        f"| {e} | id, {', '.join(entity_fields(e))} | estruturado |" for e in entities)
-    return {
-        "nome_do_projeto": name,
-        "ERP, planilhas...": data or _todo("fontes internas"),
-        "APIs parceiras...": _todo("fontes externas"),
-        "documentos, imagens...": _todo("fontes não estruturadas"),
-        "usuario": entities[0] if entities else _todo("entidade principal"),
-        "id, nome, email": ", ".join(entity_fields(entities[0])) if entities else _todo("atributos"),
-        "3FN": "3FN (modelo transacional das entidades do domínio)",
-        "star schema": _todo("modelo analítico"),
-        "local | híbrido | nuvem": "local",
-        "...": _todo("contratos de dados / SLAs"),
-        "LGPD, mascaramento, linhagem": privacy or _todo("governança e privacidade"),
-        "__entities__": entity_rows,
-    }
+def _segment_after(bc: str, label: str) -> str:
+    """Texto após `label:` até o próximo rótulo de seção (frase corrida do BC)."""
+    m = re.search(rf"{label}\s*[:\-]\s*(.+)", bc, flags=re.IGNORECASE | re.DOTALL)
+    if not m:
+        return ""
+    return _BC_SECTION_STOP.split(m.group(1), maxsplit=1)[0].strip().rstrip(".").strip()
 
 
-def _api_contract_values(submission: dict[str, Any], name: str) -> dict[str, str]:
-    entities = infer_entities(submission)
-    primary = entities[0] if entities else "recurso"
-    return {
-        "nome_do_projeto": name,
-        "entidade": primary,
-        "__entities__": ", ".join(entities),
-    }
+def _problem(bc: str) -> str:
+    return _segment_after(bc, "Problema") or first_meaningful_line(bc)
+
+
+def _constraints_lines(submission: dict[str, Any]) -> list[str]:
+    out: list[str] = []
+    for k, v in (submission.get("constraints") or {}).items():
+        if k in ("referencias", "texto") or not str(v).strip():
+            continue
+        out.append(f"{k}: {v}")
+    return out
+
+
+def _candidate_operations(entity: str) -> list[str]:
+    e = "".join(w.capitalize() for w in re.split(r"[^a-z0-9]+", entity.lower()) if w) or "Item"
+    return [f"list{e}s", f"create{e}", f"get{e}", f"update{e}", f"delete{e}"]
 
 
 # --------------------------------------------------------------------------- #
-# Renderização (blocos compostos) e montagem
+# Bloco de contexto derivado (inserido após o título de cada spec)            #
 # --------------------------------------------------------------------------- #
-def _render_ui_navigation(template: str, values: dict[str, str]) -> str:
-    text = template.replace("{{nome_do_projeto}}", values["nome_do_projeto"])
-    screens = values.get("__screens__", _todo("mapa de telas"))
-    text = re.sub(
-        r"1\. \{\{Tela — objetivo\}\}\n2\. \{\{Tela — objetivo\}\}", screens, text)
-    journey = values.get("__journey__", "")
-    text = re.sub(
-        r"\| 1 \| \{\{\}\} \| \{\{\}\} \| click/submit \| \{\{\}\} \|", journey, text)
-    gaps: list[str] = []
-    return _fill_placeholders(text, values, gaps)
+def _derived_context(kind: str, submission: dict[str, Any], name: str,
+                     entities: list[str], screens: list[str]) -> str:
+    bc = (submission.get("business_case") or "").strip()
+    kpis = kpi_lines(sentences(bc))
+    constraints = _constraints_lines(submission)
+    header = ("> **Contexto derivado da submissão** — extraído automaticamente por "
+              "`generate-spec`; o documento canônico é aprofundado pelo agente responsável.\n")
+
+    if kind == "business-case.md":
+        value = _segment_after(bc, "Proposta de valor")
+        lines = [
+            f"- **Projeto:** {name}",
+            f"- **Problema:** {_problem(bc) or '(pendente)'}",
+            f"- **Proposta de valor:** {value or '(pendente)'}",
+            f"- **KPIs / metas:** {'; '.join(kpis) if kpis else '(pendente)'}",
+            f"- **Restrições:** {'; '.join(constraints) if constraints else '(pendente)'}",
+            f"- **Entidades do domínio:** {', '.join(entities) if entities else '(pendente)'}",
+        ]
+    elif kind == "ui-navigation.md":
+        screen_rows = ([f"  {i}. {s}" for i, s in enumerate(screens, 1)]
+                       if screens else ["  1. (navegação a ser desenhada pelo agente 03)"])
+        happy = " → ".join(screens) if screens else "(a definir)"
+        lines = ["- **Telas (da navegação informada):**", *screen_rows,
+                 f"- **Caminho feliz:** {happy}"]
+    elif kind == "data-spec.md":
+        lines = [
+            f"- **Entidades:** {', '.join(entities) if entities else '(pendente)'}",
+            f"- **Restrições / privacidade:** {'; '.join(constraints) if constraints else '(pendente)'}",
+            f"- **Fontes informadas:** {submission.get('data_spec') or '(pendente)'}",
+        ]
+        if entities:
+            lines.append(f"- **Atributos base ({entities[0]}):** "
+                         f"{', '.join(entity_fields(entities[0]))}")
+    else:  # api-contract.md
+        primary = entities[0] if entities else "recurso"
+        lines = [
+            f"- **Recursos/entidades:** {', '.join(entities) if entities else primary}",
+            f"- **Operações candidatas ({primary}):** {', '.join(_candidate_operations(primary))}",
+            "- **Erros:** `application/problem+json` (RFC 9457)",
+        ]
+    return header + "\n" + "\n".join(lines) + "\n"
 
 
-def _render_data_spec(template: str, values: dict[str, str], gaps: list[str]) -> str:
-    """Injeta a tabela de entidades derivadas antes do fill de placeholders."""
-    rows = values.get("__entities__")
-    if rows:
-        template = re.sub(
-            r"\| \{\{usuario\}\} \| id, nome, email \| estruturado \|", rows, template)
-    return _fill_placeholders(template, values, gaps)
+# --------------------------------------------------------------------------- #
+# Preenchimento e montagem                                                    #
+# --------------------------------------------------------------------------- #
+def _fill(template: str, known: dict[str, str]) -> str:
+    """Preenche placeholders conhecidos; neutraliza o resto com `(pendente)` (§30 — sem
+    `{{...}}` cru nem `TODO:` na spec materializada)."""
+
+    def repl(match: re.Match[str]) -> str:
+        key = match.group(1).strip()
+        val = known.get(key, "")
+        return val.strip() if val.strip() else "(pendente)"
+
+    return PLACEHOLDER_RE.sub(repl, template)
+
+
+def _insert_after_title(content: str, block: str) -> str:
+    lines = content.split("\n")
+    for i, ln in enumerate(lines):
+        if ln.startswith("# "):
+            lines.insert(i + 1, "\n" + block)
+            return "\n".join(lines)
+    return block + "\n" + content
 
 
 def generate_specs(
@@ -182,44 +163,49 @@ def generate_specs(
     submission: dict[str, Any],
     project_name: str,
 ) -> tuple[dict[str, str], list[str]]:
-    """Gera os quatro arquivos de spec derivados da submissão. Retorna (rel→conteúdo, lacunas)."""
-    gaps: list[str] = []
-    files: dict[str, str] = {}
+    """Gera os quatro arquivos de spec derivados da submissão. Retorna (rel→conteúdo, lacunas).
 
-    builders = {
-        "business-case.md": (_business_case_values, None),
-        "ui-navigation.md": (_ui_navigation_values, _render_ui_navigation),
-        "data-spec.md": (_data_spec_values, _render_data_spec),
-        "api-contract.md": (_api_contract_values, None),
+    `lacunas` reflete insumos obrigatórios ausentes (problema/navegação/domínio) — alinhado a
+    `validate_specs_inputs` — NÃO a lista de placeholders do scaffold (que são autorados pelos
+    agentes, não lacunas de input do usuário).
+    """
+    bc = (submission.get("business_case") or "").strip()
+    nav = submission.get("navigation_spec", "")
+    nav_mode = submission.get("navigation_mode") or infer_navigation_mode(nav)
+    entities = infer_entities(submission)
+    screens = _screens_from_nav(nav)
+    primary = entities[0] if entities else "recurso"
+
+    known = {
+        "nome_do_projeto": project_name,
+        "identificador_do_projeto": project_id,
+        "entidade": primary,
     }
 
-    for template_name, (values_fn, custom_render) in builders.items():
-        template_path = TEMPLATES_DIR / template_name
-        template = template_path.read_text(encoding="utf-8")
-        values = values_fn(submission, project_name)
-        if custom_render is _render_ui_navigation:
-            content = custom_render(template, values)
-        elif custom_render is _render_data_spec:
-            content = custom_render(template, values, gaps)
-        else:
-            content = _fill_placeholders(template, values, gaps)
-        rel = f"specs/{SPEC_MAP[template_name]}"
-        files[rel] = content
+    files: dict[str, str] = {}
+    for template_name, out_name in SPEC_MAP.items():
+        template = (TEMPLATES_DIR / template_name).read_text(encoding="utf-8")
+        filled = _fill(template, known)
+        block = _derived_context(template_name, submission, project_name, entities, screens)
+        files[f"specs/{out_name}"] = _insert_after_title(filled, block)
 
-    seen: set[str] = set()
-    unique_gaps: list[str] = []
-    for g in gaps:
-        if g not in seen:
-            seen.add(g)
-            unique_gaps.append(g)
+    # Lacunas = insumos obrigatórios ausentes (mesma semântica do gate G1).
+    gaps: list[str] = []
+    if not _problem(bc):
+        gaps.append("problema")
+    if nav_mode != NAV_MODE_DESIGNED and not screens:
+        gaps.append("navegacao")
+    if not entities:
+        gaps.append("dominio")
 
-    if unique_gaps:
-        lines = ["# Lacunas da especificação\n", f"Projeto: `{project_id}`\n"]
-        for i, gap in enumerate(unique_gaps, 1):
+    if gaps:
+        lines = ["# Lacunas da especificação\n", f"Projeto: `{project_id}`\n",
+                 "Insumos obrigatórios ausentes (complementar e reenviar):\n"]
+        for i, gap in enumerate(gaps, 1):
             lines.append(f"{i}. {gap}")
         files["specs/gaps.md"] = "\n".join(lines) + "\n"
 
-    return files, unique_gaps
+    return files, gaps
 
 
 def validate_specs_inputs(submission: dict[str, Any]) -> dict[str, Any]:

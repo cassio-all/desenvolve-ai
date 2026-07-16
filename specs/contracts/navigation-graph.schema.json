@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desenvolve-ai/specs/contracts/navigation-graph.schema.json",
+  "title": "Navigation Graph",
+  "description": "Grafo de navegação canônico produzido pelo agente 03 (UX) — fonte da navegação a jusante (05/07/08). Redesign §21 (navigation-graph.schema.json). Artefato real: artifacts/navigation-graph.json.",
+  "type": "object",
+  "required": ["navigation_mode", "entry", "screens", "transitions", "happy_path"],
+  "additionalProperties": true,
+  "properties": {
+    "navigation_mode": {"type": "string", "enum": ["user_provided", "designed"]},
+    "entry": {"type": "string", "minLength": 1},
+    "screens": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "kind"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "title": {"type": "string"},
+          "kind": {"type": "string"},
+          "purpose": {"type": "string"}
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "trigger"],
+        "additionalProperties": true,
+        "properties": {
+          "from": {"type": "string", "minLength": 1},
+          "to": {"type": "string", "minLength": 1},
+          "trigger": {"type": "string"}
+        }
+      }
+    },
+    "happy_path": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

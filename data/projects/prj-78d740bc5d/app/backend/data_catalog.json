@@ -1,0 +1,12 @@
+{
+  "project_id": "prj-78d740bc5d",
+  "synthetic": true,
+  "reason": "fontes reais não informadas — seed sintético gerado para bootstrap",
+  "entities": [
+    "reembolso",
+    "despesa",
+    "colaborador"
+  ],
+  "records_per_entity": 8,
+  "total_records": 24
+}

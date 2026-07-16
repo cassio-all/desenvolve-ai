@@ -1,0 +1,29 @@
+# migration-test — 2026-07-15T21:41:21Z
+## 1ª execução (make migrate)
+.venv/bin/python scripts/migrate.py
+schema aplicado (idempotente) a partir de infra/postgres/init.sql
+tabelas OK: ['agent_memory', 'artifacts', 'audit_log', 'projects', 'token_usage']
+rc=0
+## 2ª execução (idempotência)
+.venv/bin/python scripts/migrate.py
+schema aplicado (idempotente) a partir de infra/postgres/init.sql
+tabelas OK: ['agent_memory', 'artifacts', 'audit_log', 'projects', 'token_usage']
+rc=0
+## tabelas no postgres (docker exec psql \dt)
+            List of relations
+ Schema |     Name     | Type  |  Owner  
+--------+--------------+-------+---------
+ public | agent_memory | table | factory
+ public | artifacts    | table | factory
+ public | audit_log    | table | factory
+ public | projects     | table | factory
+ public | token_usage  | table | factory
+(5 rows)
+
+## views
+           List of relations
+ Schema |     Name     | Type |  Owner  
+--------+--------------+------+---------
+ public | v_daily_cost | view | factory
+(1 row)
+

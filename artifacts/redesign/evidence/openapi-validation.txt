@@ -1,0 +1,17 @@
+# openapi-validation — 2026-07-15T11:19:58Z
+projeto: data/projects/prj-65df79f1ef/
+comando: python -c '<valida openapi.json gerado>'
+openapi: 3.1.0
+paths: 9 operations: 21
+operations sem operationId: 0
+exemplos:
+  GET /health -> operationId=health
+  GET /v1/notas -> operationId=listNotas
+  POST /v1/notas -> operationId=createNota
+  GET /v1/notas/{notaId} -> operationId=getNota
+  PATCH /v1/notas/{notaId} -> operationId=updateNota
+  DELETE /v1/notas/{notaId} -> operationId=deleteNota
+  GET /v1/colaboradors -> operationId=listColaboradors
+  POST /v1/colaboradors -> operationId=createColaborador
+RESULT: VALID (OpenAPI 3.x, todas as operações com operationId)
+exit=0

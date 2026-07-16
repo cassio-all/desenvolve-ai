@@ -1,0 +1,28 @@
+/Users/raphael.lima/Documents/Projetos/desenvolve-ai/.venv/lib/python3.11/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+..................................................FF.................    [100%]
+=================================== FAILURES ===================================
+_____________________ test_generate_specs_from_submission ______________________
+
+tmp_path = PosixPath('/private/var/folders/93/08yv2_s10cd1vhrf9h7dn5c80000gn/T/pytest-of-raphael.lima/pytest-84/test_generate_specs_from_submi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1116621d0>
+
+>   ???
+E   AssertionError: assert 'Login' in '#\n\n# UI, Experiência e Navegação — Portal de Reembolsos\n\n> **Documento canônico de UX:** este arquivo define como.... rastreabilidade ponta a ponta;\n9. um pacote de handoff suficiente para implementação pelos agentes de engenharia.\n'
+
+/Users/raphael.lima/Documents/Projetos/agente_cv/tests/test_generate_specs.py:33: AssertionError
+_________________ test_specs_derive_content_from_business_case _________________
+
+tmp_path = PosixPath('/private/var/folders/93/08yv2_s10cd1vhrf9h7dn5c80000gn/T/pytest-of-raphael.lima/pytest-84/test_specs_derive_content_from0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1114cd390>
+
+>   ???
+E   AssertionError: assert 'planilhas manuais' in '# Business Case e Modelo de Negócio — Portal de Reembolsos\n\n> **Documento canônico de negócio:** este arquivo defin...o;\n23. decisão executiva clara;\n24. rastreabilidade ponta a ponta entre estratégia, experiência e valor realizado.\n'
+
+/Users/raphael.lima/Documents/Projetos/agente_cv/tests/test_generate_specs.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_generate_specs.py::test_generate_specs_from_submission - As...
+FAILED tests/test_generate_specs.py::test_specs_derive_content_from_business_case
+FAST_EXIT=1 2026-07-15T11:14:11Z

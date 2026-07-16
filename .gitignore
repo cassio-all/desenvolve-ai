@@ -144,6 +144,12 @@ rabbitmq-data/
 # ActiveMQ
 activemq-data/
 
+# Volumes de infra (Postgres/Redis/Chroma) — dados runtime, recriáveis por `make up`/`make seed-all`.
+# NÃO devem ser versionados (CHANGE-009). Rodar a infra os altera; já ignorados daqui p/ frente.
+# Os arquivos já rastreados precisam de `git rm -r --cached infra/volumes/` (ação destrutiva no
+# índice — requer autorização explícita; ver artifacts/redesign/change-impact-analysis.md).
+infra/volumes/
+
 # SageMath parsed files
 *.sage.py
 

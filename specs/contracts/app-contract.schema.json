@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desenvolve-ai/specs/contracts/app-contract.schema.json",
+  "title": "App Contract (Interaction / Integration Map)",
+  "description": "Contrato de navegação↔API produzido pelo agente 07 — amarra telas às operações; fonte da verdade do front (08). Redesign §21 (interaction-contracts / integration-map). Artefato real: artifacts/app-contract.json.",
+  "type": "object",
+  "required": ["project_id", "primary_entity", "screens", "transitions"],
+  "additionalProperties": true,
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "base_path": {"type": "string"},
+    "api_prefix": {"type": "string"},
+    "entry_screen": {"type": "string"},
+    "primary_entity": {"type": "string", "minLength": 1},
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "title": {"type": "string"},
+          "type": {"type": "string"},
+          "purpose": {"type": "string"},
+          "binds": {"type": "array"}
+        }
+      }
+    },
+    "transitions": {"type": "array"}
+  }
+}

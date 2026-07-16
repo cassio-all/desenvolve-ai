@@ -28,6 +28,27 @@ install: $(VENV) ## Instala dependências Python
 	$(PIP) install -U pip
 	$(PIP) install -r requirements.txt
 
+# --- Interface canônica do redesenho (§22/§34): setup/validate/migrate/smoke ---
+.PHONY: setup
+setup: ## Bootstrap do ambiente local (venv + deps + .env) — redesign §22
+	bash scripts/bootstrap.sh
+
+.PHONY: validate
+validate: ## Validação estática: templates + lint (exit!=0 em erro) — redesign §22
+	bash scripts/validate.sh
+
+.PHONY: migrate
+migrate: ## Aplica o schema do banco (idempotente; exige make up-infra) — redesign §15.1
+	$(PY) scripts/migrate.py
+
+.PHONY: smoke
+smoke: ## Smoke test da jornada principal (offline, determinístico) — redesign §24
+	bash scripts/smoke-test.sh
+
+.PHONY: security
+security: ## Scan de segurança/qualidade: segredos (§28) + placeholders (§30) + SAST/SCA
+	$(PY) scripts/security_scan.py --evidence artifacts/redesign/evidence/security-scan.txt
+
 .PHONY: up
 up: ## Sobe TUDO (infra + frontend/backend); popula todas as bases RAG em background no 1º boot
 	@$(FREE_PORT) --local

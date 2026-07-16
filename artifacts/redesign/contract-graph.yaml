@@ -1,0 +1,196 @@
+# Grafo canônico de contratos — Desenvolve-AI (redesign §8)
+#
+# Duas camadas coexistem e devem permanecer coerentes:
+#   1) camada CONCEITUAL (spec §8): fluxo negócio → produto → UX → dados → API → ... → ops
+#   2) camada RUNTIME (código): os 12 agentes LangGraph, com `reads`/`produces` reais
+#      (src/factory/orchestration/agents/registry.py) que geram as ondas de execução.
+#
+# Fonte de verdade do runtime: registry.py (AgentSpec.reads / .produces) e
+# graph.py:compute_waves(). Este arquivo é derivado desses e validado contra eles.
+
+meta:
+  generated_from:
+    - specs/redesign/master-redesign-spec.md#8
+    - src/factory/orchestration/agents/registry.py
+    - src/factory/orchestration/graph.py
+    - specs/templates/*.md
+  status: draft
+  notes: >
+    O grafo conceitual do spec cita um nó "Produto/PRD" separado; no código atual o produto
+    é coberto pelo Business Analyst (04) + Intake (01), sem agente PRD dedicado. Registrado
+    como lacuna em change-impact-analysis.md (CHANGE-006).
+
+# --------------------------------------------------------------------------- #
+# Camada conceitual (spec §8)                                                  #
+# --------------------------------------------------------------------------- #
+conceptual_nodes:
+  INPUT: {label: "Contexto e anexos do usuário", template: null}
+  BC:    {label: "Business Case", template: specs/templates/business-case.md}
+  PRD:   {label: "Produto e requisitos", template: null, gap: "sem agente/template dedicado"}
+  UX:    {label: "UX, navegação e Claude Design", template: specs/templates/ui-navigation.md}
+  DATA:  {label: "Dados", template: specs/templates/data-spec.md}
+  API:   {label: "Contrato de API", template: specs/templates/api-contract.md}
+  ARCH:  {label: "Arquitetura", template: null}
+  FE:    {label: "Frontend", template: null}
+  BE:    {label: "Backend", template: null}
+  QA:    {label: "Qualidade", template: null}
+  SEC:   {label: "Segurança", template: null}
+  OPS:   {label: "DevSecOps e execução", template: null}
+
+conceptual_edges:
+  - [INPUT, BC]
+  - [BC, PRD]
+  - [BC, UX]
+  - [BC, DATA]
+  - [BC, API]
+  - [PRD, UX]
+  - [PRD, ARCH]
+  - [UX, DATA]
+  - [UX, API]
+  - [UX, FE]
+  - [DATA, API]
+  - [DATA, BE]
+  - [API, FE]
+  - [API, BE]
+  - [ARCH, DATA]
+  - [ARCH, API]
+  - [ARCH, FE]
+  - [ARCH, BE]
+  - [FE, QA]
+  - [BE, QA]
+  - [DATA, QA]
+  - [API, QA]
+  - [SEC, QA]
+  - [QA, OPS]
+
+# --------------------------------------------------------------------------- #
+# Camada runtime (12 agentes; reads/produces reais do registry.py)            #
+# --------------------------------------------------------------------------- #
+runtime_agents:
+  - id: 01-intake
+    conceptual: INPUT
+    reads: []
+    produces: intake-assessment
+    files: []
+    gate: intake_gate (BC>=80% e navegabilidade>=80%, ou modo designed)
+  - id: 02-project-manager
+    conceptual: PRD
+    reads: [intake-assessment]
+    produces: skills-plan
+    files: [specs/business-case.md, specs/ui-navigation.md, specs/data-spec.md,
+            specs/api-contract.md, specs/gaps.md]   # via skill generate-spec
+    gate: pm_gate (hard gate G1 — problema/navegacao/dominio presentes)
+  - id: 03-uiux
+    conceptual: UX
+    reads: [skills-plan]
+    produces: ux-design
+    files: [artifacts/navigation-graph.json, artifacts/03-ux-journey.json, specs/ui-navigation.md]
+    gate: uiux_gate (grafo de navegação válido)
+  - id: 04-business-analyst
+    conceptual: BC
+    reads: [skills-plan]
+    produces: business-analysis
+    files: [artifacts/04-ba-rules.json]
+  - id: 05-solution-architect
+    conceptual: ARCH
+    reads: [ux-design, business-analysis]
+    produces: solution-architecture
+    files: [app/docs/solution-architecture.md]
+  - id: 06-data-architect
+    conceptual: DATA
+    reads: [solution-architecture, business-analysis]
+    produces: data-architecture
+    files: [specs/domain-model.json, app/backend/schema.sql, app/backend/seed.sql,
+            app/backend/seed.json, app/docs/data-architecture.md]
+  - id: 07-api-designer
+    conceptual: API
+    reads: [data-architecture, ux-design]
+    produces: api-contract
+    files: [app/backend/openapi.json, specs/openapi.json, artifacts/app-contract.json]
+    gate: api_gate (contrato app válido)
+  - id: 08-frontend-dev
+    conceptual: FE
+    reads: [ux-design, api-contract, data-architecture]
+    produces: frontend-app
+    files: [app/frontend/**]
+  - id: 09-backend-dev
+    conceptual: BE
+    reads: [api-contract, solution-architecture, data-architecture]
+    produces: backend-app
+    files: [app/backend/**]
+    gate: backend_gate
+  - id: 10-qa-tester
+    conceptual: QA
+    reads: [frontend-app, backend-app]
+    produces: test-report
+    files: [app/tests/**]
+    gate: qa_gate
+  - id: 11-devsecops
+    conceptual: OPS
+    reads: [test-report, frontend-app, backend-app]
+    produces: deploy
+    files: []
+  - id: 12-reviewer
+    conceptual: QA/OPS
+    reads: [deploy, test-report]
+    produces: review-report
+    files: []
+    gate: reviewer_gate (go-live)
+
+# Ondas de execução derivadas por graph.py:compute_waves() a partir de reads/produces.
+# Agentes na mesma onda são independentes e rodam em paralelo (asyncio).
+runtime_waves:
+  - [01-intake]
+  - [02-project-manager]
+  - [03-uiux, 04-business-analyst]
+  - [05-solution-architect]
+  - [06-data-architect]
+  - [07-api-designer]
+  - [08-frontend-dev, 09-backend-dev]
+  - [10-qa-tester]
+  - [11-devsecops]
+  - [12-reviewer]
+
+# --------------------------------------------------------------------------- #
+# Precedência em caso de conflito (spec §8.1) — do mais forte ao mais fraco    #
+# --------------------------------------------------------------------------- #
+precedence:
+  - 1: legislação, segurança, privacidade e compliance
+  - 2: decisões formalmente aprovadas (ADRs aceitos)
+  - 3: business case e regras de negócio
+  - 4: requisitos de produto
+  - 5: UX e navegação aprovadas
+  - 6: modelo canônico de dados
+  - 7: contrato OpenAPI
+  - 8: arquitetura aprovada
+  - 9: implementação (backend/frontend)
+  - 10: exemplos e mocks
+rule: >
+  A implementação (camada 9) não pode redefinir silenciosamente contratos superiores.
+  O backend não adiciona rotas fora do OpenAPI (camada 7); o frontend consome apenas
+  operações documentadas.
+
+# --------------------------------------------------------------------------- #
+# Coerência template ↔ runtime (verificações do validador)                    #
+# --------------------------------------------------------------------------- #
+coherence_checks:
+  - id: COH-01
+    rule: "todo template tem produtor e consumidor declarados"
+    status: PASS
+  - id: COH-02
+    rule: "OpenAPI canônico (specs/api/openapi.yaml) existe e é fonte do gerado"
+    status: PASS
+    detail: >
+      Onda 1 (ADR-003): agente 07 emite specs/api/openapi.yaml canônico por projeto +
+      os .json gerados do mesmo contrato. Validado por tests/test_artifact_schemas.py.
+  - id: COH-03
+    rule: "generate-spec materializa specs coerentes (sem {{}} cru nem TODO) com conteúdo da submissão"
+    status: PASS
+    detail: >
+      Onda 1: generator.py preenche identidade, neutraliza placeholders de scaffold como
+      '(pendente)' (§30) e injeta bloco "Contexto derivado da submissão" (problema, KPIs,
+      telas, entidades, restrições). CHANGE-001/002 resolvidos; test_generate_specs verde.
+  - id: COH-04
+    rule: "sem ciclos nas dependências reads/produces"
+    status: PASS
+    detail: "compute_waves() resolve 10 ondas sem ciclo"

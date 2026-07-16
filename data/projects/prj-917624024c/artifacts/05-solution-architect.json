@@ -1,0 +1,49 @@
+{
+  "architecture_style": "camadas (apresentação, aplicação, dados) + eventos assíncronos",
+  "components": [
+    "Frontend SPA",
+    "API Gateway",
+    "Serviço de Aplicação",
+    "Banco de Dados",
+    "Observabilidade",
+    "Fila de Eventos"
+  ],
+  "process_view": [
+    "Acesso e entrada",
+    "Meus reembolsos",
+    "Novo reembolso",
+    "Acompanhar reembolso"
+  ],
+  "tech_stack": {
+    "frontend": "HTML + JS (SPA leve)",
+    "backend": "FastAPI (Python 3.11)",
+    "database": "PostgreSQL",
+    "integration": "REST/JSON",
+    "deploy": "Docker + CI/CD"
+  },
+  "non_functional": [
+    "segurança (auth, menor privilégio)",
+    "escalabilidade horizontal",
+    "observabilidade (logs, métricas, traces)",
+    "custo controlado (FinOps)",
+    "resiliência (retry, circuit breaker)"
+  ],
+  "kpis_traced": [
+    "Estrategia, OKR, crescimento, eficiencia, risco, vantagem competitiva, valor, resolve, sol"
+  ],
+  "applied_frameworks": [],
+  "references": [],
+  "adrs": [
+    {
+      "id": "ADR-001",
+      "title": "Arquitetura em camadas com API FastAPI e Postgres para o MVP",
+      "status": "aceito",
+      "context": "Solução local/híbrida, offline-first, equipe enxuta e time-to-market curto.",
+      "decision": "HTML + JS (SPA leve) + FastAPI (Python 3.11) + PostgreSQL, integração REST/JSON, deploy em Docker.",
+      "consequences": "Simplicidade operacional e portabilidade; escala vertical primeiro, com caminho para eventos/serviços quando a volumetria exigir."
+    }
+  ],
+  "analysis": "analise simulada",
+  "model_used": "fake",
+  "route_status": "ok"
+}

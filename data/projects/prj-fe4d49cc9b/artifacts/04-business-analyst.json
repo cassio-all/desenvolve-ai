@@ -1,0 +1,56 @@
+{
+  "jobs_to_be_done": [
+    "Quando preciso lidar com nota, quero um fluxo digital claro, para concluir rápido e sem retrabalho."
+  ],
+  "pain_points": [
+    "Problema:",
+    "colaboradores perdem horas com planilhas, gerando retrabalho, impacto e urgência.",
+    "resolve a dor do cliente com solução diferenciada e única para o negócio."
+  ],
+  "kpis": [
+    "redução de custo, produtividade, receita e qualidade estimados em 30% e em R$.",
+    "ROI e payback de 6 meses, VPL/NPV positivo, TIR, margem, CAPEX, OPEX, TCO e orçamento."
+  ],
+  "actors": [
+    "cliente",
+    "gestor",
+    "operador",
+    "administrador",
+    "colaborador",
+    "usuário",
+    "financeiro"
+  ],
+  "business_rules": [
+    {
+      "id": "BR-01",
+      "when": "um valor é criado",
+      "then": "o valor deve ser maior que zero",
+      "entity": "valor",
+      "testable": true
+    },
+    {
+      "id": "BR-02",
+      "when": "há dados pessoais no fluxo",
+      "then": "lgpd: mascarar dados",
+      "entity": "nota",
+      "testable": false
+    },
+    {
+      "id": "BR-03",
+      "when": "há dados pessoais no fluxo",
+      "then": "texto: {\"lgpd\":\"mascarar dados\"}",
+      "entity": "nota",
+      "testable": false
+    },
+    {
+      "id": "BR-04",
+      "when": "há dados pessoais no fluxo",
+      "then": "referencias: []",
+      "entity": "nota",
+      "testable": false
+    }
+  ],
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Extraia jornada de negócio, Jobs To Be Done, pain points, atores e regras de negócio testáveis (quando X então Y) deste business case: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

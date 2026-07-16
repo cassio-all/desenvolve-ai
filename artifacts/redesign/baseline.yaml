@@ -1,0 +1,50 @@
+# Baseline executável ANTES do redesenho (redesign §5)
+# Objetivo: separar falhas preexistentes de regressões introduzidas pelo trabalho.
+# Evidências: artifacts/redesign/evidence/backend-tests-baseline.txt (run completo),
+#             backend-tests-fast.txt (subconjunto rápido).
+
+baseline:
+  repository_commit: "21234bce108a0db2ce1d87ee6ed8c5861c550d47"
+  branch: "main"
+  captured_at_utc: "2026-07-15T05:00:00Z"
+  operating_system: "macOS 26.5.1 (Darwin 25.5.0), arm64 (Apple Silicon)"
+  runtime_versions:
+    python_venv: "3.11.8"
+    python_system: "3.9.6"
+    node: "v25.9.0"
+    npm: "11.13.0"
+    docker: "29.5.2"
+    docker_compose: "v5.1.4 (daemon UP)"
+    package_manager: "pip (venv .venv) + requirements.txt (pinado)"
+  commands:
+    install: "make install  (pip install -r requirements.txt)"
+    lint: "make lint  (ruff check src tests)"
+    typecheck: "(não configurado — sem mypy/pyright no repo)"
+    unit_tests: "make test  (pytest -q)"
+    integration_tests: "(mesma suíte pytest; sem alvo separado)"
+    build: "docker compose -f infra/docker-compose.yml build  (infra/Dockerfile.api)"
+    run: "make up  (compose: postgres+redis+chroma+api) | make api (uvicorn local)"
+  results:
+    install: "PASSED"        # .venv já populado; imports centrais OK (fastapi/langgraph/chromadb)
+    lint: "PASSED"           # ruff exit 0, sem achados
+    typecheck: "NOT_AVAILABLE"
+    tests: "FAILED"          # 4 falhas na suíte completa (ver known_failures)
+    build: "NOT_EXECUTED"    # docker build ainda não rodado nesta sessão
+    run: "PARTIAL"           # `import factory.api.main` OK (offline); run completo exige infra
+  app_import: "OK (offline) — warning esperado de Redis indisponível (shortterm_fallback)"
+  test_totals:
+    note: >
+      A suíte completa é lenta (~1h) porque test_runtime/test_smoke_* sobem subprocessos
+      uvicorn e aguardam timeouts de /health. Resultado observado no run completo:
+      4 FAILED. Contagem exata de passed registrada em backend-tests-fast.txt (subconjunto).
+    failed: 4
+  known_failures:
+    - id: "test_generate_specs.py::test_generate_specs_from_submission"
+      cause: "PREEXISTENTE — templates expandidos (commit HEAD) sem atualizar generate_specs (CHANGE-001)"
+    - id: "test_generate_specs.py::test_specs_derive_content_from_business_case"
+      cause: "PREEXISTENTE — mesma causa raiz (CHANGE-001)"
+    - id: "test_runtime.py::test_start_idempotente_e_health"
+      cause: "PREEXISTENTE — 503 timeout no /health da app gerada (CHANGE-008)"
+    - id: "test_runtime.py::test_dois_projetos_portas_diferentes"
+      cause: "PREEXISTENTE — KeyError 'port' (consequência do start falhar; CHANGE-008)"
+  regressions_introduced_by_redesign: []   # nenhuma até este ponto (só artefatos criados)

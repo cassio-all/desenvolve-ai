@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desenvolve-ai/specs/contracts/entity-catalog.schema.json",
+  "title": "Entity Catalog (Domain Model)",
+  "description": "Modelo de domínio produzido pelo agente 06 (Dados) — entidades, atributos e regras coerentes com o seed. Redesign §21 (entity-catalog.schema.json). Artefato real: specs/domain-model.json.",
+  "type": "object",
+  "required": ["entities"],
+  "additionalProperties": true,
+  "properties": {
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "fields"],
+        "additionalProperties": true,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "label": {"type": "string"},
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["name", "type"],
+              "additionalProperties": true,
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "type": {"type": "string", "minLength": 1},
+                "required": {"type": "boolean"}
+              }
+            }
+          },
+          "rules": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

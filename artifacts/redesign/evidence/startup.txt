@@ -1,0 +1,15 @@
+docker compose -f infra/docker-compose.yml up -d postgres redis chroma
+ Network factory_default Creating 
+ Network factory_default Created 
+ Container factory-redis Creating 
+ Container factory-chroma Creating 
+ Container factory-postgres Creating 
+ Container factory-postgres Created 
+ Container factory-chroma Created 
+ Container factory-redis Created 
+ Container factory-chroma Starting 
+ Container factory-redis Starting 
+ Container factory-postgres Starting 
+ Container factory-redis Started 
+ Container factory-chroma Started 
+ Container factory-postgres Started 

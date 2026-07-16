@@ -1,0 +1,137 @@
+{
+  "screens": [
+    {
+      "id": "entrar-e-acesso",
+      "name": "Entrar e acesso",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "buscar-especialidade"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "buscar-especialidade",
+      "name": "Buscar especialidade",
+      "kind": "list",
+      "route": "/buscar-especialidade",
+      "purpose": "Listar e acompanhar os consultas do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listConsultas",
+          "method": "GET",
+          "path": "/v1/consultas"
+        }
+      ],
+      "next_screens": [
+        "escolher-hor-rio"
+      ],
+      "empty_state": "Nenhum consulta ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "escolher-hor-rio",
+      "name": "Escolher horário",
+      "kind": "list",
+      "route": "/escolher-hor-rio",
+      "purpose": "Listar e acompanhar os consultas do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listConsultas",
+          "method": "GET",
+          "path": "/v1/consultas"
+        }
+      ],
+      "next_screens": [
+        "confirmar-consulta"
+      ],
+      "empty_state": "Nenhum consulta ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "confirmar-consulta",
+      "name": "Confirmar consulta",
+      "kind": "detail",
+      "route": "/confirmar-consulta",
+      "purpose": "Revisar e confirmar um consulta.",
+      "primary_actions": [
+        "confirmar",
+        "voltar"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "getConsulta",
+          "method": "GET",
+          "path": "/v1/consultas/{consultaId}"
+        }
+      ],
+      "next_screens": [
+        "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "item não encontrado (404)",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "name": "Menu, botão, voltar e próximo entre telas e páginas com nave",
+      "kind": "generic",
+      "route": "/menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "purpose": "Etapa 'Menu, botão, voltar e próximo entre telas e páginas com nave' do fluxo do usuário.",
+      "primary_actions": [
+        "menu,"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listConsultas",
+          "method": "GET",
+          "path": "/v1/consultas"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "Nenhum consulta ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "entrar-e-acesso",
+        "buscar-especialidade",
+        "escolher-hor-rio",
+        "confirmar-consulta",
+        "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave"
+      ]
+    }
+  ]
+}

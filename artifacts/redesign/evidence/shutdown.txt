@@ -1,0 +1,24 @@
+# shutdown — 2026-07-15T21:47:03Z
+## parar API (uvicorn)
+uvicorn encerrado
+## make down (derruba infra + libera porta)
+docker compose -f infra/docker-compose.yml down --remove-orphans
+ Container factory-chroma Stopping 
+ Container factory-postgres Stopping 
+ Container factory-redis Stopping 
+ Container factory-postgres Stopped 
+ Container factory-postgres Removing 
+ Container factory-postgres Removed 
+ Container factory-redis Stopped 
+ Container factory-redis Removing 
+ Container factory-redis Removed 
+ Container factory-chroma Stopped 
+ Container factory-chroma Removing 
+ Container factory-chroma Removed 
+ Network factory_default Removing 
+ Network factory_default Removed 
+✔  Porta 8000 livre
+## containers factory restantes (esperado: nenhum)
+## porta 8000 após shutdown
+/healthz -> 000 (000=desligado, esperado)
+sem resposta (esperado)

@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "spec": "redesign §9",
+    "status": "scaffold",
+    "note": "Rastreabilidade do contrato da fábrica (template → agente → artefato → consumidor → teste), derivada de registry.py e verificada contra os testes. A cadeia por-app (problema→…→teste) do §9 será enriquecida na Onda 1, quando as specs passarem a ser autoradas pelos agentes.",
+    "generated_from": [
+      "src/factory/orchestration/agents/registry.py",
+      "specs/templates/*.md",
+      "tests/test_pipeline.py"
+    ]
+  },
+  "id_prefixes": {
+    "OBJ-": "Objetivo", "PROBLEM-": "Problema", "CAP-": "Capacidade",
+    "BRQ-": "Requisito de negócio", "BR-": "Regra de negócio", "FR-": "Requisito funcional",
+    "NFR-": "Requisito não funcional", "JRN-": "Jornada", "SCREEN-": "Tela", "INT-": "Interação",
+    "ROUTE-FE-": "Rota frontend", "DATA-REQ-": "Requisito de dados", "DATA-OP-": "Operação de dados",
+    "TEST-": "Cenário de teste", "RISK-": "Risco", "ADR-": "Decisão arquitetural"
+  },
+  "contract_chain": [
+    {
+      "template": "TPL-BUSINESS-CASE",
+      "produced_by": "04-business-analyst",
+      "runtime_artifact_kind": "business-analysis",
+      "materialized_files": ["specs/business-case.md", "artifacts/04-ba-rules.json"],
+      "consumed_by": ["05-solution-architect", "06-data-architect", "03-uiux"],
+      "covering_tests": ["tests/test_pipeline.py::test_pm_persists_generated_specs",
+                          "tests/test_domain_artifacts.py"]
+    },
+    {
+      "template": "TPL-UI-NAVIGATION",
+      "produced_by": "03-uiux",
+      "runtime_artifact_kind": "ux-design",
+      "materialized_files": ["specs/ui-navigation.md", "artifacts/navigation-graph.json",
+                             "artifacts/03-ux-journey.json"],
+      "consumed_by": ["05-solution-architect", "06-data-architect", "07-api-designer",
+                      "08-frontend-dev"],
+      "covering_tests": ["tests/test_app_contract_nav.py", "tests/test_navigation_mode.py",
+                          "tests/test_pipeline.py::test_pipeline_materializes_domain_contract_artifacts"]
+    },
+    {
+      "template": "TPL-DATA-SPEC",
+      "produced_by": "06-data-architect",
+      "runtime_artifact_kind": "data-architecture",
+      "materialized_files": ["specs/domain-model.json", "app/backend/schema.sql",
+                             "app/backend/seed.sql", "app/backend/seed.json"],
+      "consumed_by": ["07-api-designer", "09-backend-dev"],
+      "covering_tests": ["tests/test_synthetic_data.py", "tests/test_domain_artifacts.py"]
+    },
+    {
+      "template": "TPL-API-CONTRACT",
+      "produced_by": "07-api-designer",
+      "runtime_artifact_kind": "api-contract",
+      "materialized_files": ["specs/openapi.json", "app/backend/openapi.json",
+                             "artifacts/app-contract.json"],
+      "consumed_by": ["08-frontend-dev", "09-backend-dev", "10-qa-tester"],
+      "covering_tests": ["tests/test_api_contract.py", "tests/test_app_contract_nav.py",
+                          "tests/smoke/test_primary_journey.py"]
+    }
+  ],
+  "worked_example": {
+    "project": "Portal de Reembolsos (tests/test_pipeline.py::GOOD)",
+    "chain": {
+      "PROBLEM": "colaboradores perdem horas com planilhas manuais (retrabalho no financeiro)",
+      "CAP": "digitalizar solicitação e acompanhamento de reembolsos",
+      "JRN": "acesso → listar → criar → acompanhar",
+      "SCREEN": ["listar", "criar", "detalhe"],
+      "DATA-OP": ["reembolso/colaborador/valores (entidades inferidas)"],
+      "API-OP": ["listReembolsos", "createReembolso", "getReembolso"],
+      "backend_module": "app/backend/main.py (FastAPI gerado)",
+      "frontend_component": "app/frontend/index.html (form ↔ domain-model)",
+      "TEST": ["tests/test_smoke_e2e.py::test_smoke_passes_for_healthy_app",
+               "tests/smoke/test_primary_journey.py::test_primary_journey_delivers_and_persists"]
+    },
+    "evidence": "artifacts/redesign/evidence/openapi-validation.txt, smoke-test.txt"
+  }
+}

@@ -1,0 +1,11 @@
+# security-scan — 2026-07-16T00:21:31.207663+00:00
+
+## §28 segredos hardcoded: OK (0 achado(s))
+
+## §30 placeholders proibidos: OK (0 achado(s))
+
+## SAST (bandit): NOT_AVAILABLE — bandit não instalado (offline/sandbox)
+
+## SCA (pip-audit): NOT_AVAILABLE — pip-audit não instalado (offline/sandbox)
+
+RESULT: PASSED (bloqueantes=0)

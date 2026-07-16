@@ -1,0 +1,591 @@
+openapi: 3.1.0
+info:
+  title: API app
+  version: 1.0.0
+  description: Contrato REST/JSON da app gerada (pública, resource-oriented, problem+json).
+    Servida sob /apps/<id>/api.
+servers:
+- url: /api
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: Health check
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+  /v1/notas:
+    get:
+      operationId: listNotas
+      summary: Lista nota
+      tags:
+      - nota
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+          maximum: 200
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotaList'
+    post:
+      operationId: createNota
+      summary: Cria nota
+      tags:
+      - nota
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotaCreate'
+      responses:
+        '201':
+          description: criado
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nota'
+        '422': &id003
+          description: Unprocessable Content
+          content: &id001
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /v1/notas/{notaId}:
+    parameters:
+    - name: notaId
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      operationId: getNota
+      summary: Obtém nota
+      tags:
+      - nota
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nota'
+        '404': &id002
+          description: Not Found
+          content: *id001
+    patch:
+      operationId: updateNota
+      summary: Atualiza nota
+      tags:
+      - nota
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotaCreate'
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nota'
+        '404': *id002
+        '422': *id003
+    delete:
+      operationId: deleteNota
+      summary: Remove nota
+      tags:
+      - nota
+      responses:
+        '204':
+          description: sem conteúdo
+        '404': *id002
+  /v1/colaboradors:
+    get:
+      operationId: listColaboradors
+      summary: Lista colaborador
+      tags:
+      - colaborador
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+          maximum: 200
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ColaboradorList'
+    post:
+      operationId: createColaborador
+      summary: Cria colaborador
+      tags:
+      - colaborador
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ColaboradorCreate'
+      responses:
+        '201':
+          description: criado
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Colaborador'
+        '422': *id003
+  /v1/colaboradors/{colaboradorId}:
+    parameters:
+    - name: colaboradorId
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      operationId: getColaborador
+      summary: Obtém colaborador
+      tags:
+      - colaborador
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Colaborador'
+        '404': *id002
+    patch:
+      operationId: updateColaborador
+      summary: Atualiza colaborador
+      tags:
+      - colaborador
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ColaboradorCreate'
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Colaborador'
+        '404': *id002
+        '422': *id003
+    delete:
+      operationId: deleteColaborador
+      summary: Remove colaborador
+      tags:
+      - colaborador
+      responses:
+        '204':
+          description: sem conteúdo
+        '404': *id002
+  /v1/valors:
+    get:
+      operationId: listValors
+      summary: Lista valor
+      tags:
+      - valor
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+          maximum: 200
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValorList'
+    post:
+      operationId: createValor
+      summary: Cria valor
+      tags:
+      - valor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValorCreate'
+      responses:
+        '201':
+          description: criado
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Valor'
+        '422': *id003
+  /v1/valors/{valorId}:
+    parameters:
+    - name: valorId
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      operationId: getValor
+      summary: Obtém valor
+      tags:
+      - valor
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Valor'
+        '404': *id002
+    patch:
+      operationId: updateValor
+      summary: Atualiza valor
+      tags:
+      - valor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValorCreate'
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Valor'
+        '404': *id002
+        '422': *id003
+    delete:
+      operationId: deleteValor
+      summary: Remove valor
+      tags:
+      - valor
+      responses:
+        '204':
+          description: sem conteúdo
+        '404': *id002
+  /v1/centros:
+    get:
+      operationId: listCentros
+      summary: Lista centro
+      tags:
+      - centro
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+          maximum: 200
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CentroList'
+    post:
+      operationId: createCentro
+      summary: Cria centro
+      tags:
+      - centro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CentroCreate'
+      responses:
+        '201':
+          description: criado
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Centro'
+        '422': *id003
+  /v1/centros/{centroId}:
+    parameters:
+    - name: centroId
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      operationId: getCentro
+      summary: Obtém centro
+      tags:
+      - centro
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Centro'
+        '404': *id002
+    patch:
+      operationId: updateCentro
+      summary: Atualiza centro
+      tags:
+      - centro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CentroCreate'
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Centro'
+        '404': *id002
+        '422': *id003
+    delete:
+      operationId: deleteCentro
+      summary: Remove centro
+      tags:
+      - centro
+      responses:
+        '204':
+          description: sem conteúdo
+        '404': *id002
+components:
+  schemas:
+    NotaCreate:
+      type: object
+      properties:
+        codigo:
+          type: string
+        nome:
+          type: string
+        status:
+          type: string
+        valor:
+          type: number
+        descricao:
+          type: string
+        origem:
+          type: string
+        projeto_id:
+          type: string
+      required:
+      - nome
+      - valor
+    Nota:
+      allOf:
+      - $ref: '#/components/schemas/NotaCreate'
+      - type: object
+        required:
+        - id
+        properties:
+          id:
+            type: integer
+    NotaList:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Nota'
+        total:
+          type: integer
+    ColaboradorCreate:
+      type: object
+      properties:
+        codigo:
+          type: string
+        nome:
+          type: string
+        status:
+          type: string
+        valor:
+          type: number
+        descricao:
+          type: string
+        origem:
+          type: string
+        projeto_id:
+          type: string
+        email:
+          type: string
+        papel:
+          type: string
+      required:
+      - nome
+      - valor
+      - email
+    Colaborador:
+      allOf:
+      - $ref: '#/components/schemas/ColaboradorCreate'
+      - type: object
+        required:
+        - id
+        properties:
+          id:
+            type: integer
+    ColaboradorList:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Colaborador'
+        total:
+          type: integer
+    ValorCreate:
+      type: object
+      properties:
+        codigo:
+          type: string
+        nome:
+          type: string
+        status:
+          type: string
+        valor:
+          type: number
+        descricao:
+          type: string
+        origem:
+          type: string
+        projeto_id:
+          type: string
+      required:
+      - nome
+      - valor
+    Valor:
+      allOf:
+      - $ref: '#/components/schemas/ValorCreate'
+      - type: object
+        required:
+        - id
+        properties:
+          id:
+            type: integer
+    ValorList:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Valor'
+        total:
+          type: integer
+    CentroCreate:
+      type: object
+      properties:
+        codigo:
+          type: string
+        nome:
+          type: string
+        status:
+          type: string
+        valor:
+          type: number
+        descricao:
+          type: string
+        origem:
+          type: string
+        projeto_id:
+          type: string
+      required:
+      - nome
+      - valor
+    Centro:
+      allOf:
+      - $ref: '#/components/schemas/CentroCreate'
+      - type: object
+        required:
+        - id
+        properties:
+          id:
+            type: integer
+    CentroList:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Centro'
+        total:
+          type: integer
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              reason:
+                type: string

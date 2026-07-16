@@ -30,6 +30,7 @@ chromadb==0.5.23              # Vector DB (RAG)
 # ---- Modelagem / validação ----
 pydantic==2.10.4
 pydantic-settings==2.7.0
+jsonschema==4.23.0            # validação de artefatos por JSON Schema (redesign §21)
 
 # ---- MCP (servidor de memória individual dos agentes) ----
 mcp==1.2.0

@@ -1,0 +1,271 @@
+{
+  "user_journey": [
+    {
+      "step": 1,
+      "screen": "Login e acesso",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 2,
+      "screen": "Escolher, selecionar e preencher formulário",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 3,
+      "screen": "Confirmar e acompanhar status",
+      "interaction": "click/submit"
+    },
+    {
+      "step": 4,
+      "screen": "Menu, botão, voltar e próximo entre telas e páginas com nave",
+      "interaction": "click/submit"
+    }
+  ],
+  "screens": [
+    {
+      "id": "login-e-acesso",
+      "name": "Login e acesso",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "escolher-selecionar-e-preencher-formul-rio"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "escolher-selecionar-e-preencher-formul-rio",
+      "name": "Escolher, selecionar e preencher formulário",
+      "kind": "create",
+      "route": "/escolher-selecionar-e-preencher-formul-rio",
+      "purpose": "Registrar um novo nota com os dados necessários.",
+      "primary_actions": [
+        "escolher,",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-nota",
+          "entity": "nota",
+          "fields": [
+            {
+              "name": "valor",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false
+            },
+            {
+              "name": "data",
+              "type": "date",
+              "required": true
+            },
+            {
+              "name": "solicitante",
+              "type": "text",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createNota",
+          "method": "POST",
+          "path": "/v1/notas"
+        }
+      ],
+      "next_screens": [
+        "confirmar-e-acompanhar-status"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "confirmar-e-acompanhar-status",
+      "name": "Confirmar e acompanhar status",
+      "kind": "detail",
+      "route": "/confirmar-e-acompanhar-status",
+      "purpose": "Revisar e confirmar um nota.",
+      "primary_actions": [
+        "confirmar",
+        "voltar"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "getNota",
+          "method": "GET",
+          "path": "/v1/notas/{notaId}"
+        }
+      ],
+      "next_screens": [
+        "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "item não encontrado (404)",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "name": "Menu, botão, voltar e próximo entre telas e páginas com nave",
+      "kind": "generic",
+      "route": "/menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+      "purpose": "Etapa 'Menu, botão, voltar e próximo entre telas e páginas com nave' do fluxo do usuário.",
+      "primary_actions": [
+        "menu,"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listNotas",
+          "method": "GET",
+          "path": "/v1/notas"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "Nenhum nota ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "login-e-acesso",
+        "escolher-selecionar-e-preencher-formul-rio",
+        "confirmar-e-acompanhar-status",
+        "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave"
+      ]
+    },
+    {
+      "alternates": [
+        [
+          "escolher-selecionar-e-preencher-formul-rio",
+          "erro-validacao"
+        ]
+      ]
+    }
+  ],
+  "navigation_mode": "user_provided",
+  "navigation_source": "user_provided",
+  "navigation_graph": {
+    "navigation_mode": "user_provided",
+    "entry": "login-e-acesso",
+    "screens": [
+      {
+        "id": "login-e-acesso",
+        "title": "Login e acesso",
+        "kind": "auth",
+        "purpose": "Autenticar o usuário para acessar o sistema."
+      },
+      {
+        "id": "escolher-selecionar-e-preencher-formul-rio",
+        "title": "Escolher, selecionar e preencher formulário",
+        "kind": "create",
+        "purpose": "Registrar um novo nota com os dados necessários."
+      },
+      {
+        "id": "confirmar-e-acompanhar-status",
+        "title": "Confirmar e acompanhar status",
+        "kind": "detail",
+        "purpose": "Revisar e confirmar um nota."
+      },
+      {
+        "id": "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+        "title": "Menu, botão, voltar e próximo entre telas e páginas com nave",
+        "kind": "generic",
+        "purpose": "Etapa 'Menu, botão, voltar e próximo entre telas e páginas com nave' do fluxo do usuário."
+      }
+    ],
+    "transitions": [
+      {
+        "from": "login-e-acesso",
+        "to": "escolher-selecionar-e-preencher-formul-rio",
+        "trigger": "avançar"
+      },
+      {
+        "from": "escolher-selecionar-e-preencher-formul-rio",
+        "to": "confirmar-e-acompanhar-status",
+        "trigger": "avançar"
+      },
+      {
+        "from": "confirmar-e-acompanhar-status",
+        "to": "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave",
+        "trigger": "avançar"
+      },
+      {
+        "from": "escolher-selecionar-e-preencher-formul-rio",
+        "to": "escolher-selecionar-e-preencher-formul-rio",
+        "trigger": "erro de validação"
+      }
+    ],
+    "happy_path": [
+      "login-e-acesso",
+      "escolher-selecionar-e-preencher-formul-rio",
+      "confirmar-e-acompanhar-status",
+      "menu-bot-o-voltar-e-pr-ximo-entre-telas-e-p-ginas-com-nave"
+    ]
+  },
+  "interaction_map": {
+    "Login e acesso": [
+      "entrar"
+    ],
+    "Escolher, selecionar e preencher formulário": [
+      "escolher,",
+      "salvar"
+    ],
+    "Confirmar e acompanhar status": [
+      "confirmar",
+      "voltar"
+    ],
+    "Menu, botão, voltar e próximo entre telas e páginas com nave": [
+      "menu,"
+    ]
+  },
+  "ui_sketches_ref": [
+    "input/home.png"
+  ],
+  "usability_principles": [
+    "feedback imediato",
+    "prevenção de erro",
+    "consistência"
+  ],
+  "design_system_refs": {
+    "premium_effects": "magicuidesign/magicui",
+    "landing_base": [
+      "leoMirandaa/shadcn-landing-page",
+      "launch-ui/launch-ui"
+    ],
+    "blocks": "PageAI-Pro/page-ui",
+    "product_reference": "dubinc/dub",
+    "platform_architecture": "vercel/platforms",
+    "engineering_base": [
+      "ixartz/Next-JS-Landing-Page-Starter-Template",
+      "steven-tey/precedent",
+      "shadcn-ui/taxonomy"
+    ]
+  },
+  "analysis": "[simulado:claude-opus-4-8] Análise concluída. Foco: Mapeie a jornada do usuário e as interações de interface a partir da especificação de navegação do usuário: Recomendações registradas conforme políticas e melhores práticas.",
+  "model_used": "claude-opus-4-8",
+  "route_status": "ok"
+}

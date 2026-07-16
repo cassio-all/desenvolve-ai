@@ -1,0 +1,322 @@
+openapi: 3.1.0
+info:
+  title: API app
+  version: 1.0.0
+  description: Contrato REST/JSON da app gerada (pública, resource-oriented, problem+json).
+    Servida sob /apps/<id>/api.
+servers:
+- url: /api
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: Health check
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+  /v1/nomes:
+    get:
+      operationId: listNomes
+      summary: Lista nome
+      tags:
+      - nome
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+          maximum: 200
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NomeList'
+    post:
+      operationId: createNome
+      summary: Cria nome
+      tags:
+      - nome
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NomeCreate'
+      responses:
+        '201':
+          description: criado
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nome'
+        '422': &id003
+          description: Unprocessable Content
+          content: &id001
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /v1/nomes/{nomeId}:
+    parameters:
+    - name: nomeId
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      operationId: getNome
+      summary: Obtém nome
+      tags:
+      - nome
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nome'
+        '404': &id002
+          description: Not Found
+          content: *id001
+    patch:
+      operationId: updateNome
+      summary: Atualiza nome
+      tags:
+      - nome
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NomeCreate'
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nome'
+        '404': *id002
+        '422': *id003
+    delete:
+      operationId: deleteNome
+      summary: Remove nome
+      tags:
+      - nome
+      responses:
+        '204':
+          description: sem conteúdo
+        '404': *id002
+  /v1/status:
+    get:
+      operationId: listStatus
+      summary: Lista statu
+      tags:
+      - statu
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+          maximum: 200
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatuList'
+    post:
+      operationId: createStatu
+      summary: Cria statu
+      tags:
+      - statu
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatuCreate'
+      responses:
+        '201':
+          description: criado
+          headers:
+            Location:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Statu'
+        '422': *id003
+  /v1/status/{statuId}:
+    parameters:
+    - name: statuId
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      operationId: getStatu
+      summary: Obtém statu
+      tags:
+      - statu
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Statu'
+        '404': *id002
+    patch:
+      operationId: updateStatu
+      summary: Atualiza statu
+      tags:
+      - statu
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatuCreate'
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Statu'
+        '404': *id002
+        '422': *id003
+    delete:
+      operationId: deleteStatu
+      summary: Remove statu
+      tags:
+      - statu
+      responses:
+        '204':
+          description: sem conteúdo
+        '404': *id002
+components:
+  schemas:
+    NomeCreate:
+      type: object
+      properties:
+        codigo:
+          type: string
+        nome:
+          type: string
+        status:
+          type: string
+        valor:
+          type: number
+        descricao:
+          type: string
+        origem:
+          type: string
+        projeto_id:
+          type: string
+      required:
+      - nome
+      - valor
+    Nome:
+      allOf:
+      - $ref: '#/components/schemas/NomeCreate'
+      - type: object
+        required:
+        - id
+        properties:
+          id:
+            type: integer
+    NomeList:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Nome'
+        total:
+          type: integer
+    StatuCreate:
+      type: object
+      properties:
+        codigo:
+          type: string
+        nome:
+          type: string
+        status:
+          type: string
+        valor:
+          type: number
+        descricao:
+          type: string
+        origem:
+          type: string
+        projeto_id:
+          type: string
+      required:
+      - nome
+      - valor
+    Statu:
+      allOf:
+      - $ref: '#/components/schemas/StatuCreate'
+      - type: object
+        required:
+        - id
+        properties:
+          id:
+            type: integer
+    StatuList:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Statu'
+        total:
+          type: integer
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              reason:
+                type: string
