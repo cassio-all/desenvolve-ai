@@ -104,28 +104,211 @@ function animateNumber(el, to, decimals = 0) {
   requestAnimationFrame(step);
 }
 
-// ---- Tabs ----
-$$(".tab").forEach((btn) => {
-  btn.onclick = () => {
-    $$(".tab").forEach((b) => b.classList.remove("active"));
-    $$(".panel").forEach((p) => p.classList.remove("active"));
-    btn.classList.add("active");
-    $("#" + btn.dataset.tab).classList.add("active");
-    history.replaceState(null, "", "#" + btn.dataset.tab);
-    refreshActive();
-  };
+// ============================================================================
+// Router por perfil: Usuário (#/app/*) e Administrador (#/admin/*).
+// Cada rota mapeia para um painel existente (#submit/#track/#consume/#monitoring/#admin/
+// #users/#help/#config). RBAC já é enforçado no backend; aqui há guard de navegação.
+// ============================================================================
+const ROUTES = {
+  "app/projects":   { panel: "track",      admin: false, ctx: "projects" },
+  "app/submit":     { panel: "submit",     admin: false, ctx: "submit" },
+  "app/track":      { panel: "track",      admin: false, ctx: "projects" },
+  "app/consume":    { panel: "consume",    admin: false, ctx: "consume" },
+  "app/inbox":      { panel: "track",      admin: false, ctx: "projects", filter: "pending" },
+  "app/help":       { panel: "help",       admin: false, ctx: null },
+  "admin/ops":      { panel: "track",      admin: true,  ctx: "projects", filter: "pending" },
+  "admin/projects": { panel: "track",      admin: true,  ctx: "projects" },
+  "admin/quality":  { panel: "track",      admin: true,  ctx: "projects" },
+  "admin/finops":   { panel: "monitoring", admin: true,  ctx: "finops" },
+  "admin/showcase": { panel: "consume",    admin: true,  ctx: "consume", curate: true },
+  "admin/rag":      { panel: "admin",      admin: true,  ctx: "rag" },
+  "admin/audit":    { panel: "track",      admin: true,  ctx: "projects" },
+  "admin/users":    { panel: "users",      admin: true,  ctx: null },
+  "admin/config":   { panel: "config",     admin: true,  ctx: null },
+};
+const DEFAULT_ROUTE = () => (_isAdmin ? "admin/ops" : "app/projects");
+// Deep-links antigos → rotas novas.
+const LEGACY = { submit: "app/submit", track: "app/track", consume: "app/consume",
+  monitoring: "admin/finops", finops: "admin/finops", admin: "admin/rag", users: "admin/users" };
+
+const USER_MENU = [
+  { route: "app/projects", ico: "🏠", label: "Início / Meus projetos" },
+  { route: "app/submit",   ico: "✚", label: "Nova submissão" },
+  { route: "app/track",    ico: "📊", label: "Acompanhamento" },
+  { route: "app/consume",  ico: "📦", label: "Consumo" },
+  { route: "app/inbox",    ico: "🔔", label: "Pendências", badge: true },
+  { route: "app/help",     ico: "❔", label: "Como funciona" },
+];
+const ADMIN_MENU = [
+  { group: "Operação" },
+  { route: "admin/ops",      ico: "🧭", label: "Painel operacional", badge: true },
+  { route: "admin/projects", ico: "🗂", label: "Projetos (todos)" },
+  { route: "admin/quality",  ico: "✅", label: "Qualidade & Go-Live" },
+  { group: "Plataforma" },
+  { route: "admin/finops",   ico: "📈", label: "Monitoramento & FinOps" },
+  { route: "admin/showcase", ico: "🖼", label: "Consumo / Vitrine" },
+  { route: "admin/rag",      ico: "🧠", label: "Bases RAG" },
+  { route: "admin/audit",    ico: "📜", label: "Auditoria & Governança" },
+  { group: "Gestão" },
+  { route: "admin/users",    ico: "👥", label: "Usuários" },
+  { route: "admin/config",   ico: "⚙️", label: "Configuração", disabled: true },
+];
+
+let _route = null;         // rota ativa (ex.: "app/track")
+let _routeFilter = null;    // filtro da rota (ex.: "pending")
+
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, "");
+  if (!h) return null;
+  if (LEGACY[h]) return LEGACY[h];                // #track etc.
+  const key = h.split("/").slice(0, 2).join("/"); // #/app/track/:id → app/track
+  return ROUTES[key] ? key : null;
+}
+
+// Aplica a rota atual: guard de perfil, mostra o painel, atualiza sidebar/abas, carrega dados.
+function applyRoute() {
+  if (!_authed) return;
+  let route = parseHash() || DEFAULT_ROUTE();
+  let cfg = ROUTES[route];
+  // Guard: rota admin para não-admin → volta para a home do usuário com aviso.
+  if (cfg.admin && !_isAdmin) {
+    route = DEFAULT_ROUTE();
+    cfg = ROUTES[route];
+    _guardMsg = "Área restrita a administradores.";
+  }
+  _route = route;
+  _routeFilter = cfg.filter || null;
+  // Normaliza a URL para a rota canônica (deep-link antigo/guard/vazio → #/perfil/area).
+  const wanted = "#/" + route;
+  if (location.hash !== wanted) history.replaceState(null, "", wanted);
+  $$(".panel").forEach((p) => p.classList.toggle("active", p.id === cfg.panel));
+  document.body.classList.toggle("curate-on", !!cfg.curate);
+  renderSidebar();
+  renderCtxTabs();
+  closeDrawer();
+  refreshActive();
+  if (_guardMsg) { _toast(_guardMsg); _guardMsg = ""; }
+}
+let _guardMsg = "";
+
+let _toastTimer = null;
+function _toast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast";
+    document.body.appendChild(el); }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function navigate(route) {
+  const hash = "#/" + route;
+  if (location.hash === hash) applyRoute();
+  else location.hash = hash;   // dispara hashchange → applyRoute
+}
+
+function currentMenu() { return _isAdmin ? ADMIN_MENU : USER_MENU; }
+
+function renderSidebar() {
+  $("#sideNav").innerHTML = currentMenu().map((it) => {
+    if (it.group) return `<div class="nav-group">${_esc(it.group)}</div>`;
+    const active = it.route === _route ? " active" : "";
+    const badge = it.badge
+      ? `<span class="nav-badge" data-badge="${it.route}">0</span>` : "";
+    return `<button class="nav-item${active}" data-route="${it.route}"${it.disabled ? " disabled" : ""}>`
+      + `<span class="nav-ico">${it.ico}</span><span class="nav-label">${_esc(it.label)}</span>${badge}</button>`;
+  }).join("");
+  updatePendingBadge();
+}
+
+// Abas/opções contextuais da barra superior conforme a área ativa e o perfil.
+function renderCtxTabs() {
+  const cfg = ROUTES[_route] || {};
+  const parts = [];
+  if (!_isAdmin) parts.push(`<button class="ctx-tab ctx-action" data-nav="app/submit">✚ Nova submissão</button>`);
+  if (cfg.ctx === "finops") {
+    parts.push(`<span class="ctx-sep"></span>`);
+    parts.push(`<button class="ctx-tab" data-fin="global">Global</button>`);
+    parts.push(`<button class="ctx-tab" data-fin="project">Por projeto</button>`);
+  } else if (cfg.ctx === "rag") {
+    parts.push(`<span class="ctx-sep"></span>`);
+    parts.push(`<button class="ctx-tab" data-rag="collection">Coleção</button>`);
+    parts.push(`<button class="ctx-tab" data-rag="search">Busca</button>`);
+    parts.push(`<button class="ctx-tab" data-rag="ingest">Ingest</button>`);
+  } else if (cfg.ctx === "projects") {
+    const projTabs = _isAdmin
+      ? [["pipeline", "Pipeline"], ["cost", "Custo"], ["audit", "Auditoria"], ["decisions", "Intervenção"]]
+      : [["overview", "Visão geral"], ["pipeline", "Pipeline"], ["artifacts", "Artefatos"], ["decisions", "Decisões"]];
+    parts.push(`<span class="ctx-sep"></span>`);
+    parts.push(projTabs.map(([id, l]) => `<button class="ctx-tab" data-proj="${id}">${l}</button>`).join(""));
+  }
+  $("#ctxTabs").innerHTML = parts.join("");
+}
+
+// Badge de pendências: nº de projetos em blocked/needs_input/awaiting_decision.
+async function updatePendingBadge() {
+  try {
+    const projects = await api("/api/projects");
+    const pend = (projects || []).filter((p) => {
+      const s = (p.status || "").toLowerCase();
+      return s === "blocked" || s === "needs_input" || s === "awaiting_decision";
+    }).length;
+    $$("[data-badge]").forEach((b) => {
+      b.textContent = pend;
+      b.classList.toggle("on", pend > 0);
+    });
+  } catch { /* silencioso */ }
+}
+
+// Rola até a seção do detalhe do projeto cujo título casa com a palavra-chave (best-effort).
+function _scrollToSection(kind) {
+  const map = { pipeline: ["pipeline", "estágio", "agente"], overview: ["visão", "scorecard", "avaliação", "intake"],
+    artifacts: ["artefato", "entregá", "código", "documenta"], decisions: ["decis", "complement", "ação"],
+    cost: ["custo", "consumo", "finops", "token"], audit: ["auditoria", "trilha", "evento"] };
+  const keys = map[kind] || [kind];
+  const detail = $("#projectDetail");
+  if (!detail) return;
+  const els = [...detail.querySelectorAll("h2,h3,h4,.section-title,summary,b")];
+  const hit = els.find((el) => keys.some((k) => (el.textContent || "").toLowerCase().includes(k)));
+  (hit || detail).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Delegação de cliques do shell (sidebar, abas contextuais, drawer).
+document.addEventListener("click", (e) => {
+  const item = e.target.closest("[data-route]");
+  if (item && !item.disabled) { navigate(item.dataset.route); return; }
+  const nav = e.target.closest("[data-nav]");
+  if (nav) { navigate(nav.dataset.nav); return; }
+  const fin = e.target.closest("[data-fin]");
+  if (fin) {
+    const sel = $("#monScope"); if (sel) { sel.value = fin.dataset.fin === "project" ? "project" : "global";
+      sel.dispatchEvent(new Event("change")); }
+    $$("[data-fin]").forEach((b) => b.classList.toggle("active", b === fin));
+    return;
+  }
+  const rag = e.target.closest("[data-rag]");
+  if (rag) {
+    if (rag.dataset.rag === "search") $("#admSearch")?.focus();
+    else if (rag.dataset.rag === "ingest") $("#admFile")?.click();
+    else $("#admCollection")?.focus();
+    $$("[data-rag]").forEach((b) => b.classList.toggle("active", b === rag));
+    return;
+  }
+  const proj = e.target.closest("[data-proj]");
+  if (proj) { _scrollToSection(proj.dataset.proj);
+    $$("[data-proj]").forEach((b) => b.classList.toggle("active", b === proj)); return; }
 });
 
-// Deep-link: abre a aba indicada em location.hash (#track, #consume, #monitoring, #admin).
-// `#finops` é mantido como alias legado → Monitoramento.
-function applyHashTab() {
-  let want = location.hash.slice(1);
-  if (want === "finops") want = "monitoring";
-  if (!["submit", "track", "consume", "monitoring", "admin", "users"].includes(want)) return;
-  if (want === "users" && !_isAdmin) want = "submit";  // aba restrita a admin
-  $$(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === want));
-  $$(".panel").forEach((p) => p.classList.toggle("active", p.id === want));
-}
+// Drawer (mobile)
+function openDrawer() { document.body.classList.add("nav-open"); }
+function closeDrawer() { document.body.classList.remove("nav-open"); }
+$("#navToggle").addEventListener("click", () =>
+  document.body.classList.toggle("nav-open"));
+$("#sidebarBackdrop").addEventListener("click", closeDrawer);
+
+// Compat: applyHashTab (chamado no boot/auth) redireciona para o router novo.
+function applyHashTab() { applyRoute(); }
 
 // ---- Dropzones (drag & drop + seleção) ----
 const filesByCat = { business_case_files: [], interface_files: [], constraint_files: [] };
@@ -193,7 +376,13 @@ $("#submitForm").addEventListener("submit", async (e) => {
     btn.disabled = false; btn.style.opacity = "1";
   }
 });
-function switchTab(name) { $(`.tab[data-tab="${name}"]`).click(); }
+// Compat: nomes antigos de aba → rotas do perfil ativo.
+function switchTab(name) {
+  if (name === "track") return navigate(_isAdmin ? "admin/projects" : "app/track");
+  const map = { submit: "app/submit", consume: "app/consume", monitoring: "admin/finops",
+    admin: "admin/rag", users: "admin/users" };
+  navigate(map[name] || (_isAdmin ? "admin/ops" : "app/projects"));
+}
 
 // ---- Medidor de tokens (agregado da fábrica) ----
 async function refreshTokenMeter(projects) {
@@ -764,16 +953,8 @@ async function loadDeliverables() {
   await loadCatalogAdmin();
 }
 
-// Modo admin: liga/desliga a zona de gerenciamento (estado efêmero; dados vêm do backend).
-const _catToggle = $("#catalogAdminToggle");
-if (_catToggle) {
-  _catToggle.addEventListener("change", () => {
-    const panel = $("#catalogAdmin");
-    panel.hidden = !_catToggle.checked;
-    if (_catToggle.checked) loadCatalogAdmin();
-    else panel.innerHTML = "";
-  });
-}
+// A curadoria da vitrine agora é controlada pela ROTA admin/showcase (perfil admin),
+// via body.curate-on em refreshActive() — sem toggle solto na aba Consumo.
 
 // ---- Monitoramento (observabilidade de agentes) ----
 const numBR = (n) => (n || 0).toLocaleString("pt-BR");
@@ -1078,8 +1259,14 @@ function refreshActive() {
   const t = activeTab();
   if (t === "track") return loadProjects();
   refreshTokenMeter();
-  // Só a vitrine no tick periódico — não re-renderiza a zona admin (não perde edições de ordem).
-  if (t === "consume") return loadShowcase();
+  // Vitrine: curadoria só quando o perfil admin está na rota admin/showcase (body.curate-on).
+  if (t === "consume") {
+    const curate = document.body.classList.contains("curate-on") && _isAdmin;
+    const adm = $("#catalogAdmin");
+    if (adm) adm.hidden = !curate;
+    const p = loadShowcase();
+    return curate ? p.then(() => loadCatalogAdmin()) : p;
+  }
   if (t === "monitoring") return loadMonitoring();
   if (t === "admin") return loadAdmin();
   if (t === "users") return loadUsers();
@@ -1132,8 +1319,7 @@ $("#tabRegister").onclick = () => showAuthTab("register");
 
 async function afterAuthSuccess(user) {
   setAuthed(user);
-  applyHashTab();
-  await refreshActive();
+  navigate(DEFAULT_ROUTE());   // vai para a home do perfil (usuário ou admin)
 }
 
 $("#loginForm").addEventListener("submit", async (e) => {
@@ -1275,11 +1461,6 @@ $("#userCreateForm").addEventListener("submit", async (e) => {
 });
 
 // Boot: descobre a sessão e só então decide entre portal e tela de login.
-bootstrap().then(() => {
-  if (_authed) { applyHashTab(); refreshActive(); }
-});
-window.addEventListener("hashchange", () => {
-  if (!_authed) return;
-  applyHashTab();
-  refreshActive();
-});
+// Se autenticado, o router aplica a rota (respeitando deep-link) ou a home do perfil.
+bootstrap().then(() => { if (_authed) applyRoute(); });
+window.addEventListener("hashchange", () => { if (_authed) applyRoute(); });

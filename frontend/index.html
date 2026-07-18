@@ -18,26 +18,33 @@
 
   <!-- Barra superior -->
   <header class="topbar blur-fade">
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu"
+      title="Menu">☰</button>
     <a class="brand" href="#">
       <span class="logo">⬡</span>
       <span class="brand-text">Desenvolve <b class="gradient-text">A.I.</b></span>
     </a>
 
-    <!-- Medidor de consumo de tokens — discreto, canto superior direito -->
-    <div class="token-meter" id="tokenMeter" title="Consumo de tokens desta demonstração">
-      <span class="tm-dot" id="tmDot"></span>
-      <span class="tm-value"><span id="tmTokens">0</span> <small>tokens</small></span>
-      <span class="tm-sep">·</span>
-      <span class="tm-cost">$<span id="tmCost">0.00</span></span>
-    </div>
+    <!-- Abas/opções contextuais da área ativa (preenchidas por app.js) -->
+    <nav class="ctx-tabs" id="ctxTabs" aria-label="Ações da área"></nav>
 
-    <!-- Identidade do usuário logado (visível só quando autenticado) -->
-    <div class="user-slot" id="userSlot" hidden>
-      <span class="user-info">
-        <span class="user-name" id="userName"></span>
-        <span class="user-role" id="userRole"></span>
-      </span>
-      <button type="button" class="link-btn" id="logoutBtn" title="Encerrar sessão">Sair</button>
+    <div class="topbar-right">
+      <!-- Medidor de consumo de tokens — discreto -->
+      <div class="token-meter" id="tokenMeter" title="Consumo de tokens desta demonstração">
+        <span class="tm-dot" id="tmDot"></span>
+        <span class="tm-value"><span id="tmTokens">0</span> <small>tokens</small></span>
+        <span class="tm-sep">·</span>
+        <span class="tm-cost">$<span id="tmCost">0.00</span></span>
+      </div>
+
+      <!-- Identidade do usuário logado (visível só quando autenticado) -->
+      <div class="user-slot" id="userSlot" hidden>
+        <span class="user-info">
+          <span class="user-name" id="userName"></span>
+          <span class="user-role" id="userRole"></span>
+        </span>
+        <button type="button" class="link-btn" id="logoutBtn" title="Encerrar sessão">Sair</button>
+      </div>
     </div>
   </header>
 
@@ -98,16 +105,14 @@
     </div>
   </section>
 
-  <nav class="tabs blur-fade" style="--d:.05s">
-    <button class="tab active" data-tab="submit">Submissão</button>
-    <button class="tab" data-tab="track">Acompanhamento</button>
-    <button class="tab" data-tab="consume">Consumo</button>
-    <button class="tab" data-tab="monitoring">Monitoramento</button>
-    <button class="tab" data-tab="admin">Administração</button>
-    <button class="tab tab-admin-only" data-tab="users">Usuários</button>
-  </nav>
+  <!-- ===================== SHELL (sidebar + conteúdo) ===================== -->
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <nav class="side-nav" id="sideNav"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-  <main>
+    <main class="content">
     <!-- ===================== SUBMISSÃO ===================== -->
     <section id="submit" class="panel active">
       <div class="hero blur-fade" style="--d:.08s">
@@ -205,17 +210,11 @@
       <p class="section-sub">Vitrine das aplicações publicadas: abra a app (runtime sob demanda),
         baixe o ZIP do código e leia a documentação.</p>
 
-      <!-- Zona A: Vitrine (sempre visível ao visitante) -->
+      <!-- Zona A: Vitrine (aplicações publicadas) -->
       <div id="catalogShowcase" class="cards"></div>
 
-      <!-- Zona B: Administrar vitrine (curadoria persistida no backend) -->
-      <div class="catalog-adminbar">
-        <label class="mon-toggle">
-          <input type="checkbox" id="catalogAdminToggle" />
-          <span>Modo admin — <b>gerenciar vitrine</b></span>
-        </label>
-        <span class="catalog-adminbar-hint">Ligue/desligue visibilidade, destaque e ordem.</span>
-      </div>
+      <!-- Zona B: Curadoria da vitrine — mostrada só no perfil admin (rota admin/showcase),
+           controlada pelo router; sem toggle solto. -->
       <div id="catalogAdmin" class="catalog-admin" hidden></div>
     </section>
 
@@ -323,7 +322,35 @@
 
       <div id="usersTable" class="mon-table-wrap"></div>
     </section>
-  </main>
+
+    <!-- ===================== AJUDA / COMO FUNCIONA (usuário) ===================== -->
+    <section id="help" class="panel">
+      <h2 class="section-title">Como funciona</h2>
+      <p class="section-sub">Da ideia ao software publicado, em três passos.</p>
+      <div class="help-steps">
+        <div class="help-step"><b>1. Submeta</b><p>Envie seu business case (texto/arquivos),
+          exemplos de interface e restrições em <b>Nova submissão</b>.</p></div>
+        <div class="help-step"><b>2. Acompanhe</b><p>O Intake avalia relevância e jornada; se
+          aprovado, os 12 agentes constroem a solução. Veja o pipeline, os scorecards e decida
+          quando precisar (<b>Pendências</b>).</p></div>
+        <div class="help-step"><b>3. Consuma</b><p>Ao concluir, abra a aplicação publicada, baixe
+          o código-fonte (ZIP) e leia a documentação em <b>Consumo</b>.</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONFIGURAÇÃO (admin — stub) ===================== -->
+    <section id="config" class="panel">
+      <h2 class="section-title">Configuração</h2>
+      <p class="section-sub">Orçamento, roteamento/fallback de modelos e limites da fábrica.</p>
+      <div class="config-stub">
+        <p>⚙️ Esta área depende de endpoints de configuração ainda não expostos pela API
+          (orçamento FinOps, política de roteamento/fallback, limites de concorrência).</p>
+        <p class="section-sub"><b>TODO (backend):</b> expor <code>GET/PUT /api/admin/config</code>
+          para editar aqui; hoje os valores vêm de <code>.env</code>/<code>config.py</code>.</p>
+      </div>
+    </section>
+    </main>
+  </div>
 
   <footer class="footer">Desenvolve A.I. · Verumnex LTDA · modo <span id="modeTag">…</span></footer>
 
