@@ -33,6 +33,7 @@ def create_project(submission: dict[str, Any]) -> str:
         "name": submission.get("name") or "Avaliando business case…",
         "status": "submitted",
         "submitted_by": submission.get("submitted_by", "anon"),
+        "owner_id": submission.get("owner_id"),
         "business_case": submission.get("business_case", ""),
         "constraints": submission.get("constraints", {}),
     })

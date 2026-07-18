@@ -19,7 +19,10 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 INIT_SQL = REPO / "infra" / "postgres" / "init.sql"
-EXPECTED_TABLES = {"projects", "artifacts", "agent_memory", "audit_log", "token_usage"}
+EXPECTED_TABLES = {
+    "projects", "artifacts", "agent_memory", "audit_log", "token_usage",
+    "users", "sessions",   # identidade/autenticação do portal (ADR-004)
+}
 
 
 def _dsn() -> str:

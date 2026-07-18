@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import httpx
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, Response
@@ -21,7 +21,8 @@ from fastapi.staticfiles import StaticFiles
 
 from fastapi.responses import JSONResponse
 
-from factory.api.deps import SESSION_COOKIE
+from factory.api.auth import router as auth_router
+from factory.api.deps import require_api_key
 from factory.api.routes import router
 from factory.config import get_settings
 from factory.memory.agent_memory import close_memory
@@ -42,6 +43,11 @@ async def lifespan(app: FastAPI):
     cada escrita usa sua própria conexão com autocommit. A infra docker é derrubada por
     fora (make down / make down-all / trap do make run), não pela API."""
     log.info("api_startup", offline=settings.factory_offline)
+    try:
+        from factory.api.auth import seed_bootstrap_admin
+        seed_bootstrap_admin()
+    except Exception as exc:  # noqa: BLE001 — seed nunca derruba o boot
+        log.warning("bootstrap_admin_error", reason=repr(exc))
     yield
     log.info("api_shutdown")
     try:
@@ -62,19 +68,22 @@ app.add_middleware(
 
 # ---- Throttling (Taxa de Limitação) ----
 try:
-    from slowapi import Limiter, _rate_limit_exceeded_handler
+    from slowapi import _rate_limit_exceeded_handler
     from slowapi.errors import RateLimitExceeded
     from slowapi.middleware import SlowAPIMiddleware
-    from slowapi.util import get_remote_address
 
-    limiter = Limiter(key_func=get_remote_address, default_limits=[settings.factory_rate_limit])
+    from factory.api.ratelimit import limiter
+
     app.state.limiter = limiter
     app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
     app.add_middleware(SlowAPIMiddleware)
 except Exception as exc:  # noqa: BLE001
     log.warning("rate_limit_disabled", reason=repr(exc))
 
-# ---- Rotas da API (protegidas por API key) ----
+# ---- Rotas de identidade (públicas: registro/login) ----
+app.include_router(auth_router)
+
+# ---- Rotas da API (protegidas por sessão/API key) ----
 app.include_router(router)
 
 
@@ -99,24 +108,40 @@ async def healthz() -> dict:
 
 
 @app.get("/api/bootstrap")
-async def bootstrap() -> JSONResponse:
-    """Inicia a sessão do portal (demonstração): entrega um cookie com a chave da fábrica.
+async def bootstrap(request: Request) -> JSONResponse:
+    """Informa o estado do portal ao carregar (ADR-004).
 
-    As chaves de modelo (Anthropic/OpenAI) permanecem no servidor; a chave do gateway é
-    entregue via cookie httpOnly para que **nenhuma chave apareça na interface**. Em
-    produção, este endpoint seria substituído por login corporativo (EntraID).
+    NÃO entrega mais credencial: a identidade agora vem do login (cookie de sessão por
+    usuário). Este endpoint é público e só informa modo/offline e se há sessão ativa, para
+    o front decidir entre mostrar o portal ou a tela de login. As chaves de modelo
+    permanecem no servidor e nunca aparecem na interface.
     """
-    resp = JSONResponse({"ok": True, "mode": "demo",
-                         "offline": settings.factory_offline})
-    resp.set_cookie(SESSION_COOKIE, settings.factory_api_key,
-                    httponly=True, samesite="lax", max_age=86400)
-    return resp
+    from factory.api.deps import SESSION_COOKIE, current_user
+
+    principal = await current_user(
+        x_api_key=request.headers.get("x-api-key"),
+        factory_session=request.cookies.get(SESSION_COOKIE),
+    )
+    authed = principal is not None and principal.user is not None
+    return JSONResponse({
+        "ok": True,
+        "mode": "demo",
+        "offline": settings.factory_offline,
+        "authenticated": authed,
+        "user": {
+            "email": principal.user["email"],
+            "display_name": principal.user.get("display_name", ""),
+            "role": principal.role,
+        } if authed else None,
+    })
 
 
 # ---- Portal de Consumo: serve as aplicações geradas ----
-# Cabeçalhos hop-by-hop que não devem ser repassados no proxy.
+# Cabeçalhos hop-by-hop que não devem ser repassados no proxy. `cookie` é incluído de
+# propósito (ADR-004): a sessão do PORTAL não pode vazar para o backend da app gerada.
 _HOP_BY_HOP = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization",
-               "te", "trailers", "transfer-encoding", "upgrade", "host", "content-length"}
+               "te", "trailers", "transfer-encoding", "upgrade", "host", "content-length",
+               "cookie"}
 
 
 # Referências fortes das tarefas de aquecimento em voo (evita que o GC as recolha
@@ -138,7 +163,8 @@ async def _warm_app_runtime(project_id: str) -> None:
         log.warning("serve_app_warm_error", project_id=project_id, reason=repr(exc))
 
 
-@app.get("/apps/{project_id}/", response_class=HTMLResponse)
+@app.get("/apps/{project_id}/", response_class=HTMLResponse,
+         dependencies=[Depends(require_api_key)])
 async def serve_app(project_id: str) -> HTMLResponse:
     index = workspace(project_id) / "app" / "frontend" / "index.html"
     if not index.exists():
@@ -154,7 +180,8 @@ async def serve_app(project_id: str) -> HTMLResponse:
 # Proxy da API da app: /apps/<id>/api/<path> -> backend da app em 127.0.0.1:<porta>.
 # Registrado ANTES de serve_app_asset para não ser capturado pela rota de assets.
 @app.api_route("/apps/{project_id}/api/{path:path}",
-               methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
+               methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+               dependencies=[Depends(require_api_key)])
 async def proxy_app_api(project_id: str, path: str, request: Request) -> Response:
     try:
         # ensure_started é síncrono/bloqueante — roda no threadpool p/ liberar o event loop.
@@ -181,7 +208,7 @@ async def proxy_app_api(project_id: str, path: str, request: Request) -> Respons
                     headers=resp_headers, media_type=upstream.headers.get("content-type"))
 
 
-@app.get("/apps/{project_id}/{asset:path}")
+@app.get("/apps/{project_id}/{asset:path}", dependencies=[Depends(require_api_key)])
 async def serve_app_asset(project_id: str, asset: str) -> FileResponse:
     target = (workspace(project_id) / "app" / "frontend" / asset).resolve()
     root = (workspace(project_id) / "app" / "frontend").resolve()

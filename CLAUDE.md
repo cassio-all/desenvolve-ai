@@ -25,7 +25,7 @@ O mapeamento Azure ⇄ local está em [`docs/architecture.md`](docs/architecture
 | Observabilidade | App Insights / Monitor | `src/factory/observability/` |
 | Logs & Auditoria | Log Analytics | `governance/audit.py` (trilha imutável) |
 | CI/CD | GitHub Actions | `.github/workflows/` |
-| Segurança & Identidade | EntraID / Key Vault | Auth por API key + `.env`/secrets |
+| Segurança & Identidade | EntraID / Key Vault | Auth local (usuários + sessão, `api/auth.py`) + `X-API-Key` p/ máquina — ADR-004 |
 
 ## Estrutura do repositório
 

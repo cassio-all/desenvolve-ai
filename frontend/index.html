@@ -7,7 +7,7 @@
   <meta name="description" content="Transforme seu sonho em software. Submeta seu business case e acompanhe sua construção" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
+<body class="is-anon">
   <!-- Camadas de fundo (efeito premium, self-contained) -->
   <div class="bg" aria-hidden="true">
     <div class="dot-pattern"></div>
@@ -30,7 +30,73 @@
       <span class="tm-sep">·</span>
       <span class="tm-cost">$<span id="tmCost">0.00</span></span>
     </div>
+
+    <!-- Identidade do usuário logado (visível só quando autenticado) -->
+    <div class="user-slot" id="userSlot" hidden>
+      <span class="user-info">
+        <span class="user-name" id="userName"></span>
+        <span class="user-role" id="userRole"></span>
+      </span>
+      <button type="button" class="link-btn" id="logoutBtn" title="Encerrar sessão">Sair</button>
+    </div>
   </header>
+
+  <!-- ===================== AUTENTICAÇÃO (gate) ===================== -->
+  <!-- Visível só quando não autenticado (body.is-anon). Login obrigatório em todo o portal. -->
+  <section id="authGate" class="auth-gate">
+    <div class="auth-card border-beam blur-fade">
+      <div class="auth-head">
+        <h1 class="gradient-text">Bem-vindo</h1>
+        <p class="auth-sub">Acesse para submeter e acompanhar seus projetos.</p>
+      </div>
+
+      <div class="auth-switch" role="tablist" aria-label="Login ou cadastro">
+        <button type="button" class="auth-tab active" id="tabLogin" role="tab"
+          aria-selected="true" aria-controls="loginForm">Entrar</button>
+        <button type="button" class="auth-tab" id="tabRegister" role="tab"
+          aria-selected="false" aria-controls="registerForm">Criar conta</button>
+      </div>
+
+      <!-- Login -->
+      <form id="loginForm" class="auth-form" novalidate>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="loginEmail" name="email" autocomplete="email"
+            required placeholder="voce@exemplo.com" />
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="loginPassword" name="password"
+            autocomplete="current-password" required placeholder="Sua senha" />
+        </label>
+        <p class="auth-error" id="loginError" role="alert" hidden></p>
+        <button type="submit" class="btn-primary" id="loginSubmit">Entrar</button>
+      </form>
+
+      <!-- Registro -->
+      <form id="registerForm" class="auth-form" novalidate hidden>
+        <label class="auth-field">
+          <span>Nome</span>
+          <input type="text" id="regName" name="display_name" autocomplete="name"
+            placeholder="Seu nome" />
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="regEmail" name="email" autocomplete="email"
+            required placeholder="voce@exemplo.com" />
+        </label>
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="regPassword" name="password"
+            autocomplete="new-password" required minlength="8"
+            placeholder="Ao menos 8 caracteres, com letras e números" />
+          <small class="auth-hint">Use ao menos 8 caracteres, combinando letras e números.</small>
+        </label>
+        <p class="auth-error" id="registerError" role="alert" hidden></p>
+        <button type="submit" class="btn-primary" id="registerSubmit">Criar conta e entrar</button>
+      </form>
+    </div>
+  </section>
 
   <nav class="tabs blur-fade" style="--d:.05s">
     <button class="tab active" data-tab="submit">Submissão</button>
@@ -38,6 +104,7 @@
     <button class="tab" data-tab="consume">Consumo</button>
     <button class="tab" data-tab="monitoring">Monitoramento</button>
     <button class="tab" data-tab="admin">Administração</button>
+    <button class="tab tab-admin-only" data-tab="users">Usuários</button>
   </nav>
 
   <main>
@@ -233,6 +300,28 @@
 
       <div id="admForm" class="admin-form" hidden></div>
       <div id="admResult" class="result"></div>
+    </section>
+
+    <!-- ===================== USUÁRIOS (gestão, admin) ===================== -->
+    <section id="users" class="panel">
+      <h2 class="section-title">Usuários</h2>
+      <p class="section-sub">Gestão de contas do portal — criar, promover a admin, desativar
+        e remover. Somente administradores.</p>
+
+      <form id="userCreateForm" class="user-create">
+        <input type="text" id="ucName" placeholder="Nome" autocomplete="off" />
+        <input type="email" id="ucEmail" placeholder="E-mail" autocomplete="off" required />
+        <input type="password" id="ucPassword" placeholder="Senha (8+, letras e números)"
+          autocomplete="new-password" required />
+        <select id="ucRole" aria-label="Papel">
+          <option value="user">Usuário</option>
+          <option value="admin">Administrador</option>
+        </select>
+        <button type="submit" class="btn-primary" id="ucSubmit">Criar</button>
+      </form>
+      <p class="auth-error" id="userError" role="alert" hidden></p>
+
+      <div id="usersTable" class="mon-table-wrap"></div>
     </section>
   </main>
 

@@ -118,3 +118,51 @@ class CatalogUpdate(BaseModel):
     visible: bool | None = None
     featured: bool | None = None
     order: int | None = None
+
+
+# ---- Identidade / autenticação do portal (ADR-004) ----
+
+class UserRole(str, Enum):
+    ADMIN = "admin"
+    USER = "user"
+
+
+class RegisterRequest(BaseModel):
+    """Registro self-service. Cria sempre papel `user` (admin é semeado/promovido)."""
+
+    email: str = Field(description="E-mail (login). Normalizado para minúsculas.")
+    password: str = Field(description="Senha em claro (validada e depois hashada, nunca gravada)")
+    display_name: str = Field(default="", description="Nome de exibição")
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class UserResponse(BaseModel):
+    """Representação pública de usuário — NUNCA inclui password_hash."""
+
+    id: str
+    email: str
+    display_name: str = ""
+    role: str = "user"
+    disabled: bool = False
+
+
+class AdminCreateUserRequest(BaseModel):
+    """Cadastro de usuário pela gestão (admin) — pode definir papel."""
+
+    email: str
+    password: str
+    display_name: str = ""
+    role: str = Field(default="user")
+
+
+class AdminUpdateUserRequest(BaseModel):
+    """Atualização pela gestão. Só os campos enviados são aplicados."""
+
+    display_name: str | None = None
+    role: str | None = None
+    password: str | None = None
+    disabled: bool | None = None

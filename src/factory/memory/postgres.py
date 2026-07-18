@@ -54,6 +54,20 @@ class PostgresBackend:
         "CREATE INDEX IF NOT EXISTS idx_projects_catalog ON projects "
         "(catalog_visible, catalog_featured DESC, catalog_order, catalog_published_at DESC) "
         "WHERE status = 'delivered'",
+        # --- Identidade / autenticação do portal (ADR-004) ---
+        "CREATE TABLE IF NOT EXISTS users ("
+        "id TEXT PRIMARY KEY, email TEXT NOT NULL, password_hash TEXT NOT NULL, "
+        "display_name TEXT NOT NULL DEFAULT '', role TEXT NOT NULL DEFAULT 'user', "
+        "created_at TIMESTAMPTZ NOT NULL DEFAULT now(), "
+        "updated_at TIMESTAMPTZ NOT NULL DEFAULT now(), disabled_at TIMESTAMPTZ NULL)",
+        "CREATE UNIQUE INDEX IF NOT EXISTS users_email_key ON users (email)",
+        "CREATE TABLE IF NOT EXISTS sessions ("
+        "token TEXT PRIMARY KEY, "
+        "user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, "
+        "created_at TIMESTAMPTZ NOT NULL DEFAULT now(), expires_at TIMESTAMPTZ NOT NULL)",
+        "CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id)",
+        "CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions (expires_at)",
+        "ALTER TABLE projects ADD COLUMN IF NOT EXISTS owner_id TEXT NULL",
     )
 
     def _ensure_schema(self) -> None:
@@ -65,9 +79,9 @@ class PostgresBackend:
     def create_project(self, project: dict[str, Any]) -> None:
         with self._conn() as c:
             c.execute(
-                """INSERT INTO projects (id, name, status, submitted_by, business_case,
-                        constraints, current_stage)
-                   VALUES (%(id)s, %(name)s, %(status)s, %(submitted_by)s,
+                """INSERT INTO projects (id, name, status, submitted_by, owner_id,
+                        business_case, constraints, current_stage)
+                   VALUES (%(id)s, %(name)s, %(status)s, %(submitted_by)s, %(owner_id)s,
                            %(business_case)s, %(constraints)s, %(current_stage)s)
                    ON CONFLICT (id) DO NOTHING""",
                 {
@@ -75,6 +89,7 @@ class PostgresBackend:
                     "name": project["name"],
                     "status": project.get("status", "submitted"),
                     "submitted_by": project.get("submitted_by", "anon"),
+                    "owner_id": project.get("owner_id"),
                     "business_case": project.get("business_case"),
                     "constraints": json.dumps(project.get("constraints", {})),
                     "current_stage": project.get("current_stage"),
@@ -218,6 +233,84 @@ class PostgresBackend:
                 "SELECT * FROM audit_log WHERE project_id = %s ORDER BY created_at",
                 (project_id,),
             ).fetchall()
+
+    # --- Identidade / autenticação do portal (ADR-004) ---
+    def create_user(self, user: dict[str, Any]) -> None:
+        email = str(user["email"]).strip().lower()
+        try:
+            with self._conn() as c:
+                c.execute(
+                    """INSERT INTO users (id, email, password_hash, display_name, role)
+                       VALUES (%(id)s, %(email)s, %(password_hash)s, %(display_name)s,
+                               %(role)s)""",
+                    {
+                        "id": user["id"],
+                        "email": email,
+                        "password_hash": user["password_hash"],
+                        "display_name": user.get("display_name", ""),
+                        "role": user.get("role", "user"),
+                    },
+                )
+        except psycopg.errors.UniqueViolation as exc:
+            # Corrida no cadastro: o índice único de email é a autoridade, não o SELECT prévio.
+            raise ValueError("email_already_registered") from exc
+
+    def get_user_by_email(self, email: str) -> dict[str, Any] | None:
+        norm = str(email).strip().lower()
+        with self._conn() as c:
+            row = c.execute("SELECT * FROM users WHERE email = %s", (norm,)).fetchone()
+        return _isoformat_dates(row) if row else None
+
+    def get_user(self, user_id: str) -> dict[str, Any] | None:
+        with self._conn() as c:
+            row = c.execute("SELECT * FROM users WHERE id = %s", (user_id,)).fetchone()
+        return _isoformat_dates(row) if row else None
+
+    def list_users(self) -> list[dict[str, Any]]:
+        with self._conn() as c:
+            rows = c.execute("SELECT * FROM users ORDER BY created_at").fetchall()
+        return [_isoformat_dates(r) for r in rows]
+
+    def update_user(self, user_id: str, **fields: Any) -> None:
+        if not fields:
+            return
+        if fields.get("email"):
+            fields["email"] = str(fields["email"]).strip().lower()
+        sets = ", ".join(f"{k} = %({k})s" for k in fields)
+        params = dict(fields, id=user_id)
+        with self._conn() as c:
+            c.execute(
+                f"UPDATE users SET {sets}, updated_at = now() WHERE id = %(id)s", params
+            )
+
+    def delete_user(self, user_id: str) -> None:
+        with self._conn() as c:  # sessions caem por ON DELETE CASCADE
+            c.execute("DELETE FROM users WHERE id = %s", (user_id,))
+
+    def count_users(self) -> int:
+        with self._conn() as c:
+            return int(c.execute("SELECT count(*) AS n FROM users").fetchone()["n"])
+
+    def create_session(self, token: str, user_id: str, expires_at: datetime) -> None:
+        with self._conn() as c:
+            c.execute(
+                "INSERT INTO sessions (token, user_id, expires_at) VALUES (%s, %s, %s)",
+                (token, user_id, expires_at),
+            )
+
+    def get_session_user(self, token: str) -> dict[str, Any] | None:
+        with self._conn() as c:
+            row = c.execute(
+                """SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
+                   WHERE s.token = %s AND s.expires_at > now()
+                     AND u.disabled_at IS NULL""",
+                (token,),
+            ).fetchone()
+        return _isoformat_dates(row) if row else None
+
+    def delete_session(self, token: str) -> None:
+        with self._conn() as c:
+            c.execute("DELETE FROM sessions WHERE token = %s", (token,))
 
     # --- FinOps ---
     def record_usage(self, usage: dict[str, Any]) -> None:

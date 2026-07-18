@@ -20,18 +20,72 @@ async function api(path, opts = {}) {
     }
     throw err;
   }
-  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
+  if (!res.ok) {
+    const detail = (await res.json().catch(() => ({}))).detail || res.statusText;
+    // Sessão expirada/ausente numa rota protegida → volta para a tela de login (ADR-004).
+    // As próprias rotas /api/auth/* tratam o 401 localmente (não redirecionam).
+    if (res.status === 401 && !path.startsWith("/api/auth/")) handleUnauthorized();
+    const err = new Error(detail);
+    err.status = res.status;
+    throw err;
+  }
   return res.headers.get("content-type")?.includes("json") ? res.json() : res.text();
 }
 
-// ---- Sessão de demonstração (recebe cookie com a chave da fábrica) ----
+// ---- Sessão do portal (ADR-004): login obrigatório, sessão por cookie httpOnly ----
+let _authed = false;
+
 async function bootstrap() {
   try {
     const info = await api("/api/bootstrap");
     $("#modeTag").textContent = info.offline ? "offline (chaves da fábrica)" : "online";
+    if (info.authenticated && info.user) setAuthed(info.user);
+    else setAnon();
+    return info;
   } catch {
     $("#modeTag").textContent = "indisponível";
+    setAnon();
+    return null;
   }
+}
+
+/** Marca a sessão como autenticada: mostra o portal, o slot de usuário e inicia o polling. */
+let _isAdmin = false;
+
+function setAuthed(user) {
+  _authed = true;
+  _isAdmin = user.role === "admin";
+  document.body.classList.remove("is-anon");
+  document.body.classList.add("is-authed");
+  document.body.classList.toggle("is-admin", _isAdmin);
+  $("#userName").textContent = user.display_name || user.email;
+  $("#userRole").textContent = _isAdmin ? "admin" : "";
+  $("#userSlot").hidden = false;
+  startPolling();
+}
+
+/** Marca a sessão como anônima: mostra a tela de login, esconde o portal e para o polling. */
+function setAnon() {
+  _authed = false;
+  _isAdmin = false;
+  document.body.classList.remove("is-authed", "is-admin");
+  document.body.classList.add("is-anon");
+  $("#userSlot").hidden = true;
+  stopPolling();
+}
+
+/** Chamado quando uma rota protegida devolve 401 (sessão expirou). */
+function handleUnauthorized() {
+  if (!_authed) return;
+  setAnon();
+  showAuthError("loginError", "Sua sessão expirou. Entre novamente.");
+}
+
+function showAuthError(id, msg) {
+  const el = $("#" + id);
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = !msg;
 }
 
 // ---- Number ticker (anima a contagem de tokens/custo) ----
@@ -67,7 +121,8 @@ $$(".tab").forEach((btn) => {
 function applyHashTab() {
   let want = location.hash.slice(1);
   if (want === "finops") want = "monitoring";
-  if (!["submit", "track", "consume", "monitoring", "admin"].includes(want)) return;
+  if (!["submit", "track", "consume", "monitoring", "admin", "users"].includes(want)) return;
+  if (want === "users" && !_isAdmin) want = "submit";  // aba restrita a admin
   $$(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === want));
   $$(".panel").forEach((p) => p.classList.toggle("active", p.id === want));
 }
@@ -1027,6 +1082,7 @@ function refreshActive() {
   if (t === "consume") return loadShowcase();
   if (t === "monitoring") return loadMonitoring();
   if (t === "admin") return loadAdmin();
+  if (t === "users") return loadUsers();
   return Promise.resolve();
 }
 
@@ -1047,8 +1103,183 @@ async function periodicRefresh() {
     refreshInFlight = false;
   }
 }
-setInterval(periodicRefresh, 5000);
+// Polling controlado: só roda enquanto autenticado (para no logout/401). Evita o loop de
+// erro silencioso a cada 5s com sessão ausente (ADR-004).
+let _pollTimer = null;
+function startPolling() {
+  if (_pollTimer) return;
+  _pollTimer = setInterval(periodicRefresh, 5000);
+}
+function stopPolling() {
+  if (_pollTimer) { clearInterval(_pollTimer); _pollTimer = null; }
+}
 
-applyHashTab();
-bootstrap().then(refreshActive);
-window.addEventListener("hashchange", () => { applyHashTab(); refreshActive(); });
+// ---- Wiring das telas de autenticação ----
+function showAuthTab(which) {
+  const login = which === "login";
+  $("#tabLogin").classList.toggle("active", login);
+  $("#tabRegister").classList.toggle("active", !login);
+  $("#tabLogin").setAttribute("aria-selected", String(login));
+  $("#tabRegister").setAttribute("aria-selected", String(!login));
+  $("#loginForm").hidden = !login;
+  $("#registerForm").hidden = login;
+  showAuthError("loginError", "");
+  showAuthError("registerError", "");
+}
+
+$("#tabLogin").onclick = () => showAuthTab("login");
+$("#tabRegister").onclick = () => showAuthTab("register");
+
+async function afterAuthSuccess(user) {
+  setAuthed(user);
+  applyHashTab();
+  await refreshActive();
+}
+
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  showAuthError("loginError", "");
+  const btn = $("#loginSubmit");
+  btn.disabled = true;
+  try {
+    const user = await api("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: $("#loginEmail").value.trim(),
+        password: $("#loginPassword").value,
+      }),
+    });
+    $("#loginForm").reset();
+    await afterAuthSuccess(user);
+  } catch (err) {
+    showAuthError("loginError", err.message || "Não foi possível entrar.");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  showAuthError("registerError", "");
+  const btn = $("#registerSubmit");
+  btn.disabled = true;
+  try {
+    const user = await api("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: $("#regEmail").value.trim(),
+        password: $("#regPassword").value,
+        display_name: $("#regName").value.trim(),
+      }),
+    });
+    $("#registerForm").reset();
+    await afterAuthSuccess(user);
+  } catch (err) {
+    showAuthError("registerError", err.message || "Não foi possível criar a conta.");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#logoutBtn").onclick = async () => {
+  try { await api("/api/auth/logout", { method: "POST" }); } catch { /* idempotente */ }
+  setAnon();
+  showAuthTab("login");
+};
+
+// ---- Gestão de usuários (admin) ----
+function _esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function renderUsersTable(users) {
+  if (!users.length) return '<p class="section-sub">Nenhum usuário cadastrado.</p>';
+  const rows = users.map((u) => {
+    const nextRole = u.role === "admin" ? "user" : "admin";
+    return `<tr>
+      <td>${_esc(u.email)}</td>
+      <td>${_esc(u.display_name || "—")}</td>
+      <td>${u.role === "admin" ? "Administrador" : "Usuário"}</td>
+      <td>${u.disabled ? "Desativado" : "Ativo"}</td>
+      <td class="user-actions">
+        <button class="link-btn" data-act="role" data-id="${_esc(u.id)}" data-role="${nextRole}">
+          ${u.role === "admin" ? "Rebaixar" : "Promover"}</button>
+        <button class="link-btn" data-act="toggle" data-id="${_esc(u.id)}"
+          data-disabled="${u.disabled ? "false" : "true"}">${u.disabled ? "Ativar" : "Desativar"}</button>
+        <button class="link-btn danger" data-act="delete" data-id="${_esc(u.id)}">Remover</button>
+      </td></tr>`;
+  }).join("");
+  return `<table class="mon-table"><thead><tr>
+      <th>E-mail</th><th>Nome</th><th>Papel</th><th>Status</th><th>Ações</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+async function loadUsers() {
+  if (!_isAdmin) return;
+  const wrap = $("#usersTable");
+  try {
+    wrap.innerHTML = renderUsersTable(await api("/api/admin/users"));
+  } catch (err) {
+    wrap.innerHTML = `<p class="auth-error">${_esc(err.message)}</p>`;
+  }
+}
+
+async function _patchUser(id, body) {
+  await api(`/api/admin/users/${id}`, {
+    method: "PATCH", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+$("#usersTable").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  showAuthError("userError", "");
+  const id = btn.dataset.id;
+  try {
+    if (btn.dataset.act === "role") await _patchUser(id, { role: btn.dataset.role });
+    else if (btn.dataset.act === "toggle") await _patchUser(id, { disabled: btn.dataset.disabled === "true" });
+    else if (btn.dataset.act === "delete") {
+      if (!confirm("Remover este usuário? Esta ação não pode ser desfeita.")) return;
+      await api(`/api/admin/users/${id}`, { method: "DELETE" });
+    }
+    await loadUsers();
+  } catch (err) {
+    showAuthError("userError", err.message || "Falha na operação.");
+  }
+});
+
+$("#userCreateForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  showAuthError("userError", "");
+  const btn = $("#ucSubmit");
+  btn.disabled = true;
+  try {
+    await api("/api/admin/users", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: $("#ucEmail").value.trim(), password: $("#ucPassword").value,
+        display_name: $("#ucName").value.trim(), role: $("#ucRole").value,
+      }),
+    });
+    $("#userCreateForm").reset();
+    await loadUsers();
+  } catch (err) {
+    showAuthError("userError", err.message || "Não foi possível criar o usuário.");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// Boot: descobre a sessão e só então decide entre portal e tela de login.
+bootstrap().then(() => {
+  if (_authed) { applyHashTab(); refreshActive(); }
+});
+window.addEventListener("hashchange", () => {
+  if (!_authed) return;
+  applyHashTab();
+  refreshActive();
+});

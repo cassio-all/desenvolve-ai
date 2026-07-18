@@ -19,6 +19,16 @@ class Settings(BaseSettings):
     factory_rate_limit: str = "60/minute"
     factory_offline: bool = True
 
+    # ---- Identidade / autenticação do portal (ADR-004) ----
+    # Sessão por token opaco em tabela + cookie httpOnly. secure=True só em deploy TLS.
+    factory_cookie_secure: bool = False
+    factory_session_ttl_s: int = 7 * 24 * 3600     # 7 dias
+    factory_auth_rate_limit: str = "10/minute"     # brute-force em /auth/login e /register
+    # Admin de bootstrap: semeado no 1º boot APENAS se não houver usuários (ADR-004).
+    # No modo memória (offline sem Postgres) é efêmero — some no restart, por design.
+    factory_bootstrap_admin_email: str = "admin@fabrica.local"
+    factory_bootstrap_admin_password: str = ""     # vazio = não semeia (força definir)
+
     # ---- Provedores de modelo ----
     anthropic_api_key: str = ""
     openai_api_key: str = ""

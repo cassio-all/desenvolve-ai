@@ -1,0 +1,147 @@
+{
+  "screens": [
+    {
+      "id": "acesso-e-entrada",
+      "name": "Acesso e entrada",
+      "kind": "auth",
+      "route": "/",
+      "purpose": "Autenticar o usuário para acessar o sistema.",
+      "primary_actions": [
+        "entrar"
+      ],
+      "forms": [],
+      "api_calls": [],
+      "next_screens": [
+        "meus-reembolsos"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "credenciais inválidas",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "meus-reembolsos",
+      "name": "Meus reembolsos",
+      "kind": "list",
+      "route": "/meus-reembolsos",
+      "purpose": "Listar e acompanhar os reembolsos do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listReembolsos",
+          "method": "GET",
+          "path": "/v1/reembolsos"
+        }
+      ],
+      "next_screens": [
+        "novo-reembolso"
+      ],
+      "empty_state": "Nenhum reembolso ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "novo-reembolso",
+      "name": "Novo reembolso",
+      "kind": "create",
+      "route": "/novo-reembolso",
+      "purpose": "Registrar um novo reembolso com os dados necessários.",
+      "primary_actions": [
+        "novo",
+        "salvar"
+      ],
+      "forms": [
+        {
+          "name": "form-reembolso",
+          "entity": "reembolso",
+          "fields": [
+            {
+              "name": "valor",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "status",
+              "type": "select",
+              "required": false
+            },
+            {
+              "name": "data",
+              "type": "date",
+              "required": true
+            },
+            {
+              "name": "solicitante",
+              "type": "text",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "api_calls": [
+        {
+          "operationId": "createReembolso",
+          "method": "POST",
+          "path": "/v1/reembolsos"
+        }
+      ],
+      "next_screens": [
+        "acompanhar-reembolso"
+      ],
+      "empty_state": "",
+      "error_states": [
+        "campo obrigatório vazio",
+        "valor inválido",
+        "falha de rede — tentar de novo"
+      ]
+    },
+    {
+      "id": "acompanhar-reembolso",
+      "name": "Acompanhar reembolso",
+      "kind": "list",
+      "route": "/acompanhar-reembolso",
+      "purpose": "Listar e acompanhar os reembolsos do usuário.",
+      "primary_actions": [
+        "filtrar",
+        "abrir item"
+      ],
+      "forms": [],
+      "api_calls": [
+        {
+          "operationId": "listReembolsos",
+          "method": "GET",
+          "path": "/v1/reembolsos"
+        }
+      ],
+      "next_screens": [],
+      "empty_state": "Nenhum reembolso ainda — comece criando um.",
+      "error_states": [
+        "falha de rede — tentar de novo"
+      ]
+    }
+  ],
+  "user_flow": [
+    {
+      "happy_path": [
+        "acesso-e-entrada",
+        "meus-reembolsos",
+        "novo-reembolso",
+        "acompanhar-reembolso"
+      ]
+    },
+    {
+      "alternates": [
+        [
+          "novo-reembolso",
+          "erro-validacao"
+        ]
+      ]
+    }
+  ]
+}

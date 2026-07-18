@@ -3,6 +3,8 @@ import sys
 from pathlib import Path
 
 os.environ.setdefault("FACTORY_OFFLINE", "true")
+# Rate limit de auth generoso nos testes funcionais (o limite estrito é validado à parte).
+os.environ.setdefault("FACTORY_AUTH_RATE_LIMIT", "1000/minute")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pytest  # noqa: E402

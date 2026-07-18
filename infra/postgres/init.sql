@@ -36,6 +36,36 @@ CREATE INDEX IF NOT EXISTS idx_projects_catalog
     ON projects (catalog_visible, catalog_featured DESC, catalog_order, catalog_published_at DESC)
     WHERE status = 'delivered';
 
+-- ---- Identidade / autenticação do portal (ADR-004) ----------------------
+-- Usuários do portal. `password_hash` guarda SOMENTE hash Argon2id (nunca senha em claro).
+-- `role` = admin|user (RBAC, Onda 2). `disabled_at` desativa sem apagar (soft disable).
+CREATE TABLE IF NOT EXISTS users (
+    id             TEXT PRIMARY KEY,
+    email          TEXT NOT NULL,
+    password_hash  TEXT NOT NULL,
+    display_name   TEXT NOT NULL DEFAULT '',
+    role           TEXT NOT NULL DEFAULT 'user',   -- admin|user
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+    disabled_at    TIMESTAMPTZ NULL
+);
+-- E-mail único (case-insensitive): a aplicação normaliza para lower antes de gravar/consultar.
+CREATE UNIQUE INDEX IF NOT EXISTS users_email_key ON users (email);
+
+-- Sessões: token opaco (não é senha) com expiração. Revogação = DELETE da linha.
+CREATE TABLE IF NOT EXISTS sessions (
+    token       TEXT PRIMARY KEY,
+    user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    expires_at  TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions (expires_at);
+
+-- Vínculo de posse dos projetos ao usuário (ownership, Onda 2). Nullable + sem FK rígida
+-- para não quebrar linhas legadas com submitted_by textual ("portal"/"anon").
+ALTER TABLE projects ADD COLUMN IF NOT EXISTS owner_id TEXT NULL;
+
 -- ---- Artefatos gerados por agente ---------------------------------------
 CREATE TABLE IF NOT EXISTS artifacts (
     id          BIGSERIAL PRIMARY KEY,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import uuid
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,7 +13,13 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPExcepti
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 
-from factory.api.deps import require_api_key
+from factory.api.deps import (
+    Principal,
+    current_user,
+    require_api_key,
+    require_project_owner,
+    require_role,
+)
 from factory.config import get_settings
 from factory.docs import generator as docs_generator
 from factory.governance import rag_admin
@@ -38,7 +45,13 @@ from factory.intake.business_case_advisor import (
 )
 from factory.memory.agent_memory import AgentMemory
 from factory.memory.store import get_store
-from factory.models.schemas import CatalogUpdate, infer_navigation_mode
+from factory.models.schemas import (
+    AdminCreateUserRequest,
+    AdminUpdateUserRequest,
+    CatalogUpdate,
+    infer_navigation_mode,
+)
+from factory.security.passwords import hash_password
 from factory.observability.logging import get_logger
 from factory.orchestration.agents.base import workspace
 from factory.orchestration.service import create_project, run
@@ -48,6 +61,12 @@ from factory.runtime import app_runtime
 log = get_logger("api-routes")
 
 router = APIRouter(prefix="/api", dependencies=[Depends(require_api_key)])
+
+# Autorização de administrador (ADR-004): ações destrutivas/curatoriais exigem papel admin.
+# Máquina (X-API-Key) tem acesso total. Reutilizável nas rotas via dependencies=[_ADMIN].
+_ADMIN = Depends(require_role("admin"))
+# Autorização por dono do projeto: dono, admin ou máquina. Reutilizável via dependencies=[_OWNER].
+_OWNER = Depends(require_project_owner)
 
 # ids dos critérios de cada scorecard, usados para validar/varrer complementos.
 _CRITERIA_IDS = {
@@ -128,16 +147,22 @@ async def submit(
     business_case_files: list[UploadFile] = File(default=[]),
     interface_files: list[UploadFile] = File(default=[]),
     constraint_files: list[UploadFile] = File(default=[]),
+    principal: Principal = Depends(require_api_key),
 ) -> dict:
     """Recebe o business case (texto/arquivos), exemplos de interface e restrições.
 
     O nome do projeto NÃO é pedido — o Intake o sugere a partir do business case.
-    Nenhuma API key trafega aqui.
+    Nenhuma API key trafega aqui. O projeto é vinculado ao usuário autenticado (ownership).
     """
     store = get_store()
+    # Identidade do submissor: e-mail do usuário (ou "máquina" via X-API-Key). owner_id liga o
+    # projeto ao dono para a filtragem por posse (ADR-004).
+    owner_id = principal.user_id
+    submitted_by = principal.user["email"] if principal.user else "máquina"
     # Cria o projeto (nome provisório) para termos um workspace onde salvar os anexos.
     project_id = create_project({"name": "", "business_case": business_case_text,
-                                 "navigation_spec": navigation_spec, "submitted_by": "portal"})
+                                 "navigation_spec": navigation_spec,
+                                 "submitted_by": submitted_by, "owner_id": owner_id})
     input_dir = workspace(project_id) / "input"
 
     bc_parts = [business_case_text.strip()] if business_case_text.strip() else []
@@ -173,7 +198,8 @@ async def submit(
     constraints["referencias"] = refs
 
     submission = {
-        "name": "", "submitted_by": "portal", "business_case": business_case,
+        "name": "", "submitted_by": submitted_by, "owner_id": owner_id,
+        "business_case": business_case,
         "navigation_spec": navigation_spec, "data_spec": data_spec,
         # Navegação é opcional: preenchida → user_provided; vazia → o Design (03) desenha.
         "navigation_mode": infer_navigation_mode(navigation_spec),
@@ -205,8 +231,12 @@ def _start_pipeline(project_id: str, background: BackgroundTasks) -> None:
 
 # ---- Acompanhamento --------------------------------------------------------
 @router.get("/projects")
-async def list_projects() -> list[dict]:
-    return get_store().list_projects()
+async def list_projects(principal: Principal = Depends(require_api_key)) -> list[dict]:
+    """Lista projetos. Admin/máquina veem todos; usuário comum vê apenas os seus (ownership)."""
+    projects = get_store().list_projects()
+    if principal.kind == "machine" or principal.role == "admin":
+        return projects
+    return [p for p in projects if p.get("owner_id") == principal.user_id]
 
 
 def _intake_summary(artifacts: list[dict]) -> dict | None:
@@ -236,7 +266,7 @@ def _intake_summary(artifacts: list[dict]) -> dict | None:
     return None
 
 
-@router.get("/projects/{project_id}")
+@router.get("/projects/{project_id}", dependencies=[_OWNER])
 async def get_project(project_id: str) -> dict:
     store = get_store()
     project = store.get_project(project_id)
@@ -254,12 +284,12 @@ async def get_project(project_id: str) -> dict:
     }
 
 
-@router.get("/projects/{project_id}/audit")
+@router.get("/projects/{project_id}/audit", dependencies=[_OWNER])
 async def get_audit(project_id: str) -> list[dict]:
     return AuditTrail().history(project_id)
 
 
-@router.post("/projects/{project_id}/decision")
+@router.post("/projects/{project_id}/decision", dependencies=[_OWNER])
 async def user_decision(project_id: str, background: BackgroundTasks,
                         approve: bool = Form(...)) -> dict:
     """Decisão manual do usuário quando a nota de corte automática está desmarcada.
@@ -295,7 +325,7 @@ def _latest_intake_content(project_id: str) -> dict | None:
     return None
 
 
-@router.get("/projects/{project_id}/recommendations")
+@router.get("/projects/{project_id}/recommendations", dependencies=[_OWNER])
 async def get_recommendations(project_id: str) -> dict:
     """Recomendações por critério (legado) + mapa de complements do advisor.
 
@@ -324,7 +354,7 @@ async def get_recommendations(project_id: str) -> dict:
     return out
 
 
-@router.get("/projects/{project_id}/business-case-advice")
+@router.get("/projects/{project_id}/business-case-advice", dependencies=[_OWNER])
 async def get_business_case_advice(project_id: str) -> dict:
     """Adequação de Business Case para status 'precisa de info' (referências fora do texto)."""
     store = get_store()
@@ -337,7 +367,7 @@ async def get_business_case_advice(project_id: str) -> dict:
         raise HTTPException(404, str(exc)) from exc
 
 
-@router.post("/projects/{project_id}/apply-advice")
+@router.post("/projects/{project_id}/apply-advice", dependencies=[_OWNER])
 async def apply_advice(project_id: str, background: BackgroundTasks) -> dict:
     """Aplica a reescrita pronta (BC + navegação) e reenvia para nova avaliação."""
     try:
@@ -358,12 +388,12 @@ async def apply_advice(project_id: str, background: BackgroundTasks) -> dict:
             "summary": prepared.get("summary")}
 
 
-@router.get("/projects/{project_id}/complements")
+@router.get("/projects/{project_id}/complements", dependencies=[_OWNER])
 async def get_complements(project_id: str) -> dict:
     return load_complements(AgentMemory("01-intake", project_id), _CRITERIA_IDS)
 
 
-@router.post("/projects/{project_id}/complements")
+@router.post("/projects/{project_id}/complements", dependencies=[_OWNER])
 async def post_complement(
     project_id: str, scorecard: str = Form(...), criterion_id: str = Form(...),
     text: str = Form(...), source: str = Form(default="user"),
@@ -385,7 +415,7 @@ async def post_complement(
     return {"ok": True, "entry": entry}
 
 
-@router.post("/projects/{project_id}/resubmit")
+@router.post("/projects/{project_id}/resubmit", dependencies=[_OWNER])
 async def resubmit(project_id: str, background: BackgroundTasks) -> dict:
     """Reenvia o projeto para nova avaliação, incorporando os complementos salvos.
 
@@ -449,7 +479,7 @@ async def get_catalog(include_hidden: bool = False) -> list[dict]:
     return [_catalog_item(p) for p in get_store().list_catalog(include_hidden=include_hidden)]
 
 
-@router.patch("/projects/{project_id}/catalog")
+@router.patch("/projects/{project_id}/catalog", dependencies=[_ADMIN])
 async def update_catalog(project_id: str, body: CatalogUpdate) -> dict:
     """Curadoria da vitrine: liga/desliga visibilidade, destaque e ordem.
 
@@ -484,7 +514,7 @@ async def update_catalog(project_id: str, body: CatalogUpdate) -> dict:
     return _catalog_item(store.get_project(project_id))
 
 
-@router.get("/projects/{project_id}/source")
+@router.get("/projects/{project_id}/source", dependencies=[_OWNER])
 async def get_source(project_id: str) -> dict:
     app_dir = workspace(project_id) / "app"
     if not app_dir.exists():
@@ -493,7 +523,7 @@ async def get_source(project_id: str) -> dict:
     return {"project_id": project_id, "files": tree}
 
 
-@router.get("/projects/{project_id}/source/{path:path}")
+@router.get("/projects/{project_id}/source/{path:path}", dependencies=[_OWNER])
 async def get_source_file(project_id: str, path: str) -> JSONResponse:
     target = (workspace(project_id) / "app" / path).resolve()
     root = (workspace(project_id) / "app").resolve()
@@ -508,7 +538,7 @@ def _project_slug(name: str, project_id: str) -> str:
     return slug or project_id
 
 
-@router.get("/projects/{project_id}/source.zip")
+@router.get("/projects/{project_id}/source.zip", dependencies=[_OWNER])
 async def get_source_zip(project_id: str) -> Response:
     """Baixa só a aplicação do produto (`app/` + `specs/`) como `<nome-do-projeto>.zip`.
 
@@ -533,7 +563,7 @@ def _docs_root(project_id: str) -> Path:
     return workspace(project_id) / "app" / "docs"
 
 
-@router.get("/projects/{project_id}/docs", response_class=HTMLResponse)
+@router.get("/projects/{project_id}/docs", response_class=HTMLResponse, dependencies=[_OWNER])
 async def get_docs(project_id: str) -> HTMLResponse:
     """Hub navegável da documentação do produto."""
     root = _docs_root(project_id)
@@ -551,7 +581,8 @@ async def get_docs(project_id: str) -> HTMLResponse:
         project.get("name") or project_id, project_id, docs))
 
 
-@router.get("/projects/{project_id}/docs/{path:path}", response_class=HTMLResponse)
+@router.get("/projects/{project_id}/docs/{path:path}", response_class=HTMLResponse,
+            dependencies=[_OWNER])
 async def get_doc(project_id: str, path: str) -> HTMLResponse:
     """Renderiza um documento específico (markdown → HTML), path-safe sob app/docs."""
     root = _docs_root(project_id).resolve()
@@ -576,7 +607,7 @@ def _doc_page(title: str, body_html: str) -> str:
             f"<body><main>{body_html}</main></body></html>")
 
 
-@router.post("/projects/{project_id}/docs/regenerate")
+@router.post("/projects/{project_id}/docs/regenerate", dependencies=[_OWNER])
 async def regenerate_docs(project_id: str) -> dict:
     """(Re)gera a árvore de docs a partir dos artefatos salvos em `artifacts/*.json`.
 
@@ -614,17 +645,17 @@ async def _runtime(fn, project_id: str) -> dict:
         raise HTTPException(exc.status_code, str(exc)) from exc
 
 
-@router.post("/projects/{project_id}/runtime/start")
+@router.post("/projects/{project_id}/runtime/start", dependencies=[_OWNER])
 async def runtime_start(project_id: str) -> dict:
     return await _runtime(app_runtime.ensure_started, project_id)
 
 
-@router.get("/projects/{project_id}/runtime/status")
+@router.get("/projects/{project_id}/runtime/status", dependencies=[_OWNER])
 async def runtime_status(project_id: str) -> dict:
     return await run_in_threadpool(app_runtime.status, project_id)
 
 
-@router.post("/projects/{project_id}/runtime/stop")
+@router.post("/projects/{project_id}/runtime/stop", dependencies=[_OWNER])
 async def runtime_stop(project_id: str) -> dict:
     return await run_in_threadpool(app_runtime.stop, project_id)
 
@@ -679,23 +710,23 @@ def _admin(fn, *args, **kwargs):
         raise HTTPException(exc.status_code, str(exc)) from exc
 
 
-@router.get("/admin/rag/collections")
+@router.get("/admin/rag/collections", dependencies=[_ADMIN])
 async def admin_collections() -> list[dict]:
     return rag_admin.list_collections()
 
 
-@router.get("/admin/rag/collections/{name}/documents")
+@router.get("/admin/rag/collections/{name}/documents", dependencies=[_ADMIN])
 async def admin_list_documents(name: str, q: str = "", limit: int = 50,
                                offset: int = 0) -> dict:
     return _admin(rag_admin.list_documents, name, q=q, limit=limit, offset=offset)
 
 
-@router.get("/admin/rag/documents/{collection}/{doc_id:path}")
+@router.get("/admin/rag/documents/{collection}/{doc_id:path}", dependencies=[_ADMIN])
 async def admin_get_document(collection: str, doc_id: str) -> dict:
     return _admin(rag_admin.get_document, collection, doc_id)
 
 
-@router.post("/admin/rag/collections/{name}/documents")
+@router.post("/admin/rag/collections/{name}/documents", dependencies=[_ADMIN])
 async def admin_create_document(
     name: str, text: str = Form(...), metadata: str = Form(default="{}"),
     doc_id: str | None = Form(default=None), chunk: bool = Form(default=True),
@@ -704,7 +735,7 @@ async def admin_create_document(
     return _admin(rag_admin.create_document, name, text, meta, doc_id=doc_id, chunk=chunk)
 
 
-@router.put("/admin/rag/collections/{name}/documents/{doc_id:path}")
+@router.put("/admin/rag/collections/{name}/documents/{doc_id:path}", dependencies=[_ADMIN])
 async def admin_update_document(
     name: str, doc_id: str, text: str = Form(...), metadata: str = Form(default="{}"),
 ) -> dict:
@@ -712,12 +743,12 @@ async def admin_update_document(
     return _admin(rag_admin.update_document, name, doc_id, text, meta)
 
 
-@router.delete("/admin/rag/collections/{name}/documents/{doc_id:path}")
+@router.delete("/admin/rag/collections/{name}/documents/{doc_id:path}", dependencies=[_ADMIN])
 async def admin_delete_document(name: str, doc_id: str) -> dict:
     return _admin(rag_admin.delete_document, name, doc_id)
 
 
-@router.post("/admin/rag/collections/{name}/ingest")
+@router.post("/admin/rag/collections/{name}/ingest", dependencies=[_ADMIN])
 async def admin_ingest(name: str, files: list[UploadFile] = File(...),
                        metadata: str = Form(default="{}")) -> dict:
     meta = _parse_metadata(metadata)
@@ -744,3 +775,94 @@ def _parse_metadata(raw: str) -> dict:
     if not isinstance(data, dict):
         raise HTTPException(400, "metadata deve ser um objeto JSON")
     return data
+
+
+# ============================================================================
+# Gestão de usuários (admin) — ADR-004
+# ============================================================================
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_VALID_ROLES = {"admin", "user"}
+
+
+def _public_user(u: dict) -> dict:
+    """Representação pública — NUNCA inclui password_hash."""
+    return {"id": u["id"], "email": u["email"], "display_name": u.get("display_name", ""),
+            "role": str(u.get("role", "user")), "disabled": bool(u.get("disabled_at"))}
+
+
+def _check_email(email: str) -> str:
+    norm = (email or "").strip().lower()
+    if not _EMAIL_RE.match(norm):
+        raise HTTPException(422, "E-mail inválido.")
+    return norm
+
+
+def _check_password(password: str) -> None:
+    p = password or ""
+    if len(p) < 8 or not re.search(r"[A-Za-z]", p) or not re.search(r"\d", p):
+        raise HTTPException(422, "Senha fraca: use ao menos 8 caracteres, com letras e números.")
+
+
+def _check_role(role: str) -> str:
+    if role not in _VALID_ROLES:
+        raise HTTPException(422, "Papel inválido (use 'admin' ou 'user').")
+    return role
+
+
+@router.get("/admin/users", dependencies=[_ADMIN])
+async def admin_list_users() -> list[dict]:
+    return [_public_user(u) for u in get_store().list_users()]
+
+
+@router.post("/admin/users", dependencies=[_ADMIN], status_code=201)
+async def admin_create_user(body: AdminCreateUserRequest) -> dict:
+    email = _check_email(body.email)
+    _check_password(body.password)
+    role = _check_role(body.role)
+    user = {"id": f"usr-{uuid.uuid4().hex[:12]}", "email": email,
+            "password_hash": hash_password(body.password),
+            "display_name": (body.display_name or "").strip(), "role": role}
+    try:
+        get_store().create_user(user)
+    except ValueError:
+        raise HTTPException(409, "E-mail já cadastrado.") from None
+    AuditTrail().log_event("admin_user_created", status="ok", detail={"user_id": user["id"]})
+    return _public_user(user)
+
+
+@router.patch("/admin/users/{user_id}", dependencies=[_ADMIN])
+async def admin_update_user(user_id: str, body: AdminUpdateUserRequest) -> dict:
+    store = get_store()
+    if not store.get_user(user_id):
+        raise HTTPException(404, "usuário não encontrado")
+    fields: dict = {}
+    if body.display_name is not None:
+        fields["display_name"] = body.display_name.strip()
+    if body.role is not None:
+        fields["role"] = _check_role(body.role)
+    if body.password:
+        _check_password(body.password)
+        fields["password_hash"] = hash_password(body.password)
+    if body.disabled is not None:
+        fields["disabled_at"] = datetime.now(timezone.utc) if body.disabled else None
+    if not fields:
+        raise HTTPException(400, "nada a atualizar")
+    store.update_user(user_id, **fields)
+    AuditTrail().log_event("admin_user_updated", status="ok",
+                           detail={"user_id": user_id, "campos": sorted(fields)})
+    return _public_user(store.get_user(user_id))
+
+
+@router.delete("/admin/users/{user_id}", dependencies=[_ADMIN], status_code=204)
+async def admin_delete_user(
+    user_id: str, principal: Principal = Depends(current_user)
+) -> Response:
+    store = get_store()
+    if not store.get_user(user_id):
+        raise HTTPException(404, "usuário não encontrado")
+    # Não permite remover a própria conta (evita lockout do admin logado).
+    if principal is not None and principal.user_id == user_id:
+        raise HTTPException(400, "não é possível remover a própria conta")
+    store.delete_user(user_id)
+    AuditTrail().log_event("admin_user_deleted", status="ok", detail={"user_id": user_id})
+    return Response(status_code=204)

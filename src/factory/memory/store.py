@@ -36,6 +36,20 @@ class Store(Protocol):
     def memory_put(self, agent_id: str, project_id: str, key: str, value: Any) -> None: ...
     def memory_get(self, agent_id: str, project_id: str, key: str) -> Any | None: ...
 
+    # --- Identidade / autenticação do portal (ADR-004) ---
+    def create_user(self, user: dict[str, Any]) -> None: ...
+    def get_user_by_email(self, email: str) -> dict[str, Any] | None: ...
+    def get_user(self, user_id: str) -> dict[str, Any] | None: ...
+    def list_users(self) -> list[dict[str, Any]]: ...
+    def update_user(self, user_id: str, **fields: Any) -> None: ...
+    def delete_user(self, user_id: str) -> None: ...
+    def count_users(self) -> int: ...
+    def create_session(
+        self, token: str, user_id: str, expires_at: datetime
+    ) -> None: ...
+    def get_session_user(self, token: str) -> dict[str, Any] | None: ...
+    def delete_session(self, token: str) -> None: ...
+
     # --- Auditoria (append-only) ---
     def audit(self, entry: dict[str, Any]) -> None: ...
     def list_audit(self, project_id: str) -> list[dict[str, Any]]: ...
@@ -65,6 +79,8 @@ class MemoryBackend:
         self._memory: dict[tuple, Any] = {}
         self._audit: list[dict] = []
         self._usage: list[dict] = []
+        self._users: dict[str, dict] = {}       # id -> user (ADR-004)
+        self._sessions: dict[str, dict] = {}     # token -> {user_id, expires_at}
 
     def create_project(self, project: dict) -> None:
         with self._lock:
@@ -121,6 +137,82 @@ class MemoryBackend:
     def memory_get(self, agent_id: str, project_id: str, key: str) -> Any | None:
         with self._lock:
             return self._memory.get((agent_id, project_id, key))
+
+    # --- Identidade / autenticação do portal (ADR-004) ---
+    def create_user(self, user: dict) -> None:
+        with self._lock:
+            email = str(user["email"]).strip().lower()
+            if any(u["email"] == email for u in self._users.values()):
+                raise ValueError("email_already_registered")
+            u = dict(user)
+            u["email"] = email
+            u.setdefault("role", "user")
+            u.setdefault("display_name", "")
+            u.setdefault("created_at", datetime.utcnow().isoformat())
+            u.setdefault("disabled_at", None)
+            self._users[u["id"]] = u
+
+    def get_user_by_email(self, email: str) -> dict | None:
+        norm = str(email).strip().lower()
+        with self._lock:
+            for u in self._users.values():
+                if u["email"] == norm:
+                    return dict(u)
+        return None
+
+    def get_user(self, user_id: str) -> dict | None:
+        with self._lock:
+            u = self._users.get(user_id)
+            return dict(u) if u else None
+
+    def list_users(self) -> list[dict]:
+        with self._lock:
+            return sorted(
+                (dict(u) for u in self._users.values()),
+                key=lambda u: str(u.get("created_at", "")),
+            )
+
+    def update_user(self, user_id: str, **fields: Any) -> None:
+        with self._lock:
+            if user_id in self._users:
+                if "email" in fields and fields["email"]:
+                    fields["email"] = str(fields["email"]).strip().lower()
+                self._users[user_id].update(fields)
+                self._users[user_id]["updated_at"] = datetime.utcnow().isoformat()
+
+    def delete_user(self, user_id: str) -> None:
+        with self._lock:
+            self._users.pop(user_id, None)
+            for tok in [t for t, s in self._sessions.items() if s["user_id"] == user_id]:
+                self._sessions.pop(tok, None)
+
+    def count_users(self) -> int:
+        with self._lock:
+            return len(self._users)
+
+    def create_session(self, token: str, user_id: str, expires_at: datetime) -> None:
+        with self._lock:
+            self._sessions[token] = {
+                "user_id": user_id,
+                "expires_at": expires_at.isoformat(),
+            }
+
+    def get_session_user(self, token: str) -> dict | None:
+        with self._lock:
+            sess = self._sessions.get(token)
+            if not sess:
+                return None
+            if str(sess["expires_at"]) <= datetime.utcnow().isoformat():
+                self._sessions.pop(token, None)
+                return None
+            user = self._users.get(sess["user_id"])
+            if not user or user.get("disabled_at"):
+                return None
+            return dict(user)
+
+    def delete_session(self, token: str) -> None:
+        with self._lock:
+            self._sessions.pop(token, None)
 
     def audit(self, entry: dict) -> None:
         with self._lock:

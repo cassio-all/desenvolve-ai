@@ -8,7 +8,7 @@ Implementação local/open-source da arquitetura de referência Azure do diagram
 |---|---|---|---|
 | 1 | Portal de Submissão | ServiceNow | `frontend/` (aba Submissão) + `POST /api/submissions` |
 | 2 | Portal de Consumo | App Service | `frontend/` (aba Consumo) + `/apps/<id>/`, `/api/.../source`, `/docs` |
-| 3 | Segurança & Identidade | EntraID / Key Vault | API key (`api/deps.py`) + `.env` |
+| 3 | Segurança & Identidade | EntraID / Key Vault | Auth local: usuários + sessão por token (`api/auth.py`, `api/deps.py`), hash de senha (`security/passwords.py`); `X-API-Key` p/ máquina — ver ADR-004 |
 | 4 | API Management | Azure APIM | FastAPI + slowapi (`api/main.py`) |
 | 5 | Orquestrador de Agentes | Container Apps / AKS | LangGraph (`orchestration/graph.py`) |
 | 6 | Fila de Eventos | Service Bus | `BackgroundTasks` (sync) **ou Redis Streams** (`orchestration/messaging/`, MSG-ORCH-001) |
