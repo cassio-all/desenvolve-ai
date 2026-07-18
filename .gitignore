@@ -222,3 +222,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Artefatos gerados por projeto (runtime do pipeline) — recriáveis, NÃO versionar.
+data/projects/
+
+# IDEs (JetBrains)
+.idea/
+.junie/
