@@ -34,6 +34,22 @@ def _required_by_slug(domain_model: dict) -> dict[str, list[tuple[str, str]]]:
     return out
 
 
+def _smoke_auth(client) -> dict[str, str]:
+    """Autentica na app gerada (registra o 1º usuário e devolve o header Bearer).
+
+    Apps geradas exigem sessão nas escritas (auth enforçada). Se a app não tiver rotas de
+    auth (formato antigo), devolve {} e as escritas seguem sem token.
+    """
+    body = {"email": "smoke@example.com", "password": "Smoke1234", "displayName": "Smoke"}
+    r = client.post("/v1/auth/register", json=body)
+    if r.status_code == 201 and isinstance(r.json(), dict) and r.json().get("token"):
+        return {"Authorization": "Bearer " + r.json()["token"]}
+    r = client.post("/v1/auth/login", json={"email": body["email"], "password": body["password"]})
+    if r.status_code == 200 and r.json().get("token"):
+        return {"Authorization": "Bearer " + r.json()["token"]}
+    return {}
+
+
 def _load_client(main_py: Path):
     import sys
 
@@ -58,6 +74,7 @@ def _run_backend_checks(ws: Path, client, checks: list[dict], failures: list[str
             failures.append(f"{label} -> {status}")
 
     _record("GET /health", client.get("/health").status_code)
+    auth = _smoke_auth(client)   # sessão para as escritas (apps geradas exigem auth)
 
     dm_path = ws / "specs" / "domain-model.json"
     domain_model = json.loads(dm_path.read_text("utf-8")) if dm_path.is_file() else {}
@@ -79,7 +96,7 @@ def _run_backend_checks(ws: Path, client, checks: list[dict], failures: list[str
                 elif method == "POST":
                     slug = (re.match(r"/v1/(.+?)s$", path) or [None, ""])[1]
                     payload = {n: _sample_value(t) for n, t in required_by_slug.get(slug, [])}
-                    resp = client.post(path, json=payload)
+                    resp = client.post(path, json=payload, headers=auth)
                 elif method == "GET":
                     resp = client.get(path)
                 else:
@@ -162,6 +179,18 @@ def run_qa(workspace: str | Path) -> dict[str, Any]:
 
     case("contrato: GET /health → 200", client.get("/health").status_code == 200)
 
+    # Autenticação da app gerada (quando presente): registro/login e proteção das escritas.
+    auth = _smoke_auth(client)
+    if auth:
+        case("auth: login com credencial válida → 200",
+             client.post("/v1/auth/login",
+                         json={"email": "smoke@example.com", "password": "Smoke1234"}
+                         ).status_code == 200)
+        case("auth: login inválido → 401",
+             client.post("/v1/auth/login",
+                         json={"email": "smoke@example.com", "password": "errada99"}
+                         ).status_code == 401)
+
     dm_path = ws / "specs" / "domain-model.json"
     domain_model = json.loads(dm_path.read_text("utf-8")) if dm_path.is_file() else {}
     for slug, req in _required_by_slug(domain_model).items():
@@ -170,12 +199,15 @@ def run_qa(workspace: str | Path) -> dict[str, Any]:
         case(f"contrato: {col}/inexistente → 404",
              client.get(f"{col}/999999").status_code == 404)
         valid = {n: _sample_value(t) for n, t in req}
+        if auth:   # escrita protegida: sem token → 401
+            case(f"auth: criar {slug} sem sessão → 401",
+                 client.post(col, json=valid).status_code == 401)
         case(f"regra: criar {slug} válido → 201",
-             client.post(col, json=valid).status_code == 201)
+             client.post(col, json=valid, headers=auth).status_code == 201)
         if req:
             case(f"regra: {slug} sem obrigatórios → 422",
-                 client.post(col, json={}).status_code == 422)
+                 client.post(col, json={}, headers=auth).status_code == 422)
         if any(n == "valor" for n, _ in req):
             case(f"regra: {slug} valor>0 → 422",
-                 client.post(col, json={**valid, "valor": 0}).status_code == 422)
+                 client.post(col, json={**valid, "valor": 0}, headers=auth).status_code == 422)
     return _qa_result(cases)

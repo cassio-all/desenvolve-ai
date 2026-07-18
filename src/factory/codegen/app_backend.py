@@ -21,10 +21,14 @@ regras de negócio (obrigatórios, valor > 0) e erros em application/problem+jso
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
+import re
+import secrets
 from pathlib import Path
 
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Header, Response
 from fastapi.responses import JSONResponse
 '''
 
@@ -94,6 +98,187 @@ def seed_catalog():
             "total_records": sum(len(v) for v in STORE.values())}
 
 
+# ---- Autenticação e usuários (gerado; in-memory, demonstração) ----
+# Senha com hash adaptativo (scrypt, stdlib — sem dependência extra). Sessão por token opaco.
+# O PRIMEIRO usuário registrado vira administrador (habilita a gestão de usuários).
+_USERS = {}       # email -> {id, email, password_hash, display_name, role, disabled}
+_SESSIONS = {}    # token -> email
+_USER_SEQ = 0
+_EMAIL_RE = re.compile(r"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
+
+
+def _hash_pw(plain):
+    salt = secrets.token_bytes(16)
+    dk = hashlib.scrypt(plain.encode("utf-8"), salt=salt, n=16384, r=8, p=1, dklen=32)
+    return "scrypt$16384$8$1$" + salt.hex() + "$" + dk.hex()
+
+
+def _verify_pw(plain, hashed):
+    try:
+        _, n, r, p, salt_hex, dk_hex = hashed.split("$")
+        dk = hashlib.scrypt(plain.encode("utf-8"), salt=bytes.fromhex(salt_hex),
+                            n=int(n), r=int(r), p=int(p), dklen=len(dk_hex) // 2)
+        return hmac.compare_digest(dk.hex(), dk_hex)
+    except Exception:
+        return False
+
+
+def _weak_pw(password):
+    return (len(password) < 8 or not re.search(r"[A-Za-z]", password)
+            or not re.search(r"\\d", password))
+
+
+def _public_user(u):
+    return {"id": u["id"], "email": u["email"], "displayName": u.get("display_name", ""),
+            "role": u.get("role", "user"), "disabled": bool(u.get("disabled"))}
+
+
+def _bearer(authorization):
+    if not authorization or not authorization.lower().startswith("bearer "):
+        return None
+    email = _SESSIONS.get(authorization[7:].strip())
+    if not email:
+        return None
+    u = _USERS.get(email)
+    if not u or u.get("disabled"):
+        return None
+    return u
+
+
+def _new_session(email):
+    token = secrets.token_urlsafe(32)
+    _SESSIONS[token] = email
+    return token
+
+
+@app.post("/v1/auth/register", status_code=201)
+def _auth_register(payload: dict):
+    global _USER_SEQ
+    email = (payload.get("email") or "").strip().lower()
+    password = payload.get("password") or ""
+    if not _EMAIL_RE.match(email):
+        return _problem(422, "Unprocessable Content", "e-mail inválido")
+    if _weak_pw(password):
+        return _problem(422, "Unprocessable Content", "senha fraca (mín. 8, letras e números)")
+    if email in _USERS:
+        return _problem(409, "Conflict", "e-mail já cadastrado")
+    _USER_SEQ += 1
+    role = "admin" if not _USERS else "user"
+    u = {"id": _USER_SEQ, "email": email, "password_hash": _hash_pw(password),
+         "display_name": (payload.get("displayName") or payload.get("name") or "").strip(),
+         "role": role, "disabled": False}
+    _USERS[email] = u
+    return {"token": _new_session(email), "user": _public_user(u)}
+
+
+@app.post("/v1/auth/login")
+def _auth_login(payload: dict):
+    email = (payload.get("email") or "").strip().lower()
+    u = _USERS.get(email)
+    if not u or u.get("disabled") or not _verify_pw(payload.get("password") or "", u["password_hash"]):
+        return _problem(401, "Unauthorized", "credenciais inválidas")
+    return {"token": _new_session(email), "user": _public_user(u)}
+
+
+@app.post("/v1/auth/logout", status_code=204)
+def _auth_logout(authorization: str = Header(default=None)):
+    if authorization and authorization.lower().startswith("bearer "):
+        _SESSIONS.pop(authorization[7:].strip(), None)
+    return Response(status_code=204)
+
+
+@app.get("/v1/auth/me")
+def _auth_me(authorization: str = Header(default=None)):
+    u = _bearer(authorization)
+    if not u:
+        return _problem(401, "Unauthorized", "autenticação necessária")
+    return _public_user(u)
+
+
+def _require_admin(authorization):
+    u = _bearer(authorization)
+    if not u:
+        return None, _problem(401, "Unauthorized", "autenticação necessária")
+    if u.get("role") != "admin":
+        return None, _problem(403, "Forbidden", "somente administradores")
+    return u, None
+
+
+def _find_user(user_id):
+    for x in _USERS.values():
+        if int(x["id"]) == user_id:
+            return x
+    return None
+
+
+@app.get("/v1/users")
+def _users_list(authorization: str = Header(default=None)):
+    _u, err = _require_admin(authorization)
+    if err:
+        return err
+    return {"items": [_public_user(x) for x in _USERS.values()], "total": len(_USERS)}
+
+
+@app.post("/v1/users", status_code=201)
+def _users_create(payload: dict, authorization: str = Header(default=None)):
+    global _USER_SEQ
+    _u, err = _require_admin(authorization)
+    if err:
+        return err
+    email = (payload.get("email") or "").strip().lower()
+    password = payload.get("password") or ""
+    if not _EMAIL_RE.match(email):
+        return _problem(422, "Unprocessable Content", "e-mail inválido")
+    if _weak_pw(password):
+        return _problem(422, "Unprocessable Content", "senha fraca (mín. 8, letras e números)")
+    if email in _USERS:
+        return _problem(409, "Conflict", "e-mail já cadastrado")
+    _USER_SEQ += 1
+    role = payload.get("role") if payload.get("role") in ("admin", "user") else "user"
+    nu = {"id": _USER_SEQ, "email": email, "password_hash": _hash_pw(password),
+          "display_name": (payload.get("displayName") or "").strip(),
+          "role": role, "disabled": False}
+    _USERS[email] = nu
+    return _public_user(nu)
+
+
+@app.patch("/v1/users/{user_id}")
+def _users_update(user_id: int, payload: dict, authorization: str = Header(default=None)):
+    admin, err = _require_admin(authorization)
+    if err:
+        return err
+    tgt = _find_user(user_id)
+    if not tgt:
+        return _problem(404, "Not Found", instance="/v1/users/" + str(user_id))
+    if "displayName" in payload:
+        tgt["display_name"] = (payload.get("displayName") or "").strip()
+    if payload.get("role") in ("admin", "user"):
+        tgt["role"] = payload["role"]
+    if payload.get("password"):
+        if _weak_pw(payload["password"]):
+            return _problem(422, "Unprocessable Content", "senha fraca")
+        tgt["password_hash"] = _hash_pw(payload["password"])
+    if "disabled" in payload:
+        tgt["disabled"] = bool(payload["disabled"])
+    return _public_user(tgt)
+
+
+@app.delete("/v1/users/{user_id}", status_code=204)
+def _users_delete(user_id: int, authorization: str = Header(default=None)):
+    admin, err = _require_admin(authorization)
+    if err:
+        return err
+    if int(admin["id"]) == user_id:
+        return _problem(400, "Bad Request", "não é possível remover a própria conta")
+    tgt = _find_user(user_id)
+    if not tgt:
+        return _problem(404, "Not Found", instance="/v1/users/" + str(user_id))
+    _USERS.pop(tgt["email"], None)
+    for t in [t for t, e in _SESSIONS.items() if e == tgt["email"]]:
+        _SESSIONS.pop(t, None)
+    return Response(status_code=204)
+
+
 def _register(entity, slug):
     col = "/v1/" + slug + "s"
     item = col + "/{item_id}"
@@ -104,7 +289,9 @@ def _register(entity, slug):
         return {"items": rows[: max(1, min(limit, 200))], "total": len(rows)}
 
     @app.post(col, status_code=201)
-    def _create(payload: dict, response: Response):
+    def _create(payload: dict, response: Response, authorization: str = Header(default=None)):
+        if not _bearer(authorization):
+            return _problem(401, "Unauthorized", "autenticação necessária")
         errors = _validate(entity, payload)
         if errors:
             return _problem(422, "Unprocessable Content", "validação falhou", errors=errors)
@@ -123,7 +310,9 @@ def _register(entity, slug):
         return _problem(404, "Not Found", instance=col + "/" + str(item_id))
 
     @app.patch(item)
-    def _update(item_id: int, payload: dict):
+    def _update(item_id: int, payload: dict, authorization: str = Header(default=None)):
+        if not _bearer(authorization):
+            return _problem(401, "Unauthorized", "autenticação necessária")
         for r in STORE.get(entity, []):
             if int(r.get("id", -1)) == item_id:
                 r.update({k: v for k, v in payload.items() if k != "id"})
@@ -131,7 +320,9 @@ def _register(entity, slug):
         return _problem(404, "Not Found", instance=col + "/" + str(item_id))
 
     @app.delete(item, status_code=204)
-    def _delete(item_id: int):
+    def _delete(item_id: int, authorization: str = Header(default=None)):
+        if not _bearer(authorization):
+            return _problem(401, "Unauthorized", "autenticação necessária")
         rows = STORE.get(entity, [])
         for i, r in enumerate(rows):
             if int(r.get("id", -1)) == item_id:

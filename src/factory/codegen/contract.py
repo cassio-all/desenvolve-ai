@@ -19,7 +19,9 @@ def _input_type(field_type: str) -> str:
 
 
 def _screen_type(kind: str) -> str:
-    return {"auth": "hub", "list": "list", "generic": "list",
+    # 'auth' é tipo próprio: o front gerado trata login/registro por um gate fixo e NÃO
+    # renderiza a tela de auth do contrato como navegação (evita tela inerte duplicada).
+    return {"auth": "auth", "list": "list", "generic": "list",
             "create": "form", "detail": "detail"}.get(kind, "hub")
 
 
@@ -46,9 +48,9 @@ def build_app_contract(project_id: str, screens: list[dict], domain_model: dict,
     for s in screens:
         kind = s.get("kind", "generic")
         sid = s.get("id") or "tela"
-        if entry is None:
-            entry = sid
         stype = _screen_type(kind)
+        if entry is None and stype != "auth":
+            entry = sid   # a entrada é a 1ª tela navegável (auth é tratada pelo gate fixo)
         cs: dict[str, Any] = {"id": sid, "title": s.get("name") or sid, "type": stype,
                               "purpose": s.get("purpose", ""), "binds": []}
         calls = s.get("api_calls", []) or []

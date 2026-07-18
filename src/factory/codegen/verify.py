@@ -27,6 +27,11 @@ PORTAL_MARKERS: tuple[str, ...] = (
 
 _SCAN_SUFFIXES = (".html", ".js", ".css", ".py")
 
+# Entidades de INFRAESTRUTURA de autenticação (presentes em TODA app gerada: login, gestão
+# de usuários) — não diferenciam um produto do outro, então são excluídas da comparação de
+# dissimilaridade entre projetos.
+_INFRA_ENTITIES: frozenset[str] = frozenset({"user", "auth", "session"})
+
 
 def check_isolation(files: dict[str, str]) -> dict[str, Any]:
     """Garante que os arquivos da app não contêm branding/JS/CSS do portal da fábrica."""
@@ -74,8 +79,9 @@ def _jaccard(a: set[str], b: set[str]) -> float:
 def divergence(front_a: str, front_b: str, back_a: str = "", back_b: str = "") -> dict[str, Any]:
     """Compara dois projetos gerados e resume a divergência (produtos distintos?)."""
     scr_a, scr_b = screens_in(front_a), screens_in(front_b)
-    ent_a = entities_in(front_a) | entities_in(back_a)
-    ent_b = entities_in(front_b) | entities_in(back_b)
+    # Compara só entidades de DOMÍNIO (a infraestrutura de auth é comum a todas as apps).
+    ent_a = (entities_in(front_a) | entities_in(back_a)) - _INFRA_ENTITIES
+    ent_b = (entities_in(front_b) | entities_in(back_b)) - _INFRA_ENTITIES
     screen_jaccard = _jaccard(scr_a, scr_b)
     entity_jaccard = _jaccard(ent_a, ent_b)
     distinct = (
