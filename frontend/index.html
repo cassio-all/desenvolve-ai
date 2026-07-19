@@ -338,16 +338,14 @@
       </div>
     </section>
 
-    <!-- ===================== CONFIGURAÇÃO (admin — stub) ===================== -->
+    <!-- ===================== CONFIGURAÇÃO (admin) ===================== -->
     <section id="config" class="panel">
       <h2 class="section-title">Configuração</h2>
-      <p class="section-sub">Orçamento, roteamento/fallback de modelos e limites da fábrica.</p>
-      <div class="config-stub">
-        <p>⚙️ Esta área depende de endpoints de configuração ainda não expostos pela API
-          (orçamento FinOps, política de roteamento/fallback, limites de concorrência).</p>
-        <p class="section-sub"><b>TODO (backend):</b> expor <code>GET/PUT /api/admin/config</code>
-          para editar aqui; hoje os valores vêm de <code>.env</code>/<code>config.py</code>.</p>
-      </div>
+      <p class="section-sub">Orçamento (FinOps), limites de concorrência e política de
+        roteamento/execução da fábrica — aplicado em tempo real e persistido.</p>
+      <form id="configForm" class="config-form">
+        <p class="section-sub">Carregando…</p>
+      </form>
     </section>
     </main>
   </div>

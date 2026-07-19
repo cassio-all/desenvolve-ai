@@ -628,3 +628,26 @@ body.is-admin .tab-admin-only { display: inline-flex; }
   box-shadow: var(--shadow); z-index: 100; opacity: 0; pointer-events: none;
   transition: opacity .2s ease, transform .2s ease; max-width: 90vw; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===================== Configuração (admin) ===================== */
+.config-form { display: flex; flex-direction: column; gap: 18px; max-width: 720px; }
+.config-group { border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); padding: 16px 18px 18px; margin: 0; }
+.config-group legend { padding: 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--muted); }
+.config-row { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 9px 0; border-bottom: 1px solid var(--border); }
+.config-group .config-row:last-child { border-bottom: 0; }
+.config-label { font-size: 14px; color: var(--text); flex: 1; }
+.config-row input[type="number"], .config-row input[type="text"], .config-row select {
+  width: 190px; background: var(--surface-solid); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 10px;
+  font-size: 14px; font-variant-numeric: tabular-nums; }
+.config-row input:focus, .config-row select:focus {
+  outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.config-switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px;
+  color: var(--muted); cursor: pointer; }
+.config-actions { display: flex; align-items: center; gap: 14px; }
+.config-status { font-size: 13px; font-weight: 600; }
+.config-status.ok { color: var(--ok); }
+.config-status.err { color: var(--err); }

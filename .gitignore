@@ -226,6 +226,9 @@ __marimo__/
 # Artefatos gerados por projeto (runtime do pipeline) — recriáveis, NÃO versionar.
 data/projects/
 
+# Overrides de configuração editados no portal (admin) — estado runtime local, NÃO versionar.
+data/runtime_config.json
+
 # IDEs (JetBrains)
 .idea/
 .junie/

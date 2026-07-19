@@ -151,7 +151,7 @@ const ADMIN_MENU = [
   { route: "admin/audit",    ico: "📜", label: "Auditoria & Governança" },
   { group: "Gestão" },
   { route: "admin/users",    ico: "👥", label: "Usuários" },
-  { route: "admin/config",   ico: "⚙️", label: "Configuração", disabled: true },
+  { route: "admin/config",   ico: "⚙️", label: "Configuração" },
 ];
 
 let _route = null;         // rota ativa (ex.: "app/track")
@@ -1270,6 +1270,7 @@ function refreshActive() {
   if (t === "monitoring") return loadMonitoring();
   if (t === "admin") return loadAdmin();
   if (t === "users") return loadUsers();
+  if (t === "config") return loadConfig();
   return Promise.resolve();
 }
 
@@ -1455,6 +1456,109 @@ $("#userCreateForm").addEventListener("submit", async (e) => {
     await loadUsers();
   } catch (err) {
     showAuthError("userError", err.message || "Não foi possível criar o usuário.");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ============================================================================
+// Configuração da fábrica (admin) — GET/PUT /api/admin/config
+// ============================================================================
+let _configValues = {};   // valores carregados (baseline para o diff no salvar)
+
+async function loadConfig() {
+  if (!_isAdmin) return;
+  const form = $("#configForm");
+  try {
+    const cfg = await api("/api/admin/config");
+    _configValues = cfg.values || {};
+    form.innerHTML = renderConfigForm(cfg.fields || [], _configValues);
+  } catch (err) {
+    form.innerHTML = `<p class="auth-error">${_esc(err.message)}</p>`;
+  }
+}
+
+function renderConfigForm(fields, values) {
+  const order = [];
+  const byGroup = {};
+  for (const f of fields) {
+    if (!byGroup[f.group]) { byGroup[f.group] = []; order.push(f.group); }
+    byGroup[f.group].push(f);
+  }
+  const groups = order.map((g) => {
+    const rows = byGroup[g].map((f) => configField(f, values[f.key])).join("");
+    return `<fieldset class="config-group"><legend>${_esc(g)}</legend>${rows}</fieldset>`;
+  });
+  return groups.join("")
+    + `<div class="config-actions">
+         <button type="submit" class="btn-primary" id="configSave">Salvar alterações</button>
+         <span class="config-status" id="configStatus" role="status" aria-live="polite"></span>
+       </div>`;
+}
+
+function configField(f, value) {
+  const id = "cfg_" + f.key;
+  let input;
+  if (f.type === "bool") {
+    input = `<label class="config-switch"><input type="checkbox" id="${id}" data-key="${f.key}"`
+      + ` data-type="bool"${value ? " checked" : ""} /><span>ativado</span></label>`;
+  } else if (f.type === "enum") {
+    const opts = (f.choices || []).map((c) =>
+      `<option value="${_esc(c)}"${String(value) === String(c) ? " selected" : ""}>${_esc(c)}</option>`).join("");
+    input = `<select id="${id}" data-key="${f.key}" data-type="enum">${opts}</select>`;
+  } else if (f.type === "string") {
+    input = `<input type="text" id="${id}" data-key="${f.key}" data-type="string"`
+      + ` value="${_esc(String(value ?? ""))}" />`;
+  } else {
+    const step = f.type === "int" ? "1" : (f.step || "any");
+    const min = f.min != null ? ` min="${f.min}"` : "";
+    const max = f.max != null ? ` max="${f.max}"` : "";
+    input = `<input type="number" id="${id}" data-key="${f.key}" data-type="${f.type}"`
+      + ` step="${step}"${min}${max} value="${_esc(String(value ?? ""))}" />`;
+  }
+  return `<label class="config-row" for="${id}"><span class="config-label">${_esc(f.label)}</span>${input}</label>`;
+}
+
+function _readConfigInput(el) {
+  const t = el.dataset.type;
+  if (t === "bool") return el.checked;
+  if (t === "int") return el.value === "" ? "" : parseInt(el.value, 10);
+  if (t === "float") return el.value === "" ? "" : parseFloat(el.value);
+  return el.value;
+}
+
+function setConfigStatus(msg, kind) {
+  const el = $("#configStatus");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "config-status" + (kind ? " " + kind : "");
+}
+
+// Submit delegado no document (o formulário é re-renderizado a cada carregamento).
+document.addEventListener("submit", async (e) => {
+  if (e.target.id !== "configForm") return;
+  e.preventDefault();
+  const btn = $("#configSave");
+  const changes = {};
+  $$("#configForm [data-key]").forEach((el) => {
+    const v = _readConfigInput(el);
+    if (v === "" || v === null || Number.isNaN(v)) return;   // ignora vazio/incompleto
+    if (JSON.stringify(v) !== JSON.stringify(_configValues[el.dataset.key])) {
+      changes[el.dataset.key] = v;
+    }
+  });
+  if (!Object.keys(changes).length) { setConfigStatus("Nada alterado.", "ok"); return; }
+  btn.disabled = true;
+  setConfigStatus("Salvando…", "");
+  try {
+    const cfg = await api("/api/admin/config", {
+      method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(changes),
+    });
+    _configValues = cfg.values || {};
+    setConfigStatus("✓ Configuração salva e aplicada.", "ok");
+  } catch (err) {
+    setConfigStatus(err.message || "Falha ao salvar.", "err");
   } finally {
     btn.disabled = false;
   }

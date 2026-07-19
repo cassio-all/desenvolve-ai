@@ -44,6 +44,11 @@ async def lifespan(app: FastAPI):
     fora (make down / make down-all / trap do make run), não pela API."""
     log.info("api_startup", offline=settings.factory_offline)
     try:
+        from factory.api.runtime_config import apply_overrides
+        apply_overrides()  # reaplica orçamento/limites/roteamento editados no portal
+    except Exception as exc:  # noqa: BLE001 — override inválido nunca derruba o boot
+        log.warning("runtime_config_error", reason=repr(exc))
+    try:
         from factory.api.auth import seed_bootstrap_admin
         seed_bootstrap_admin()
     except Exception as exc:  # noqa: BLE001 — seed nunca derruba o boot

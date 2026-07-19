@@ -8,11 +8,13 @@ import uuid
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 
+from factory.api import runtime_config
 from factory.api.deps import (
     Principal,
     current_user,
@@ -866,3 +868,26 @@ async def admin_delete_user(
     store.delete_user(user_id)
     AuditTrail().log_event("admin_user_deleted", status="ok", detail={"user_id": user_id})
     return Response(status_code=204)
+
+
+# ============================================================================
+# Configuração da fábrica (admin) — orçamento FinOps, limites e roteamento
+# ============================================================================
+# Subconjunto seguro das Settings (nunca segredos/DSNs/chaves). Ver api/runtime_config.py.
+
+
+@router.get("/admin/config", dependencies=[_ADMIN])
+async def admin_get_config() -> dict:
+    """Config efetiva editável (schema dos campos + valores atuais)."""
+    return runtime_config.effective_config()
+
+
+@router.put("/admin/config", dependencies=[_ADMIN])
+async def admin_update_config(body: dict[str, Any]) -> dict:
+    """Valida, persiste e aplica alterações em tempo real. Retorna a config efetiva."""
+    try:
+        config, changed = runtime_config.update_config(body)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    AuditTrail().log_event("admin_config_updated", status="ok", detail={"campos": changed})
+    return config
