@@ -109,15 +109,23 @@ def make_node(spec: AgentSpec, router: ModelRouter) -> Callable[[FactoryState], 
         if wp:
             prompt = work_package_prompt(wp) + "\n\n" + prompt
 
-        # ---- Validação de SAÍDA (contrato do kind produzido) ----
-        # O produtor declara, no próprio artefato, se cumpriu o contrato do seu kind. O
-        # binding confere que a saída casa com o expected_output do work-package do PM.
+        # ---- Validação de SAÍDA (contrato do kind produzido) + binding do work-package ----
+        # O produtor declara, no próprio artefato, se cumpriu o contrato do seu kind. Quando
+        # o PM atribuiu um work-package, VINCULAMOS o WPC (antes só advisory) a um resultado
+        # mecânico: a saída deve casar com o `expected_output` E satisfazer o contrato do kind
+        # (aceite verificável). `wp.satisfied=False` é uma quebra do work-package atribuído.
         output_errors = validate_artifact(spec.produces, content)
+        wp_satisfied = True
         if isinstance(content, dict):
             contract_status: dict[str, Any] = {
                 "kind": spec.produces, "valid": not output_errors, "errors": output_errors}
-            if wp and wp.get("expected_output") and wp["expected_output"] != spec.produces:
-                contract_status["wp_expected"] = wp["expected_output"]
+            if wp:
+                expected = wp.get("expected_output") or ""
+                output_matches = expected in ("", spec.produces)
+                wp_satisfied = output_matches and not output_errors
+                contract_status["wp"] = {
+                    "expected_output": expected, "output_matches": output_matches,
+                    "satisfied": wp_satisfied}
             content["_contract"] = contract_status
 
         # Enriquecimento pelo modelo (via router: fallback + governança de tokens).
@@ -176,6 +184,10 @@ def make_node(spec: AgentSpec, router: ModelRouter) -> Callable[[FactoryState], 
         if output_errors:
             update["events"].append(
                 f"{spec.id} ⚠ saída incompleta ({spec.produces}): " + "; ".join(output_errors))
+        if wp and not wp_satisfied:
+            update["events"].append(
+                f"{spec.id} ⚠ work-package não satisfeito (esperado "
+                f"{wp.get('expected_output') or spec.produces})")
         if blocked:
             update["blocked"] = True
             update["needs_more_info"] = True
