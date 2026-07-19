@@ -22,6 +22,15 @@ from factory.codegen.app_tests import render_app_tests
 from factory.codegen.contract import build_app_contract, validate_contract
 from factory.codegen.smoke import run_qa
 from factory.config import get_settings
+from factory.contracts.handoff import (
+    HandoffContract,
+    HandoffValidation,
+    ProjectBaseline,
+    build_baseline,
+    build_handoff_contract,
+    build_work_packages,
+    validate_handoff,
+)
 from factory.data.synthetic import build_seed_bundle, infer_entities
 from factory.docs.generator import build_docs, docs_cite_domain
 from factory.domain import vocab
@@ -201,7 +210,21 @@ def _intake_builder(state: FactoryState) -> tuple:
     )
     summary = (f"BC {bc_total}% ({bc['classification']}), "
                f"Navegação {ux_display} → {decision}")
-    return prompt, content, {}, summary
+
+    # Handoff-contract tipado (01 → 02): pacote rico + rastreabilidade, tudo não fornecido
+    # marcado como inferência. Vai no estado (via __state__) e também como arquivo auditável.
+    handoff = build_handoff_contract(
+        state["project_id"], s, decision=decision, suggested_name=suggested_name,
+        entities=infer_entities(s), navigation_mode=navigation_mode,
+        recommended_skills=list(_CATALOG_SKILLS),
+        blockers=([f"Business Case {bc_total}% < corte {CUTOFF}%"]
+                  if decision == "needs_more_info" else []),
+        pending_validations=gaps,
+    )
+    content["__state__"] = {"handoff_contract": handoff.model_dump()}
+    files = {"artifacts/handoff-contract.json":
+             json.dumps(handoff.model_dump(), ensure_ascii=False, indent=2)}
+    return prompt, content, files, summary
 
 
 def _intake_gate(state: FactoryState, content: dict) -> tuple[bool, str]:
@@ -296,7 +319,36 @@ def _pm_builder(state: FactoryState) -> tuple:
         "para as que faltam, justifique a criação. Skills necessárias: "
         f"{required}. Existentes: {existing}. A criar: {to_create}."
     )
-    summary = f"skills ok={len(existing)}, criadas={len(to_create)}"
+    # Recebe e VALIDA o handoff-contract do 01; estabelece a baseline e distribui os
+    # work-package-contracts (02 → agentes). Validação é informativa: o gate de bloqueio
+    # continua sendo o G1 (_pm_gate), preservando o comportamento existente.
+    hc_dict = state.get("handoff_contract") or {}
+    if hc_dict:
+        validation = validate_handoff(hc_dict)
+        contract = HandoffContract.model_validate(hc_dict)
+        baseline = build_baseline(contract)
+        work_packages = {aid: wp.model_dump()
+                         for aid, wp in build_work_packages(contract).items()}
+    else:
+        validation = HandoffValidation(
+            result="conditionally_accepted",
+            reasons=["intake não emitiu handoff-contract — planejando a partir da submissão"])
+        baseline = ProjectBaseline(project_id=state["project_id"])
+        work_packages = {}
+
+    content["handoff_validation"] = validation.model_dump()
+    content["baseline_state"] = baseline.state.value
+    content["work_packages_index"] = sorted(work_packages)
+    content["__state__"] = {"baseline": baseline.model_dump(), "work_packages": work_packages}
+
+    files["artifacts/project-baseline.json"] = json.dumps(
+        baseline.model_dump(), ensure_ascii=False, indent=2)
+    for aid, wp in work_packages.items():
+        files[f"artifacts/work-packages/{aid}.json"] = json.dumps(
+            wp, ensure_ascii=False, indent=2)
+
+    summary = (f"skills ok={len(existing)}, criadas={len(to_create)}; "
+               f"handoff={validation.result}, WPs={len(work_packages)}")
     return prompt, content, files, summary
 
 

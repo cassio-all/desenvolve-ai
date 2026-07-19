@@ -115,11 +115,18 @@ def compute_waves(agents: list[AgentSpec]) -> list[list[AgentSpec]]:
 
 
 def _wave_snapshot(state: FactoryState) -> dict[str, Any]:
-    """Snapshot consolidado passado à onda (cópia dos artefatos; `blocked` limpo)."""
+    """Snapshot consolidado passado à onda (cópia dos artefatos; `blocked` limpo).
+
+    Encaminha também os contratos tipados (handoff/baseline/work_packages) para que o
+    work-package de cada agente chegue à onda mesmo no executor assíncrono.
+    """
     return {
         "project_id": state["project_id"],
         "submission": state.get("submission", {}),
         "artifacts": list(state.get("artifacts", [])),   # cópia: agentes só leem
+        "handoff_contract": state.get("handoff_contract", {}),
+        "baseline": state.get("baseline", {}),
+        "work_packages": state.get("work_packages", {}),
         "events": [], "blocked": False,
     }
 

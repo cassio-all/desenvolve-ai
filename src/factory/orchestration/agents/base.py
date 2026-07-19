@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+from factory.contracts.handoff import work_package_prompt
 from factory.governance.audit import AuditTrail
 from factory.memory.agent_memory import AgentMemory
 from factory.memory.store import get_store
@@ -68,6 +69,17 @@ def make_node(spec: AgentSpec, router: ModelRouter) -> Callable[[FactoryState], 
         t0 = time.perf_counter()
 
         prompt, content, files, summary = spec.builder(state)
+
+        # Campos tipados de estado que o builder queira propagar (ex.: 01 → handoff_contract,
+        # 02 → baseline/work_packages). Removidos do content persistido; entram no update.
+        extra_state = content.pop("__state__", None) if isinstance(content, dict) else None
+
+        # Consumo do contrato: se o PM emitiu um work-package para este agente, injeta-o no
+        # prompt (contexto direcionado). Só afeta o enriquecimento do modelo — a lógica
+        # determinística do builder permanece inalterada.
+        wp = (state.get("work_packages") or {}).get(spec.id)
+        if wp:
+            prompt = work_package_prompt(wp) + "\n\n" + prompt
 
         # Enriquecimento pelo modelo (via router: fallback + governança de tokens).
         route = router.route(
@@ -132,6 +144,10 @@ def make_node(spec: AgentSpec, router: ModelRouter) -> Callable[[FactoryState], 
         for key in ("app_url", "source_url", "docs_url", "go_live"):
             if key in content:
                 update[key] = content[key]
+
+        # Campos tipados de estado (handoff_contract/baseline/work_packages) propagados.
+        if extra_state:
+            update.update(extra_state)
 
         # Telemetria de estágio (append-only): latência wall do nó, status e modelo usado.
         # Alimenta o Monitoramento (latência por agente, Loop Rate, Handoff, trajetória).

@@ -1,0 +1,351 @@
+{
+  "$defs": {
+    "Classification": {
+      "description": "Origem/estatuto de um dado — impede converter inferência em fato.",
+      "enum": [
+        "confirmed",
+        "inferred",
+        "assumption",
+        "pending",
+        "unknown"
+      ],
+      "title": "Classification",
+      "type": "string"
+    },
+    "Datum": {
+      "description": "Um dado rastreável: valor + como sabemos + quão confiante.",
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "classification": {
+          "$ref": "#/$defs/Classification",
+          "default": "inferred"
+        },
+        "confidence": {
+          "default": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "default": "",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "Datum",
+      "type": "object"
+    },
+    "IntakePackage": {
+      "description": "Pacote rico do intake (problema → critérios de aceite).",
+      "properties": {
+        "problem": {
+          "default": "",
+          "title": "Problem",
+          "type": "string"
+        },
+        "objectives": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Objectives",
+          "type": "array"
+        },
+        "kpis": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kpis",
+          "type": "array"
+        },
+        "stakeholders": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stakeholders",
+          "type": "array"
+        },
+        "users": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Users",
+          "type": "array"
+        },
+        "journeys": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Journeys",
+          "type": "array"
+        },
+        "scope_in": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope In",
+          "type": "array"
+        },
+        "scope_out": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope Out",
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/Datum"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "business_rules": {
+          "items": {
+            "$ref": "#/$defs/Datum"
+          },
+          "title": "Business Rules",
+          "type": "array"
+        },
+        "nfrs": {
+          "items": {
+            "$ref": "#/$defs/Datum"
+          },
+          "title": "Nfrs",
+          "type": "array"
+        },
+        "data_entities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Data Entities",
+          "type": "array"
+        },
+        "integrations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Integrations",
+          "type": "array"
+        },
+        "security": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Security",
+          "type": "array"
+        },
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        }
+      },
+      "title": "IntakePackage",
+      "type": "object"
+    },
+    "TraceItem": {
+      "description": "Elo da matriz de rastreabilidade: objetivo↔requisito↔…↔agente responsável.",
+      "properties": {
+        "objective": {
+          "default": "",
+          "title": "Objective",
+          "type": "string"
+        },
+        "kpi": {
+          "default": "",
+          "title": "Kpi",
+          "type": "string"
+        },
+        "requirement": {
+          "default": "",
+          "title": "Requirement",
+          "type": "string"
+        },
+        "rule": {
+          "default": "",
+          "title": "Rule",
+          "type": "string"
+        },
+        "risk": {
+          "default": "",
+          "title": "Risk",
+          "type": "string"
+        },
+        "acceptance_criterion": {
+          "default": "",
+          "title": "Acceptance Criterion",
+          "type": "string"
+        },
+        "owner_agent": {
+          "default": "",
+          "title": "Owner Agent",
+          "type": "string"
+        }
+      },
+      "title": "TraceItem",
+      "type": "object"
+    }
+  },
+  "description": "Contrato de passagem 01 Intake → 02 Project Manager.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "intake_version": {
+      "default": "1",
+      "title": "Intake Version",
+      "type": "string"
+    },
+    "demand_type": {
+      "default": "new_software",
+      "title": "Demand Type",
+      "type": "string"
+    },
+    "current_maturity": {
+      "default": "L1",
+      "title": "Current Maturity",
+      "type": "string"
+    },
+    "target_maturity": {
+      "default": "L3",
+      "title": "Target Maturity",
+      "type": "string"
+    },
+    "decision": {
+      "title": "Decision",
+      "type": "string"
+    },
+    "recommended_path": {
+      "default": "proceed",
+      "title": "Recommended Path",
+      "type": "string"
+    },
+    "objectives": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Objectives",
+      "type": "array"
+    },
+    "scope": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Scope",
+      "type": "array"
+    },
+    "stakeholders": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Stakeholders",
+      "type": "array"
+    },
+    "risks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Risks",
+      "type": "array"
+    },
+    "dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    },
+    "pending_validations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Pending Validations",
+      "type": "array"
+    },
+    "inferences": {
+      "items": {
+        "$ref": "#/$defs/Datum"
+      },
+      "title": "Inferences",
+      "type": "array"
+    },
+    "intake_package": {
+      "$ref": "#/$defs/IntakePackage"
+    },
+    "traceability": {
+      "items": {
+        "$ref": "#/$defs/TraceItem"
+      },
+      "title": "Traceability",
+      "type": "array"
+    },
+    "recommended_agents": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Recommended Agents",
+      "type": "array"
+    },
+    "recommended_skills": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Recommended Skills",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "decision"
+  ],
+  "title": "HandoffContract",
+  "type": "object"
+}

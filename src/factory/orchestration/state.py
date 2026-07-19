@@ -10,6 +10,12 @@ class FactoryState(TypedDict, total=False):
     project_id: str
     submission: dict[str, Any]          # payload do Portal de Submissão
 
+    # Contratos tipados de passagem entre agentes (factory.contracts.handoff).
+    handoff_contract: dict[str, Any]    # 01 → 02: pacote rico do intake + rastreabilidade
+    baseline: dict[str, Any]            # baseline versionada estabelecida pelo 02
+    # 02 → agentes: work-package-contract por agente destino (agent_id -> contrato).
+    work_packages: dict[str, dict[str, Any]]
+
     # Artefatos acumulados pelos agentes (append via reducer).
     artifacts: Annotated[list[dict[str, Any]], operator.add]
     # Log de eventos legível (append via reducer).
