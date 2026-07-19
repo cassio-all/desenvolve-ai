@@ -232,3 +232,6 @@ data/runtime_config.json
 # IDEs (JetBrains)
 .idea/
 .junie/
+
+# macOS Finder metadata
+.DS_Store
