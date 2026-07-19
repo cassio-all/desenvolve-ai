@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Finding": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "owner_agent": {
+          "title": "Owner Agent",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity",
+          "default": "blocker"
+        },
+        "evidence": {
+          "default": "",
+          "title": "Evidence",
+          "type": "string"
+        },
+        "affected_scope": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Scope",
+          "type": "array"
+        },
+        "acceptance": {
+          "default": "",
+          "title": "Acceptance",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/FindingState",
+          "default": "open"
+        },
+        "round": {
+          "default": 0,
+          "title": "Round",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "owner_agent"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FindingState": {
+      "enum": [
+        "open",
+        "assigned",
+        "fixed",
+        "verified",
+        "closed",
+        "escalated"
+      ],
+      "title": "FindingState",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "blocker",
+        "major",
+        "minor",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "go_live": {
+      "title": "Go Live",
+      "type": "boolean"
+    },
+    "rubric_weighted_pct": {
+      "default": 0.0,
+      "title": "Rubric Weighted Pct",
+      "type": "number"
+    },
+    "residual_risk": {
+      "default": "alto",
+      "title": "Residual Risk",
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "go_live"
+  ],
+  "title": "ReviewReport",
+  "type": "object"
+}

@@ -31,6 +31,7 @@ from factory.contracts.handoff import (
     build_work_packages,
     validate_handoff,
 )
+from factory.contracts.remediation import make_findings
 from factory.data.synthetic import build_seed_bundle, infer_entities
 from factory.docs.generator import build_docs, docs_cite_domain
 from factory.domain import vocab
@@ -2088,6 +2089,32 @@ def _reviewer_builder(state: FactoryState) -> tuple:
     # G6 — fidelidade de AUTORIA: scaffold offline não é 'fiel' (non_faithful_demo).
     faithful = not (fe_content.get("non_faithful_demo") or be_content.get("non_faithful_demo"))
 
+    # Findings tipados (código estável → agente dono, escopo, aceite) para o loop de
+    # remediação. Derivados das MESMAS checagens que governam `blocking`/go_live.
+    failed: dict[str, str] = {}
+    if not qa_ok:
+        failed["qa_reprovado"] = "veredito de QA diferente de 'passed'"
+    if not has_deploy:
+        failed["sem_deploy"] = "deploy sem app_url"
+    if not has_fe:
+        failed["entrypoint_frontend"] = "app/frontend/index.html ausente"
+    if not has_be:
+        failed["entrypoint_backend"] = "app/backend/main.py ausente"
+    if not has_seed:
+        failed["seed_ausente"] = "app/backend/seed.json ausente"
+    if scores["safety_privacy_policy"] <= 1:
+        failed["seguranca_critica"] = "score safety_privacy_policy <= 1"
+    if not checklist["docs_geradas"]:
+        failed["docs_incompletas"] = "overview.md/api.md ausentes"
+    if not checklist.get("docs_citam_dominio"):
+        failed["docs_nao_citam_dominio"] = (
+            f"telas citadas={cite['screens_cited']}, endpoints citados={cite['ops_cited']}")
+    for k, ok in obrigatorios.items():
+        if not ok:
+            failed[k] = "gate de fidelidade obrigatório falhou"
+    round_no = int(state.get("rework_round", 0))
+    findings = [f.model_dump() for f in make_findings(failed, round_no)]
+
     go_live = not blocking
     residual_risk = ("alto" if blocking
                      else "médio" if (not faithful or weighted < 85)
@@ -2108,6 +2135,7 @@ def _reviewer_builder(state: FactoryState) -> tuple:
         "rubric_weighted_pct": weighted,
         "residual_risk": residual_risk,
         "blocking_findings": blocking,
+        "findings": findings,          # findings tipados (roteáveis) p/ o loop de remediação
         "go_live": go_live,
         "faithful": faithful,
         "mandatory_fidelity": obrigatorios,
@@ -2118,6 +2146,8 @@ def _reviewer_builder(state: FactoryState) -> tuple:
         "app_url": deploy.get("app_url"),
         "source_url": deploy.get("source_url"),
         "docs_url": deploy.get("docs_url"),
+        # Publica os findings no estado para o loop de remediação (Reviewer → PM → dono).
+        "__state__": {"findings": findings},
     }
     prompt = (
         "Revise o trabalho de todos os agentes com uma rubrica ponderada (fidelidade, grounding, "
@@ -2198,10 +2228,13 @@ AGENTS: list[AgentSpec] = [
     AgentSpec("03-uiux", "UX/UI",
               _SYS.format(name="de UX/UI"), "ux-design",
               ["01-intake", "02-project-manager"], _uiux_builder, gate=_uiux_gate,
-              reads=["skills-plan"]),
+              reads=["skills-plan", "intake-assessment"]),
+    # `reads` fiel: o BA (04) consome ux-design.screens — declarar a dependência o move para
+    # DEPOIS do 03 (antes rodava na mesma onda e lia telas vazias).
     AgentSpec("04-business-analyst", "Business Analyst",
               _SYS.format(name="Business Analyst"), "business-analysis",
-              ["01-intake", "02-project-manager"], _ba_builder, reads=["skills-plan"]),
+              ["01-intake", "02-project-manager"], _ba_builder,
+              reads=["skills-plan", "ux-design"]),
     AgentSpec("05-solution-architect", "Solution Architect",
               _SYS.format(name="Solution Architect"), "solution-architecture",
               ["02-project-manager", "03-uiux", "04-business-analyst"], _solarch_builder,

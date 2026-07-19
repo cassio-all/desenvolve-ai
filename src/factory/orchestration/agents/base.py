@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+from factory.contracts.artifacts import PRODUCER_OF, check_inputs, validate_artifact
 from factory.contracts.handoff import work_package_prompt
 from factory.governance.audit import AuditTrail
 from factory.memory.agent_memory import AgentMemory
@@ -60,6 +61,24 @@ def _artifacts_index(state: FactoryState) -> dict[str, dict]:
     return idx
 
 
+def _blocked_missing_input(spec: AgentSpec, project_id: str, store,
+                           missing: list[str], t0: float) -> dict[str, Any]:
+    """Fail-fast: uma entrada obrigatória (kind em `reads`) não chegou. Bloqueia o agente
+    e aponta o produtor dono — em vez de seguir com defaults vazios silenciosos."""
+    producers = sorted({PRODUCER_OF.get(k, "?") for k in missing})
+    reason = (f"Entrada obrigatória ausente para {spec.id}: {', '.join(missing)} "
+              f"(produtor: {', '.join(producers)}).")
+    store.update_project(project_id, status="needs_input")
+    AuditTrail().log_event("input_contract_violation", project_id=project_id, agent_id=spec.id,
+                           status="blocked", latency_ms=int((time.perf_counter() - t0) * 1000),
+                           detail={"missing": missing, "producers": producers})
+    return {
+        "events": [f"{spec.id} ✗ {reason}"], "current_stage": spec.id,
+        "blocked": True, "needs_more_info": True,
+        "block_reason": reason, "blocked_status": "needs_input",
+    }
+
+
 def make_node(spec: AgentSpec, router: ModelRouter) -> Callable[[FactoryState], dict]:
     def node(state: FactoryState) -> dict:
         project_id = state["project_id"]
@@ -67,6 +86,15 @@ def make_node(spec: AgentSpec, router: ModelRouter) -> Callable[[FactoryState], 
         store = get_store()
         store.update_project(project_id, current_stage=spec.id, status="running")
         t0 = time.perf_counter()
+
+        # ---- Gate de ENTRADA (contrato de dados, fail-fast) ----
+        # O agente só inicia se todos os kinds de que depende (spec.reads) chegaram e são
+        # válidos. Ausência = falha dura (aponta o produtor); presente-mas-incompleto =
+        # aviso de qualidade (registrado; segue, pois o Reviewer/loop trata a jusante).
+        inputs_idx = {k: a.get("content", {}) for k, a in _artifacts_index(state).items()}
+        input_check = check_inputs(inputs_idx, spec.reads)
+        if input_check["missing"]:
+            return _blocked_missing_input(spec, project_id, store, input_check["missing"], t0)
 
         prompt, content, files, summary = spec.builder(state)
 
@@ -80,6 +108,17 @@ def make_node(spec: AgentSpec, router: ModelRouter) -> Callable[[FactoryState], 
         wp = (state.get("work_packages") or {}).get(spec.id)
         if wp:
             prompt = work_package_prompt(wp) + "\n\n" + prompt
+
+        # ---- Validação de SAÍDA (contrato do kind produzido) ----
+        # O produtor declara, no próprio artefato, se cumpriu o contrato do seu kind. O
+        # binding confere que a saída casa com o expected_output do work-package do PM.
+        output_errors = validate_artifact(spec.produces, content)
+        if isinstance(content, dict):
+            contract_status: dict[str, Any] = {
+                "kind": spec.produces, "valid": not output_errors, "errors": output_errors}
+            if wp and wp.get("expected_output") and wp["expected_output"] != spec.produces:
+                contract_status["wp_expected"] = wp["expected_output"]
+            content["_contract"] = contract_status
 
         # Enriquecimento pelo modelo (via router: fallback + governança de tokens).
         route = router.route(
@@ -129,6 +168,14 @@ def make_node(spec: AgentSpec, router: ModelRouter) -> Callable[[FactoryState], 
         }
         if written:
             update["events"].append(f"{spec.id} gerou: {', '.join(written)}")
+        # Avisos de contrato (soft): entradas incompletas recebidas / saída incompleta.
+        if input_check["invalid"]:
+            update["events"].append(
+                f"{spec.id} ⚠ entradas incompletas: " + "; ".join(
+                    f"{k}: {', '.join(errs)}" for k, errs in input_check["invalid"].items()))
+        if output_errors:
+            update["events"].append(
+                f"{spec.id} ⚠ saída incompleta ({spec.produces}): " + "; ".join(output_errors))
         if blocked:
             update["blocked"] = True
             update["needs_more_info"] = True

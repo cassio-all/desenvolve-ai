@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
     "Classification": {
       "description": "Origem/estatuto de um dado — impede converter inferência em fato.",

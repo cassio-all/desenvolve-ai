@@ -94,24 +94,28 @@ def test_pm_bloqueia_specs_incompletas():
 
 
 # --- 4 -------------------------------------------------------------------- #
-def test_agentes_independentes_na_mesma_onda():
+def test_ondas_respeitam_dependencias_e_paralelismo():
+    # Agentes independentes caem na mesma onda; dependências reais são respeitadas. O BA (04)
+    # consome ux-design (03), então roda em onda POSTERIOR (antes rodava junto e lia telas
+    # vazias — corrigido pelo `reads` fiel).
     waves = compute_waves(AGENTS)
     ids = [[s.id for s in w] for w in waves]
-    assert ["03-uiux", "04-business-analyst"] in ids      # discovery em paralelo
-    assert ["08-frontend-dev", "09-backend-dev"] in ids   # engenharia em paralelo
+    wave_of = {s.id: i for i, w in enumerate(waves) for s in w}
+    assert ["08-frontend-dev", "09-backend-dev"] in ids       # engenharia em paralelo
+    assert wave_of["04-business-analyst"] > wave_of["03-uiux"]  # 04 depende de 03 (ux-design)
     assert ids[0] == ["01-intake"] and ids[-1] == ["12-reviewer"]
 
 
 # --- 5 -------------------------------------------------------------------- #
-def test_03_e_04_rodam_simultaneamente():
+def test_04_roda_apos_03_e_08_09_em_paralelo():
     pid = _designed()
     router = _FakeRouter(delay=0.2)
     asyncio.run(run_project_async(pid, router))
     (s3, e3) = router.calls["03-uiux"]
     (s4, e4) = router.calls["04-business-analyst"]
-    # janelas se sobrepõem → executaram em paralelo (não serial)
-    assert s3 < e4 and s4 < e3, f"03={s3:.3f}-{e3:.3f} 04={s4:.3f}-{e4:.3f} não se sobrepõem"
-    # 08 e 09 também
+    # 04 (BA) consome ux-design (03) → serial: inicia só após o 03 terminar (sem sobreposição).
+    assert s4 >= e3, f"04 deveria iniciar após 03: 03={s3:.3f}-{e3:.3f}, 04 inicia {s4:.3f}"
+    # 08 e 09 são independentes → continuam em paralelo (janelas se sobrepõem).
     (s8, e8) = router.calls["08-frontend-dev"]
     (s9, e9) = router.calls["09-backend-dev"]
     assert s8 < e9 and s9 < e8

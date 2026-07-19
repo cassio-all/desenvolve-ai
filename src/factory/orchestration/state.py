@@ -16,6 +16,12 @@ class FactoryState(TypedDict, total=False):
     # 02 → agentes: work-package-contract por agente destino (agent_id -> contrato).
     work_packages: dict[str, dict[str, Any]]
 
+    # Loop de remediação (factory.contracts.remediation): findings do Reviewer roteados
+    # pelo PM ao agente dono, com re-verificação por rodada até fechar (ou escalar).
+    findings: list[dict[str, Any]]      # findings tipados emitidos pelo Reviewer (12)
+    rework_round: int                   # nº da rodada de retrabalho corrente
+    remediation: dict[str, Any]         # resumo do ciclo (rodadas, decisão, escalonamento)
+
     # Artefatos acumulados pelos agentes (append via reducer).
     artifacts: Annotated[list[dict[str, Any]], operator.add]
     # Log de eventos legível (append via reducer).

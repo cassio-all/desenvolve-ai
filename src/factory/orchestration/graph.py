@@ -13,11 +13,12 @@ from datetime import datetime, timezone
 from typing import Any
 
 from factory.config import get_settings
+from factory.contracts.remediation import affected_agent_ids, open_blockers, route_findings
 from factory.governance.audit import AuditTrail
 from factory.memory.store import get_store
 from factory.observability.logging import get_logger
 from factory.orchestration.agents import AGENTS
-from factory.orchestration.agents.base import AgentSpec, make_node
+from factory.orchestration.agents.base import AgentSpec, _artifacts_index, make_node
 from factory.orchestration.router import ModelRouter
 from factory.orchestration.state import FactoryState
 
@@ -127,6 +128,7 @@ def _wave_snapshot(state: FactoryState) -> dict[str, Any]:
         "handoff_contract": state.get("handoff_contract", {}),
         "baseline": state.get("baseline", {}),
         "work_packages": state.get("work_packages", {}),
+        "rework_round": state.get("rework_round", 0),
         "events": [], "blocked": False,
     }
 
@@ -188,6 +190,11 @@ async def run_project_async(project_id: str, router: ModelRouter | None = None) 
         if state.get("blocked"):
             break
 
+    # Loop de remediação: se o Reviewer (12) reprovou o Go-Live, o PM roteia os findings
+    # aos agentes donos, reexecuta o subconjunto afetado e re-verifica — até fechar ou
+    # esgotar o teto (então escala para decisão humana).
+    await _run_remediation(state, project_id, store, router, sem)
+
     finalize_project(store, project_id, state)
     log.info("project_finished", project_id=project_id,
              status=store.get_project(project_id)["status"])
@@ -205,6 +212,90 @@ def _fail_run(store, project_id: str, agent_id: str, exc: Exception,
     finalize_project(store, project_id, {"blocked": False, "go_live": False})
     log.warning("agent_exception", agent_id=agent_id, project_id=project_id, error=reason)
     return {**state, "failed": True, "error": reason, "go_live": False}
+
+
+def _review_content(state: FactoryState) -> dict[str, Any]:
+    """Conteúdo do artefato `review-report` (findings + go_live) do último Reviewer."""
+    art = _artifacts_index(state).get("review-report", {})
+    return art.get("content", {}) if art else {}
+
+
+def _route_rework(state: FactoryState, findings: list[dict[str, Any]], round_no: int) -> list[str]:
+    """PM roteia os findings bloqueantes ao agente dono, publicando work-packages de rework
+    (make_node injeta cada um no prompt do respectivo agente na reexecução)."""
+    routed = route_findings(findings)
+    wps = dict(state.get("work_packages") or {})
+    for owner, fs in routed.items():
+        wps[owner] = {
+            "schema_version": "1.0.0", "project_id": state["project_id"], "target_agent": owner,
+            "objective": f"Rework rodada {round_no}: sanar {len(fs)} finding(s) da revisão.",
+            "context": "Correção dirigida a findings do Reviewer (12).",
+            "inputs": ["review-report"], "scope": [f.title for f in fs],
+            "assumptions": [], "constraints": [], "expected_output": "",
+            "acceptance_criteria": [f.acceptance for f in fs],
+            "dependencies": [], "risks": [f.evidence for f in fs],
+            "escalation": "Persistindo após o teto, escalar para decisão humana.",
+        }
+    state["work_packages"] = wps
+    return sorted(routed)
+
+
+async def _run_remediation(state: FactoryState, project_id: str, store,
+                           router: ModelRouter, sem: asyncio.Semaphore) -> None:
+    """Loop Reviewer → PM → dono → re-verifica, com teto e escalonamento.
+
+    Proíbe loop infinito (regra agentic): no máximo `factory_max_rework_per_project`
+    rodadas; ao esgotar sem sanar os bloqueantes, escala para decisão humana. Só atua se o
+    pipeline chegou ao Reviewer e ele reprovou o Go-Live (senão, é outro gate — G0/G1)."""
+    report = _review_content(state)
+    if not report or report.get("go_live"):
+        return
+
+    max_rework = max(0, get_settings().factory_max_rework_per_project)
+    agents_meta = [{"id": a.id, "produces": a.produces, "reads": list(a.reads)} for a in AGENTS]
+    rounds: list[dict[str, Any]] = []
+    round_no = 0
+
+    while round_no < max_rework:
+        findings = _review_content(state).get("findings", [])
+        if not open_blockers(findings):
+            break                                          # findings sanados
+        round_no += 1
+        state["rework_round"] = round_no
+        owners = _route_rework(state, findings, round_no)
+        affected_ids = affected_agent_ids(set(owners), agents_meta)
+        affected = [a for a in AGENTS if a.id in affected_ids]
+        rounds.append({"round": round_no, "owners": owners, "reran": affected_ids})
+        state["events"] = state.get("events", []) + [
+            f"remediação rodada {round_no}: PM roteou findings a {', '.join(owners)}; "
+            f"reexecutando {', '.join(affected_ids)}"]
+        store.update_project(project_id, status="running")
+        # Reexecuta o subconjunto afetado em ondas (donos → downstream → QA → Reviewer).
+        for wave in compute_waves(affected):
+            results = await _run_wave(wave, _wave_snapshot(state), router, sem)
+            for agent_id, res in results:
+                if isinstance(res, Exception):
+                    _fail_run(store, project_id, agent_id, res, state)
+                    return
+            for agent_id, update in results:
+                _merge(state, update)
+
+    resolved = bool(_review_content(state).get("go_live"))
+    state["go_live"] = resolved
+    if resolved:
+        state["blocked"] = False
+        state["events"] = state.get("events", []) + [
+            f"remediação: findings sanados em {round_no} rodada(s) → Go-Live"]
+    else:
+        state["blocked"] = True
+        state["blocked_status"] = "awaiting_decision"      # esgotou o teto → humano decide
+        state["events"] = state.get("events", []) + [
+            f"remediação esgotou o teto ({max_rework} rodadas) — escalado para decisão humana"]
+    state["remediation"] = {"rounds": rounds, "max_rework": max_rework,
+                            "resolved": resolved, "final_round": round_no}
+    AuditTrail(store).log_event("remediation_finished", project_id=project_id,
+                                status="ok" if resolved else "escalated",
+                                detail={"rounds": round_no, "resolved": resolved})
 
 
 def run_project(project_id: str, router: ModelRouter | None = None) -> dict[str, Any]:
