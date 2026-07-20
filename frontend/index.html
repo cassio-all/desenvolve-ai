@@ -6,6 +6,9 @@
   <title>Construa seu Software com InteligêncI.A.</title>
   <meta name="description" content="Transforme seu sonho em software. Submeta seu business case e acompanhe sua construção" />
   <link rel="stylesheet" href="/styles.css" />
+  <!-- Chart.js (gráficos do Painel Operacional). Degrada com segurança se offline (guardas
+       `if (window.Chart)` no app.js). -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body class="is-anon">
   <!-- Camadas de fundo (efeito premium, self-contained) -->
@@ -346,6 +349,75 @@
       <form id="configForm" class="config-form">
         <p class="section-sub">Carregando…</p>
       </form>
+    </section>
+
+    <!-- ===================== INÍCIO / MEUS PROJETOS (usuário — dashboard) ===================== -->
+    <section id="home" class="panel">
+      <h2 class="section-title">Início · Meus projetos</h2>
+      <p class="section-sub">Resumo dos seus casos de uso e do consumo disponível.</p>
+      <div id="homeCounts" class="stat-row"></div>
+      <div id="homeTokens" class="home-tokens"></div>
+      <h3 class="mon-h">Seus projetos</h3>
+      <div id="homeList" class="home-list"></div>
+    </section>
+
+    <!-- ===================== PIPELINE (usuário — fila de projetos) ===================== -->
+    <section id="pipeline" class="panel">
+      <h2 class="section-title">Pipeline de projetos</h2>
+      <p class="section-sub">Acompanhe e gerencie vários projetos em cadeia — submeta novos casos
+        e veja o estágio de cada um.</p>
+      <div class="pipeline-actions">
+        <button type="button" class="btn-primary" data-nav="app/submit">✚ Nova submissão</button>
+      </div>
+      <div id="pipelineList" class="pipeline-list"></div>
+    </section>
+
+    <!-- ===================== PAINEL OPERACIONAL (admin) ===================== -->
+    <section id="ops" class="panel">
+      <h2 class="section-title">Painel operacional</h2>
+      <p class="section-sub">Casos de uso por usuário, resultados e consumo — a operação da fábrica
+        em uma tela.</p>
+      <div id="opsCounts" class="stat-row"></div>
+      <div class="ops-charts">
+        <div class="chart-card">
+          <h3 class="mon-h">Resultado dos projetos</h3>
+          <div class="chart-wrap"><canvas id="opsDoughnut"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3 class="mon-h">Tokens por usuário <small class="mon-legend">(série por projeto)</small></h3>
+          <div class="chart-wrap"><canvas id="opsLine"></canvas></div>
+        </div>
+      </div>
+      <h3 class="mon-h">Produtividade por agente/modelo</h3>
+      <div id="opsProductivity" class="mon-table-wrap"></div>
+      <h3 class="mon-h">Casos de uso por usuário</h3>
+      <div id="opsByUser" class="ops-users"></div>
+    </section>
+
+    <!-- ===================== PROJETOS (admin — por usuário + custo) ===================== -->
+    <section id="adminProjects" class="panel">
+      <h2 class="section-title">Projetos · todos</h2>
+      <p class="section-sub">Projetos consolidados por usuário, com o custo de cada execução.</p>
+      <div id="adminProjectsByUser" class="ops-users"></div>
+    </section>
+
+    <!-- ===================== AUDITORIA & GOVERNANÇA (admin) ===================== -->
+    <section id="adminAudit" class="panel">
+      <h2 class="section-title">Auditoria & Governança</h2>
+      <p class="section-sub">Consumo e governança por <b>agente</b> e por <b>modelo</b> —
+        entradas, saídas e custo.</p>
+      <h3 class="mon-h">Por agente</h3>
+      <div id="auditByAgent" class="mon-table-wrap"></div>
+      <h3 class="mon-h">Por modelo</h3>
+      <div id="auditByModel" class="mon-table-wrap"></div>
+    </section>
+
+    <!-- ===================== QUALIDADE (admin) ===================== -->
+    <section id="quality" class="panel">
+      <h2 class="section-title">Qualidade</h2>
+      <p class="section-sub">Scorecards de qualidade dos projetos: relevância do business case e
+        clareza da jornada (do Intake).</p>
+      <div id="qualityList" class="quality-list"></div>
     </section>
     </main>
   </div>

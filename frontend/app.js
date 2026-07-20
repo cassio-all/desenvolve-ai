@@ -110,30 +110,31 @@ function animateNumber(el, to, decimals = 0) {
 // #users/#help/#config). RBAC já é enforçado no backend; aqui há guard de navegação.
 // ============================================================================
 const ROUTES = {
-  "app/projects":   { panel: "track",      admin: false, ctx: "projects" },
-  "app/submit":     { panel: "submit",     admin: false, ctx: "submit" },
-  "app/track":      { panel: "track",      admin: false, ctx: "projects" },
-  "app/consume":    { panel: "consume",    admin: false, ctx: "consume" },
-  "app/inbox":      { panel: "track",      admin: false, ctx: "projects", filter: "pending" },
-  "app/help":       { panel: "help",       admin: false, ctx: null },
-  "admin/ops":      { panel: "track",      admin: true,  ctx: "projects", filter: "pending" },
-  "admin/projects": { panel: "track",      admin: true,  ctx: "projects" },
-  "admin/quality":  { panel: "track",      admin: true,  ctx: "projects" },
-  "admin/finops":   { panel: "monitoring", admin: true,  ctx: "finops" },
-  "admin/showcase": { panel: "consume",    admin: true,  ctx: "consume", curate: true },
-  "admin/rag":      { panel: "admin",      admin: true,  ctx: "rag" },
-  "admin/audit":    { panel: "track",      admin: true,  ctx: "projects" },
-  "admin/users":    { panel: "users",      admin: true,  ctx: null },
-  "admin/config":   { panel: "config",     admin: true,  ctx: null },
+  "app/projects":   { panel: "home",         admin: false, ctx: "projects" },
+  "app/submit":     { panel: "submit",       admin: false, ctx: "submit" },
+  "app/track":      { panel: "track",        admin: false, ctx: "projects" },
+  "app/pipeline":   { panel: "pipeline",     admin: false, ctx: "projects" },
+  "app/consume":    { panel: "consume",      admin: false, ctx: "consume" },
+  "app/inbox":      { panel: "track",        admin: false, ctx: "projects", filter: "pending" },
+  "app/help":       { panel: "help",         admin: false, ctx: null },
+  "admin/ops":      { panel: "ops",          admin: true,  ctx: "ops" },
+  "admin/projects": { panel: "adminProjects", admin: true, ctx: null },
+  "admin/quality":  { panel: "quality",      admin: true,  ctx: null },
+  "admin/finops":   { panel: "monitoring",   admin: true,  ctx: "finops" },
+  "admin/showcase": { panel: "consume",      admin: true,  ctx: "consume", curate: true },
+  "admin/rag":      { panel: "admin",        admin: true,  ctx: "rag" },
+  "admin/audit":    { panel: "adminAudit",   admin: true,  ctx: null },
+  "admin/users":    { panel: "users",        admin: true,  ctx: null },
+  "admin/config":   { panel: "config",       admin: true,  ctx: null },
 };
 const DEFAULT_ROUTE = () => (_isAdmin ? "admin/ops" : "app/projects");
 // Deep-links antigos → rotas novas.
 const LEGACY = { submit: "app/submit", track: "app/track", consume: "app/consume",
   monitoring: "admin/finops", finops: "admin/finops", admin: "admin/rag", users: "admin/users" };
 
+// "Nova submissão" NÃO fica no lateral — só no menu superior (topbar/ctx-tabs).
 const USER_MENU = [
   { route: "app/projects", ico: "🏠", label: "Início / Meus projetos" },
-  { route: "app/submit",   ico: "✚", label: "Nova submissão" },
   { route: "app/track",    ico: "📊", label: "Acompanhamento" },
   { route: "app/consume",  ico: "📦", label: "Consumo" },
   { route: "app/inbox",    ico: "🔔", label: "Pendências", badge: true },
@@ -143,7 +144,7 @@ const ADMIN_MENU = [
   { group: "Operação" },
   { route: "admin/ops",      ico: "🧭", label: "Painel operacional", badge: true },
   { route: "admin/projects", ico: "🗂", label: "Projetos (todos)" },
-  { route: "admin/quality",  ico: "✅", label: "Qualidade & Go-Live" },
+  { route: "admin/quality",  ico: "✅", label: "Qualidade" },
   { group: "Plataforma" },
   { route: "admin/finops",   ico: "📈", label: "Monitoramento & FinOps" },
   { route: "admin/showcase", ico: "🖼", label: "Consumo / Vitrine" },
@@ -236,12 +237,16 @@ function renderCtxTabs() {
     parts.push(`<button class="ctx-tab" data-rag="collection">Coleção</button>`);
     parts.push(`<button class="ctx-tab" data-rag="search">Busca</button>`);
     parts.push(`<button class="ctx-tab" data-rag="ingest">Ingest</button>`);
-  } else if (cfg.ctx === "projects") {
-    const projTabs = _isAdmin
-      ? [["pipeline", "Pipeline"], ["cost", "Custo"], ["audit", "Auditoria"], ["decisions", "Intervenção"]]
-      : [["overview", "Visão geral"], ["pipeline", "Pipeline"], ["artifacts", "Artefatos"], ["decisions", "Decisões"]];
+  } else if (cfg.ctx === "projects" && !_isAdmin) {
+    // Usuário: abas reais (rotas) — Visão geral (dashboard) e Pipeline (fila de projetos).
     parts.push(`<span class="ctx-sep"></span>`);
-    parts.push(projTabs.map(([id, l]) => `<button class="ctx-tab" data-proj="${id}">${l}</button>`).join(""));
+    parts.push(`<button class="ctx-tab${_route === "app/projects" ? " active" : ""}" data-nav="app/projects">Visão geral</button>`);
+    parts.push(`<button class="ctx-tab${_route === "app/pipeline" ? " active" : ""}" data-nav="app/pipeline">Pipeline</button>`);
+  } else if (cfg.ctx === "ops") {
+    // Admin (operacional): atalhos rápidos, sem duplicar "Auditoria" do lateral.
+    parts.push(`<span class="ctx-sep"></span>`);
+    parts.push(`<button class="ctx-tab" data-nav="admin/finops">Custo (FinOps)</button>`);
+    parts.push(`<button class="ctx-tab" data-nav="admin/audit">Auditoria</button>`);
   }
   $("#ctxTabs").innerHTML = parts.join("");
 }
@@ -280,6 +285,8 @@ document.addEventListener("click", (e) => {
   if (item && !item.disabled) { navigate(item.dataset.route); return; }
   const nav = e.target.closest("[data-nav]");
   if (nav) { navigate(nav.dataset.nav); return; }
+  const openT = e.target.closest("[data-open-track]");
+  if (openT) { selectedId = openT.dataset.openTrack; navigate("app/track"); return; }
   const fin = e.target.closest("[data-fin]");
   if (fin) {
     const sel = $("#monScope"); if (sel) { sel.value = fin.dataset.fin === "project" ? "project" : "global";
@@ -422,10 +429,23 @@ function renderProjectList(projects) {
 }
 
 async function loadProjects() {
-  const projects = await api("/api/projects").catch(() => []);
+  let projects = await api("/api/projects").catch(() => []);
   refreshTokenMeter(projects);
+  // Rota Pendências (#/app/inbox): aplica de fato o filtro (bug: antes era ignorado).
+  if (_routeFilter === "pending") projects = projects.filter(isPending);
+  // Se o selecionado saiu do conjunto filtrado, reseta a seleção.
+  if (selectedId && !projects.some((p) => p.id === selectedId)) selectedId = null;
   renderProjectList(projects);
   if (selectedId) showDetail(selectedId);
+  else $("#projectDetail").innerHTML = _routeFilter === "pending"
+    ? '<div class="empty">🎉 Nenhuma pendência no momento.</div>'
+    : '<div class="empty">Selecione um projeto.</div>';
+}
+
+// Projeto com ação pendente do usuário (interrompido pelos agentes).
+function isPending(p) {
+  const s = (p.status || "").toLowerCase();
+  return s === "blocked" || s === "needs_input" || s === "awaiting_decision";
 }
 
 // Evita que o auto-refresh apague complementos digitados/carregados e ainda não salvos:
@@ -459,10 +479,16 @@ function catalogChip(p) {
     <a class="link-mini" href="#consume">Gerenciar na Consumo →</a></div>`;
 }
 
+// Assinatura do detalhe já renderizado — usada para NÃO re-renderizar a cada poll de 5s
+// (o que fechava seções/scorecards expandidos). Só re-renderiza quando o projeto muda.
+let _detailSig = null;
 async function showDetail(id) {
   const el = $("#projectDetail");
   const p = await api(`/api/projects/${id}`).catch(() => null);
-  if (!p) { el.innerHTML = '<div class="empty">Selecione um projeto.</div>'; return; }
+  if (!p) { el.innerHTML = '<div class="empty">Selecione um projeto.</div>'; _detailSig = null; return; }
+  // Persistência: mesma id + mesma versão/estado/estágio → mantém o DOM (expansões abertas).
+  const sig = `${id}:${p.updated_at || ""}:${p.status}:${p.current_stage || ""}`;
+  if (sig === _detailSig && el.dataset.pid === id) return;
   const intake = p.intake;
   let verdict = "";
   if (intake) {
@@ -534,6 +560,8 @@ async function showDetail(id) {
     ${needsHelp ? complementSection(p, bcEval, uxEval, intake?.cutoff ?? 80, recs) : ""}
     <h4 style="margin:16px 0 0;font-size:13px;color:var(--muted)">Trilha de auditoria</h4>
     <ul class="timeline">${audit || "<li>—</li>"}</ul>`;
+  el.dataset.pid = id;
+  _detailSig = sig;
 
   // Marca o valor recém-renderizado (vindo do servidor) como "salvo" — usado pelo guard
   // de auto-refresh para não sobrescrever edições/recomendações ainda não persistidas.
@@ -1258,7 +1286,13 @@ function activeTab() { return document.querySelector(".panel.active")?.id; }
 function refreshActive() {
   const t = activeTab();
   if (t === "track") return loadProjects();
+  if (t === "home") return loadHome();
+  if (t === "pipeline") return loadPipeline();
   refreshTokenMeter();
+  if (t === "ops") return loadOps();
+  if (t === "adminProjects") return loadAdminProjects();
+  if (t === "adminAudit") return loadAdminAudit();
+  if (t === "quality") return loadQuality();
   // Vitrine: curadoria só quando o perfil admin está na rota admin/showcase (body.curate-on).
   if (t === "consume") {
     const curate = document.body.classList.contains("curate-on") && _isAdmin;
@@ -1563,6 +1597,245 @@ document.addEventListener("submit", async (e) => {
     btn.disabled = false;
   }
 });
+
+// ============================================================================
+// Dashboards operacionais (Início/Pipeline do usuário; Ops/Projetos/Auditoria/
+// Qualidade do admin). Mapeamento negócio→cor: sucesso=verde, falha=vermelho,
+// interrompido=amarelo, em execução=azul.
+// ============================================================================
+const CAT_LABEL = { success: "Sucesso", fail: "Falha",
+  interrupted: "Interrompidos", running: "Em execução" };
+const CAT_COLOR = { success: "#34d399", fail: "#fb7185",
+  interrupted: "#fbbf24", running: "#7c86ff" };
+const CAT_KEYS = ["success", "fail", "interrupted", "running"];
+
+function statusCat(s) {
+  s = (s || "").toLowerCase();
+  if (s === "delivered") return "success";
+  if (s === "failed") return "fail";
+  if (s === "blocked" || s === "needs_input" || s === "awaiting_decision") return "interrupted";
+  return "running";                                    // running, submitted
+}
+function projTokens(p) { return (p.tokens_in || 0) + (p.tokens_out || 0); }
+function userOf(p) { return p.submitted_by || p.owner_id || "—"; }
+function cssVar(n) {
+  return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#8a93ad";
+}
+function countByCat(projects) {
+  const c = { success: 0, fail: 0, interrupted: 0, running: 0 };
+  projects.forEach((p) => { c[statusCat(p.status)]++; });
+  return c;
+}
+function catCards(counts) {
+  return CAT_KEYS.map((k) =>
+    `<div class="stat cat-${k}"><div class="stat-v">${counts[k]}</div>
+      <div class="stat-l">${CAT_LABEL[k]}</div></div>`).join("");
+}
+function catBadges(counts) {
+  return CAT_KEYS.filter((k) => counts[k]).map((k) =>
+    `<span class="cat-dot cat-${k}" title="${CAT_LABEL[k]}">${counts[k]}</span>`).join("");
+}
+
+// ---- Início (usuário) ----
+async function loadHome() {
+  const projects = await api("/api/projects").catch(() => []);
+  refreshTokenMeter(projects);
+  $("#homeCounts").innerHTML = catCards(countByCat(projects));
+  const tokens = projects.reduce((a, p) => a + projTokens(p), 0);
+  const cost = projects.reduce((a, p) => a + (p.cost_usd || 0), 0);
+  $("#homeTokens").innerHTML =
+    `<div class="home-token-card">
+       <div class="htc-v">${tokens.toLocaleString("pt-BR")} <small>tokens usados</small>
+         · $${cost.toFixed(4)}</div>
+       <div class="section-sub">Consumo total dos seus projetos — o medidor no topo acompanha
+         em tempo real.</div>
+     </div>`;
+  $("#homeList").innerHTML = projects.length
+    ? projects.map((p) => {
+        const cat = statusCat(p.status);
+        return `<button class="home-card cat-${cat}" data-open-track="${_esc(p.id)}">
+          <div class="hc-top"><span class="hc-name">${_esc(p.name || p.id)}</span>
+            <span class="badge ${p.status}">${statusLabel(p.status)}</span></div>
+          <div class="hc-meta">${projTokens(p).toLocaleString("pt-BR")} tokens
+            · $${(p.cost_usd || 0).toFixed(4)}</div>
+        </button>`;
+      }).join("")
+    : '<p class="empty-hint">Nenhum projeto ainda. Submeta um em <b>Nova submissão</b> (topo).</p>';
+}
+
+// ---- Pipeline (usuário) — fila de vários projetos ----
+async function loadPipeline() {
+  const projects = await api("/api/projects").catch(() => []);
+  refreshTokenMeter(projects);
+  $("#pipelineList").innerHTML = projects.length
+    ? projects.map((p) => `<div class="pipeline-item">
+        <div class="pi-head"><b>${_esc(p.name || p.id)}</b>
+          <span class="badge ${p.status}">${statusLabel(p.status)}</span></div>
+        ${pipelineStepper(p)}
+        <div class="pi-meta">${projTokens(p).toLocaleString("pt-BR")} tokens
+          · $${(p.cost_usd || 0).toFixed(4)}</div>
+      </div>`).join("")
+    : '<p class="empty-hint">Nenhum projeto na fila. Submeta um em <b>Nova submissão</b>.</p>';
+}
+
+// ---- Painel operacional (admin) ----
+let _opsDoughnut = null, _opsLine = null, _opsSig = null;
+async function loadOps() {
+  if (!_isAdmin) return;
+  const projects = await api("/api/projects").catch(() => []);
+  const counts = countByCat(projects);
+  $("#opsCounts").innerHTML = catCards(counts);
+  $("#opsByUser").innerHTML = renderByUser(projects, false);
+  // Gráficos: só (re)desenha quando os dados mudam (evita flicker/rebuild a cada poll de 5s).
+  const sig = projects.map((p) => `${p.id}:${p.status}:${projTokens(p)}`).join("|");
+  if (sig !== _opsSig) { _opsSig = sig; renderOpsDoughnut(counts); renderOpsLine(projects); }
+  const s = await api("/api/monitoring/summary?scope=global&period=all").catch(() => null);
+  $("#opsProductivity").innerHTML = renderAgentTable(s && s.consumption && s.consumption.agents);
+}
+
+function renderOpsDoughnut(counts) {
+  const cv = document.getElementById("opsDoughnut");
+  if (!cv || !window.Chart) { if (cv) cv.parentElement.innerHTML = _chartFallback(); return; }
+  if (_opsDoughnut) _opsDoughnut.destroy();
+  _opsDoughnut = new Chart(cv, {
+    type: "doughnut",
+    data: { labels: CAT_KEYS.map((k) => CAT_LABEL[k]),
+      datasets: [{ data: CAT_KEYS.map((k) => counts[k]),
+        backgroundColor: CAT_KEYS.map((k) => CAT_COLOR[k]), borderWidth: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: "60%",
+      plugins: { legend: { position: "bottom", labels: { color: cssVar("--muted") } } } },
+  });
+}
+
+function renderOpsLine(projects) {
+  const cv = document.getElementById("opsLine");
+  if (!cv || !window.Chart) { if (cv) cv.parentElement.innerHTML = _chartFallback(); return; }
+  const users = [...new Set(projects.map(userOf))];
+  const labels = projects.map((p) => p.name || p.id);
+  const palette = ["#7c86ff", "#22d3ee", "#c084fc", "#34d399", "#fbbf24", "#fb7185", "#60a5fa"];
+  const datasets = users.map((u, i) => ({
+    label: u, borderColor: palette[i % palette.length],
+    backgroundColor: palette[i % palette.length], spanGaps: true, tension: 0.3, pointRadius: 4,
+    data: projects.map((p) => (userOf(p) === u ? projTokens(p) : null)),
+  }));
+  if (_opsLine) _opsLine.destroy();
+  _opsLine = new Chart(cv, {
+    type: "line", data: { labels, datasets },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom", labels: { color: cssVar("--muted") } } },
+      scales: { x: { ticks: { color: cssVar("--muted"), maxRotation: 40, autoSkip: true } },
+        y: { beginAtZero: true, ticks: { color: cssVar("--muted") } } } },
+  });
+}
+function _chartFallback() {
+  return '<p class="empty-hint">Gráfico indisponível (Chart.js não carregou — offline?).</p>';
+}
+
+// Agrupa projetos por usuário (com resultado e, opcionalmente, custo).
+function renderByUser(projects, withCost) {
+  const byUser = {};
+  projects.forEach((p) => { (byUser[userOf(p)] = byUser[userOf(p)] || []).push(p); });
+  const users = Object.keys(byUser).sort();
+  if (!users.length) return '<p class="empty-hint">Nenhum projeto ainda.</p>';
+  return users.map((u) => {
+    const list = byUser[u];
+    const cost = list.reduce((a, p) => a + (p.cost_usd || 0), 0);
+    const rows = list.map((p) => `<tr>
+      <td>${_esc(p.name || p.id)}</td>
+      <td><span class="badge ${p.status}">${statusLabel(p.status)}</span></td>
+      <td class="num">${projTokens(p).toLocaleString("pt-BR")}</td>
+      ${withCost ? `<td class="num">$${(p.cost_usd || 0).toFixed(4)}</td>` : ""}
+    </tr>`).join("");
+    return `<div class="user-group">
+      <div class="user-group-head"><b>${_esc(u)}</b>
+        <span class="ug-badges">${catBadges(countByCat(list))}</span>
+        ${withCost ? `<span class="ug-cost">$${cost.toFixed(4)}</span>` : ""}</div>
+      <table class="mon-table"><thead><tr><th>Projeto</th><th>Status</th>
+        <th class="num">Tokens</th>${withCost ? '<th class="num">Custo</th>' : ""}</tr></thead>
+        <tbody>${rows}</tbody></table>
+    </div>`;
+  }).join("");
+}
+
+function renderAgentTable(agents) {
+  if (!agents || !agents.length) return '<p class="empty-hint">Sem consumo por agente ainda.</p>';
+  const rows = agents.map((a) => `<tr>
+    <td>${_esc(a.label || a.agent_id)}</td>
+    <td class="num">${(a.tokens_in || 0).toLocaleString("pt-BR")}</td>
+    <td class="num">${(a.tokens_out || 0).toLocaleString("pt-BR")}</td>
+    <td class="num">$${(a.cost_usd || 0).toFixed(4)}</td>
+    <td class="num">${(a.calls || 0).toLocaleString("pt-BR")}</td>
+    <td class="num">${a.avg_latency_ms != null
+      ? Math.round(a.avg_latency_ms).toLocaleString("pt-BR") + " ms" : "—"}</td>
+  </tr>`).join("");
+  return `<table class="mon-table"><thead><tr><th>Agente</th><th class="num">Entrada</th>
+    <th class="num">Saída</th><th class="num">Custo</th><th class="num">Chamadas</th>
+    <th class="num">Latência méd.</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// ---- Projetos (admin) — por usuário + custo ----
+async function loadAdminProjects() {
+  if (!_isAdmin) return;
+  const projects = await api("/api/projects").catch(() => []);
+  $("#adminProjectsByUser").innerHTML = renderByUser(projects, true);
+}
+
+// ---- Auditoria & Governança (admin) — por agente e por modelo ----
+let _auditSig = null;
+async function loadAdminAudit() {
+  if (!_isAdmin) return;
+  const projects = await api("/api/projects").catch(() => []);
+  const s = await api("/api/monitoring/summary?scope=global&period=all").catch(() => null);
+  $("#auditByAgent").innerHTML = renderAgentTable(s && s.consumption && s.consumption.agents);
+  // Por modelo: agrega a trilha de auditoria dos projetos. Custoso (N detalhes) → só quando muda.
+  const sig = projects.map((p) => `${p.id}:${p.updated_at || ""}`).join("|");
+  if (sig === _auditSig) return;
+  _auditSig = sig;
+  const details = await Promise.all(projects.map((p) => api(`/api/projects/${p.id}`).catch(() => null)));
+  const byModel = {};
+  details.filter(Boolean).forEach((p) => (p.audit || []).forEach((a) => {
+    if (!a.model) return;
+    const e = (byModel[a.model] = byModel[a.model] || { model: a.model, tin: 0, tout: 0, cost: 0, calls: 0 });
+    e.tin += a.tokens_in || 0; e.tout += a.tokens_out || 0; e.cost += a.cost_usd || 0; e.calls++;
+  }));
+  const models = Object.values(byModel).sort((a, b) => b.calls - a.calls);
+  $("#auditByModel").innerHTML = models.length
+    ? `<table class="mon-table"><thead><tr><th>Modelo</th><th class="num">Entrada</th>
+        <th class="num">Saída</th><th class="num">Custo</th><th class="num">Chamadas</th></tr></thead>
+        <tbody>${models.map((m) => `<tr><td>${_esc(m.model)}</td>
+          <td class="num">${m.tin.toLocaleString("pt-BR")}</td>
+          <td class="num">${m.tout.toLocaleString("pt-BR")}</td>
+          <td class="num">$${m.cost.toFixed(4)}</td>
+          <td class="num">${m.calls.toLocaleString("pt-BR")}</td></tr>`).join("")}</tbody></table>`
+    : '<p class="empty-hint">Sem eventos de auditoria com modelo ainda.</p>';
+}
+
+// ---- Qualidade (admin) — scorecards do Intake ----
+let _qualSig = null;
+async function loadQuality() {
+  if (!_isAdmin) return;
+  const projects = await api("/api/projects").catch(() => []);
+  const sig = projects.map((p) => `${p.id}:${p.updated_at || ""}:${p.status}`).join("|");
+  if (sig === _qualSig) return;
+  _qualSig = sig;
+  const details = await Promise.all(projects.map((p) => api(`/api/projects/${p.id}`).catch(() => null)));
+  const rows = details.filter(Boolean).map((p) => {
+    const it = p.intake || {};
+    const pct = (v) => (v != null ? v + "%" : "—");
+    return `<tr>
+      <td>${_esc(p.name || p.id)}</td>
+      <td><span class="badge ${p.status}">${statusLabel(p.status)}</span></td>
+      <td class="num" style="color:${it.value_score != null ? scoreColor(it.value_score) : "inherit"}">${pct(it.value_score)}</td>
+      <td class="num" style="color:${it.clarity_score != null ? scoreColor(it.clarity_score) : "inherit"}">${pct(it.clarity_score)}</td>
+      <td class="num">${it.is_business_case ? "✓" : "—"}</td>
+    </tr>`;
+  }).join("");
+  $("#qualityList").innerHTML = rows
+    ? `<table class="mon-table"><thead><tr><th>Projeto</th><th>Status</th>
+        <th class="num">Business Case</th><th class="num">Jornada</th>
+        <th class="num">BC válido</th></tr></thead><tbody>${rows}</tbody></table>`
+    : '<p class="empty-hint">Nenhum projeto avaliado ainda.</p>';
+}
 
 // Boot: descobre a sessão e só então decide entre portal e tela de login.
 // Se autenticado, o router aplica a rota (respeitando deep-link) ou a home do perfil.

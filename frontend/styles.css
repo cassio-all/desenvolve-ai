@@ -651,3 +651,76 @@ body.is-admin .tab-admin-only { display: inline-flex; }
 .config-status { font-size: 13px; font-weight: 600; }
 .config-status.ok { color: var(--ok); }
 .config-status.err { color: var(--err); }
+
+/* ===================== Dashboards operacionais (Ops/Início/Projetos/Auditoria) ===================== */
+/* Cartões de contagem coloridos por categoria de negócio. */
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 4px 0 20px; }
+.stat-row .stat { text-align: left; border-top: 3px solid var(--border-strong); }
+.stat-row .stat-v { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stat-row .stat-l { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.cat-success { border-top-color: var(--ok) !important; }
+.cat-fail { border-top-color: var(--err) !important; }
+.cat-interrupted { border-top-color: var(--warn) !important; }
+.cat-running { border-top-color: var(--accent) !important; }
+.stat-row .cat-success .stat-v { color: var(--ok); }
+.stat-row .cat-fail .stat-v { color: var(--err); }
+.stat-row .cat-interrupted .stat-v { color: var(--warn); }
+.stat-row .cat-running .stat-v { color: var(--accent); }
+
+/* Início (usuário) */
+.home-tokens { margin: 0 0 18px; }
+.home-token-card { background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; }
+.home-token-card .htc-v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.home-token-card .htc-v small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.home-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.home-card { text-align: left; background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong); border-radius: 14px; padding: 14px 16px;
+  cursor: pointer; color: var(--text); transition: border-color .15s, transform .1s; }
+.home-card:hover { transform: translateY(-1px); border-color: var(--accent); }
+.home-card.cat-success { border-left-color: var(--ok); }
+.home-card.cat-fail { border-left-color: var(--err); }
+.home-card.cat-interrupted { border-left-color: var(--warn); }
+.home-card.cat-running { border-left-color: var(--accent); }
+.hc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hc-name { font-weight: 700; }
+.hc-meta { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+/* Pipeline (usuário) */
+.pipeline-actions { margin: 0 0 16px; }
+.pipeline-list { display: flex; flex-direction: column; gap: 12px; }
+.pipeline-item { background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; }
+.pi-head { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 8px; }
+.pi-meta { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+/* Gráficos (Chart.js) — altura FIXA no wrapper (senão o canvas cresce sem parar). */
+.ops-charts { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; margin-bottom: 8px; }
+.chart-card { background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; }
+.chart-card .mon-h { margin-top: 0; }
+.chart-wrap { position: relative; height: 280px; }
+
+/* Agrupamento por usuário (Ops/Projetos admin) */
+.ops-users { display: flex; flex-direction: column; gap: 16px; }
+.user-group { background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px; }
+.user-group-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.user-group-head b { font-size: 14.5px; }
+.ug-badges { display: inline-flex; gap: 6px; }
+.cat-dot { display: inline-flex; align-items: center; justify-content: center; min-width: 22px;
+  height: 20px; padding: 0 6px; border-radius: 10px; font-size: 12px; font-weight: 700;
+  color: #0b0f1e; }
+.cat-dot.cat-success { background: var(--ok); }
+.cat-dot.cat-fail { background: var(--err); }
+.cat-dot.cat-interrupted { background: var(--warn); }
+.cat-dot.cat-running { background: var(--accent); }
+.ug-cost { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-2); }
+
+.quality-list .mon-table td.num { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .ops-charts { grid-template-columns: 1fr; }
+}
