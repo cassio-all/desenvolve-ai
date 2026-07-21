@@ -724,3 +724,124 @@ body.is-admin .tab-admin-only { display: inline-flex; }
   .stat-row { grid-template-columns: repeat(2, 1fr); }
   .ops-charts { grid-template-columns: 1fr; }
 }
+
+/* ===================== Jornada de encantamento ===================== */
+/* Legenda de progresso do stepper (estação atual + contagem). */
+.pipeline-progress { margin: 12px 0 4px; }
+.pp-caption { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+.pp-caption.warn { color: var(--warn); }
+.pp-caption.ok { color: var(--ok); }
+.pp-caption b { color: var(--text); }
+
+/* ---- Home: hero + rows + progresso compacto + empty state ---- */
+.home-hero { margin: 4px 0 18px; }
+.home-hero-title { font-size: 22px; font-weight: 800; margin: 0 0 4px; }
+.home-hero-sub { color: var(--muted); font-size: 15px; margin: 0; }
+.home-hero-sub b { color: var(--text); }
+.stat-row button.stat { cursor: pointer; text-align: left; font: inherit; }
+.stat-row button.stat:hover { border-color: var(--accent); }
+.stat-row button.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.home-list { display: flex; flex-direction: column; gap: 10px; }
+.home-row { background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong); border-radius: 14px; padding: 12px 16px;
+  cursor: pointer; transition: border-color .15s, transform .1s; }
+.home-row:hover { transform: translateY(-1px); border-color: var(--accent); }
+.home-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.home-row.cat-success { border-left-color: var(--ok); }
+.home-row.cat-fail { border-left-color: var(--err); }
+.home-row.cat-interrupted { border-left-color: var(--warn); }
+.home-row.cat-running { border-left-color: var(--accent); }
+.hr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hr-name { font-weight: 700; }
+.hr-meta { font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.mini-prog { margin: 8px 0 2px; }
+.mp-bar { height: 6px; border-radius: 4px; background: color-mix(in srgb, var(--faint) 40%, transparent);
+  overflow: hidden; }
+.mp-bar span { display: block; height: 100%; border-radius: 4px; background: var(--accent);
+  transition: width .5s ease; }
+.mp-bar.cat-success span { background: var(--ok); }
+.mp-bar.cat-fail span { background: var(--err); }
+.mp-bar.cat-interrupted span { background: var(--warn); }
+.mp-label { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.empty-illus { text-align: center; padding: 44px 20px; }
+.empty-illus .ei-emoji { font-size: 44px; margin-bottom: 10px; }
+.empty-illus .ei-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.empty-illus .empty-hint { max-width: 440px; margin: 0 auto 16px; }
+
+/* ---- Scorecard gauge (0–100 com linha de corte 80%) ---- */
+.gauge { position: relative; height: 8px; border-radius: 5px; margin: 6px 0 4px;
+  background: color-mix(in srgb, var(--faint) 35%, transparent); overflow: visible; }
+.gauge-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 5px;
+  transition: width .5s ease; }
+.gauge-mark { position: absolute; left: 80%; top: -3px; bottom: -3px; width: 2px;
+  background: var(--text); opacity: .55; }
+.detail-h { margin: 16px 0 6px; font-size: 13px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em; }
+
+/* ---- Modal de celebração (Go-Live) ---- */
+.modal-overlay { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center;
+  justify-content: center; background: rgba(6, 10, 24, .66); backdrop-filter: blur(6px); }
+.modal-card { position: relative; z-index: 2; background: var(--surface-solid);
+  border: 1px solid var(--border-strong); border-radius: 22px; padding: 34px 30px 28px;
+  max-width: 460px; width: min(92vw, 460px); text-align: center; box-shadow: var(--shadow); }
+.modal-close { position: absolute; top: 12px; right: 14px; background: transparent; border: 0;
+  color: var(--muted); font-size: 18px; cursor: pointer; }
+.golive-emoji { font-size: 52px; line-height: 1; }
+.modal-card h2 { font-size: 24px; margin: 8px 0 6px; }
+.golive-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
+.golive-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.golive-actions .btn-primary { text-decoration: none; text-align: center; }
+.btn-primary.ghost { background: transparent; border: 1px solid var(--border-strong);
+  color: var(--text); box-shadow: none; }
+.confetti { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+/* ---- Mapa das 12 estações (Como funciona) ---- */
+.agent-map { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.agent-node { display: inline-flex; align-items: center; gap: 8px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+.an-num { font-size: 11px; font-weight: 800; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent); border-radius: 6px; padding: 1px 6px; }
+.an-name { font-size: 13px; font-weight: 600; }
+.an-arrow { color: var(--faint); margin-left: 4px; }
+
+/* ---- FAQ accordion ---- */
+.faq { display: flex; flex-direction: column; gap: 8px; max-width: 720px; }
+.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 14px; }
+.faq-item summary { cursor: pointer; font-weight: 600; }
+.faq-item[open] summary { color: var(--accent); margin-bottom: 6px; }
+.faq-item p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* ---- Wizard visual (submissão) ---- */
+.wizard-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0 0;
+  padding: 0; list-style: none; }
+.wz-step { display: flex; align-items: center; gap: 10px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+.wz-num { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: grid;
+  place-items: center; font-weight: 800; color: #0b0f1e;
+  background: linear-gradient(135deg, var(--accent), var(--accent-3)); }
+.wz-txt { display: flex; flex-direction: column; line-height: 1.2; }
+.wz-txt small { color: var(--muted); font-size: 11.5px; }
+
+/* ---- Alert strip (admin ops) ---- */
+.alert-strip { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 16px; }
+.alert-strip:empty { display: none; }
+.alert { border: 1px solid var(--border); border-left: 3px solid var(--faint);
+  border-radius: 12px; padding: 10px 14px; font-size: 13.5px; background: var(--surface); }
+.alert[role=button] { cursor: pointer; }
+.alert[role=button]:hover { border-color: var(--accent); }
+.alert[role=button]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.alert-err { border-left-color: var(--err); }
+.alert-warn { border-left-color: var(--warn); }
+.alert-info { border-left-color: var(--accent); }
+.alert-ok { border-left-color: var(--ok); color: var(--muted); }
+.quality-filter { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px;
+  font-size: 13.5px; color: var(--muted); cursor: pointer; }
+
+@media (max-width: 860px) {
+  .wizard-steps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-row, .mp-bar span, .gauge-fill, .step.current .step-dot { transition: none; animation: none; }
+  .confetti { display: none; }
+}

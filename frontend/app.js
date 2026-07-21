@@ -4,6 +4,16 @@ const STAGES = [
   "05-solution-architect", "06-data-architect", "07-api-designer",
   "08-frontend-dev", "09-backend-dev", "10-qa-tester", "11-devsecops", "12-reviewer",
 ];
+// Nomes amigáveis das 12 estações (linguagem de valor, não jargão) — usados no stepper,
+// na home e no mapa de "Como funciona".
+const AGENT_LABELS = {
+  "01-intake": "Validação da ideia", "02-project-manager": "Planejamento",
+  "03-uiux": "Experiência", "04-business-analyst": "Requisitos de negócio",
+  "05-solution-architect": "Arquitetura", "06-data-architect": "Dados",
+  "07-api-designer": "Contratos", "08-frontend-dev": "Interface",
+  "09-backend-dev": "Back-end", "10-qa-tester": "Qualidade",
+  "11-devsecops": "Deploy", "12-reviewer": "Aprovação final",
+};
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
@@ -88,11 +98,19 @@ function showAuthError(id, msg) {
   el.hidden = !msg;
 }
 
+// Respeita a preferência do usuário por menos movimento (desliga número animado + confete).
+const prefersReducedMotion = () =>
+  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // ---- Number ticker (anima a contagem de tokens/custo) ----
 function animateNumber(el, to, decimals = 0) {
   const from = parseFloat(el.dataset.v || "0");
   if (from === to) return;
   el.dataset.v = to;
+  if (prefersReducedMotion()) {
+    el.textContent = decimals ? to.toFixed(decimals) : Math.round(to).toLocaleString("pt-BR");
+    return;
+  }
   const start = performance.now(), dur = 600;
   const step = (t) => {
     const p = Math.min(1, (t - start) / dur);
@@ -112,13 +130,13 @@ function animateNumber(el, to, decimals = 0) {
 const ROUTES = {
   "app/projects":   { panel: "home",         admin: false, ctx: "projects" },
   "app/submit":     { panel: "submit",       admin: false, ctx: "submit" },
-  "app/track":      { panel: "track",        admin: false, ctx: "projects" },
+  "app/track":      { panel: "track",        admin: false, ctx: "track" },
   "app/pipeline":   { panel: "pipeline",     admin: false, ctx: "projects" },
   "app/consume":    { panel: "consume",      admin: false, ctx: "consume" },
-  "app/inbox":      { panel: "track",        admin: false, ctx: "projects", filter: "pending" },
+  "app/inbox":      { panel: "track",        admin: false, ctx: "inbox", filter: "pending" },
   "app/help":       { panel: "help",         admin: false, ctx: null },
   "admin/ops":      { panel: "ops",          admin: true,  ctx: "ops" },
-  "admin/projects": { panel: "adminProjects", admin: true, ctx: null },
+  "admin/projects": { panel: "adminProjects", admin: true, ctx: "adminprojects" },
   "admin/quality":  { panel: "quality",      admin: true,  ctx: null },
   "admin/finops":   { panel: "monitoring",   admin: true,  ctx: "finops" },
   "admin/showcase": { panel: "consume",      admin: true,  ctx: "consume", curate: true },
@@ -157,6 +175,9 @@ const ADMIN_MENU = [
 
 let _route = null;         // rota ativa (ex.: "app/track")
 let _routeFilter = null;    // filtro da rota (ex.: "pending")
+let _inboxFilter = "all";   // sub-filtro de Pendências: all|awaiting_decision|needs_input
+let _adminProjView = "user";// visão de Projetos (admin): user|status|cost
+let _consumeView = "showcase"; // Consumo (usuário): showcase|downloads
 
 function parseHash() {
   const h = location.hash.replace(/^#\/?/, "");
@@ -224,29 +245,54 @@ function renderSidebar() {
 }
 
 // Abas/opções contextuais da barra superior conforme a área ativa e o perfil.
+function _ctxTab(label, attr, val, active) {
+  return `<button class="ctx-tab${active ? " active" : ""}" role="tab" ${attr}="${val}"`
+    + `${active ? ' aria-selected="true"' : ""}>${label}</button>`;
+}
 function renderCtxTabs() {
   const cfg = ROUTES[_route] || {};
   const parts = [];
   if (!_isAdmin) parts.push(`<button class="ctx-tab ctx-action" data-nav="app/submit">✚ Nova submissão</button>`);
-  if (cfg.ctx === "finops") {
-    parts.push(`<span class="ctx-sep"></span>`);
-    parts.push(`<button class="ctx-tab" data-fin="global">Global</button>`);
-    parts.push(`<button class="ctx-tab" data-fin="project">Por projeto</button>`);
-  } else if (cfg.ctx === "rag") {
-    parts.push(`<span class="ctx-sep"></span>`);
-    parts.push(`<button class="ctx-tab" data-rag="collection">Coleção</button>`);
-    parts.push(`<button class="ctx-tab" data-rag="search">Busca</button>`);
-    parts.push(`<button class="ctx-tab" data-rag="ingest">Ingest</button>`);
-  } else if (cfg.ctx === "projects" && !_isAdmin) {
-    // Usuário: abas reais (rotas) — Visão geral (dashboard) e Pipeline (fila de projetos).
-    parts.push(`<span class="ctx-sep"></span>`);
-    parts.push(`<button class="ctx-tab${_route === "app/projects" ? " active" : ""}" data-nav="app/projects">Visão geral</button>`);
-    parts.push(`<button class="ctx-tab${_route === "app/pipeline" ? " active" : ""}" data-nav="app/pipeline">Pipeline</button>`);
-  } else if (cfg.ctx === "ops") {
-    // Admin (operacional): atalhos rápidos, sem duplicar "Auditoria" do lateral.
-    parts.push(`<span class="ctx-sep"></span>`);
-    parts.push(`<button class="ctx-tab" data-nav="admin/finops">Custo (FinOps)</button>`);
-    parts.push(`<button class="ctx-tab" data-nav="admin/audit">Auditoria</button>`);
+  const sep = () => parts.push(`<span class="ctx-sep"></span>`);
+  const ctx = cfg.ctx;
+  if (ctx === "finops") {
+    sep();
+    parts.push(_ctxTab("Global", "data-fin", "global"), _ctxTab("Por projeto", "data-fin", "project"),
+      _ctxTab("Por agente", "data-fin", "agent"));
+  } else if (ctx === "rag") {
+    sep();
+    parts.push(_ctxTab("Coleção", "data-rag", "collection"), _ctxTab("Busca", "data-rag", "search"),
+      _ctxTab("Ingest", "data-rag", "ingest"));
+  } else if (ctx === "adminprojects") {
+    sep();
+    parts.push(_ctxTab("Por usuário", "data-projview", "user", _adminProjView === "user"),
+      _ctxTab("Por status", "data-projview", "status", _adminProjView === "status"),
+      _ctxTab("Por custo", "data-projview", "cost", _adminProjView === "cost"));
+  } else if (ctx === "ops") {
+    sep();
+    parts.push(_ctxTab("Custo", "data-nav", "admin/finops"), _ctxTab("Auditoria", "data-nav", "admin/audit"),
+      _ctxTab("Qualidade", "data-nav", "admin/quality"));
+  } else if (ctx === "consume" && !_isAdmin) {
+    sep();
+    parts.push(_ctxTab("Vitrine", "data-consume", "showcase", _consumeView === "showcase"),
+      _ctxTab("Meus downloads", "data-consume", "downloads", _consumeView === "downloads"));
+  } else if (ctx === "inbox") {
+    sep();
+    parts.push(_ctxTab("Todas", "data-inbox", "all", _inboxFilter === "all"),
+      _ctxTab("Aguardando decisão", "data-inbox", "awaiting_decision", _inboxFilter === "awaiting_decision"),
+      _ctxTab("Precisa de input", "data-inbox", "needs_input", _inboxFilter === "needs_input"));
+  } else if (ctx === "projects" && !_isAdmin) {
+    // Home / Pipeline: navegação entre visões do usuário.
+    sep();
+    parts.push(_ctxTab("Visão geral", "data-nav", "app/projects", _route === "app/projects"),
+      _ctxTab("Pipeline", "data-nav", "app/pipeline", _route === "app/pipeline"),
+      _ctxTab("Histórico", "data-nav", "app/track", _route === "app/track"));
+  } else if (ctx === "track") {
+    // Acompanhamento: rolar até a seção do detalhe (scroll-to-section).
+    sep();
+    parts.push(_ctxTab("Visão geral", "data-proj", "overview"), _ctxTab("Pipeline", "data-proj", "pipeline"),
+      _ctxTab("Artefatos", "data-proj", "artifacts"), _ctxTab("Decisões", "data-proj", "decisions"),
+      _ctxTab("Custo", "data-proj", "cost"));
   }
   $("#ctxTabs").innerHTML = parts.join("");
 }
@@ -262,6 +308,7 @@ async function updatePendingBadge() {
     $$("[data-badge]").forEach((b) => {
       b.textContent = pend;
       b.classList.toggle("on", pend > 0);
+      b.hidden = pend === 0;                 // badge some quando não há pendências
     });
   } catch { /* silencioso */ }
 }
@@ -289,11 +336,18 @@ document.addEventListener("click", (e) => {
   if (openT) { selectedId = openT.dataset.openTrack; navigate("app/track"); return; }
   const fin = e.target.closest("[data-fin]");
   if (fin) {
+    $$("[data-fin]").forEach((b) => b.classList.toggle("active", b === fin));
+    if (fin.dataset.fin === "agent") { $("#monAgents")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const sel = $("#monScope"); if (sel) { sel.value = fin.dataset.fin === "project" ? "project" : "global";
       sel.dispatchEvent(new Event("change")); }
-    $$("[data-fin]").forEach((b) => b.classList.toggle("active", b === fin));
     return;
   }
+  const inbox = e.target.closest("[data-inbox]");
+  if (inbox) { _inboxFilter = inbox.dataset.inbox; renderCtxTabs(); loadProjects(); return; }
+  const pv = e.target.closest("[data-projview]");
+  if (pv) { _adminProjView = pv.dataset.projview; renderCtxTabs(); loadAdminProjects(); return; }
+  const cons = e.target.closest("[data-consume]");
+  if (cons) { _consumeView = cons.dataset.consume; renderCtxTabs(); loadShowcase(); return; }
   const rag = e.target.closest("[data-rag]");
   if (rag) {
     if (rag.dataset.rag === "search") $("#admSearch")?.focus();
@@ -313,6 +367,16 @@ function closeDrawer() { document.body.classList.remove("nav-open"); }
 $("#navToggle").addEventListener("click", () =>
   document.body.classList.toggle("nav-open"));
 $("#sidebarBackdrop").addEventListener("click", closeDrawer);
+
+// Acessibilidade: ativa por teclado (Enter/Espaço) os cards clicáveis não-nativos (role=button).
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const t = e.target;
+  if (t && t.getAttribute && t.getAttribute("role") === "button" && t.tagName !== "BUTTON") {
+    e.preventDefault();
+    t.click();
+  }
+});
 
 // Compat: applyHashTab (chamado no boot/auth) redireciona para o router novo.
 function applyHashTab() { applyRoute(); }
@@ -372,11 +436,13 @@ $("#submitForm").addEventListener("submit", async (e) => {
   try {
     const r = await api("/api/submissions", { method: "POST", body: fd });
     $("#submitResult").innerHTML =
-      `<span class="ok">✅ Projeto <b>${r.project_id}</b> enviado. O Intake está avaliando o business case…</span>`;
+      `<span class="ok">🚀 Recebemos sua ideia! O projeto <b>${r.project_id}</b> entrou na fila — `
+      + "a estação <b>Validação da ideia</b> já está avaliando o business case.</span>";
+    _toast("🚀 Ideia enviada! Vamos acompanhar a construção.");
     f.reset();
     Object.keys(filesByCat).forEach((c) => (filesByCat[c] = []));
     $$(".dropzone").forEach((dz) => (dz.querySelector(".dz-files").innerHTML = ""));
-    setTimeout(() => { switchTab("track"); }, 900);
+    setTimeout(() => { navigate("app/track"); }, 900);
   } catch (err) {
     $("#submitResult").innerHTML = `<span class="error">Erro: ${err.message}</span>`;
   } finally {
@@ -431,8 +497,12 @@ function renderProjectList(projects) {
 async function loadProjects() {
   let projects = await api("/api/projects").catch(() => []);
   refreshTokenMeter(projects);
-  // Rota Pendências (#/app/inbox): aplica de fato o filtro (bug: antes era ignorado).
-  if (_routeFilter === "pending") projects = projects.filter(isPending);
+  // Rota Pendências (#/app/inbox): aplica de fato o filtro (bug: antes era ignorado) +
+  // sub-filtro das ctx-tabs (Todas / Aguardando decisão / Precisa de input).
+  if (_routeFilter === "pending") {
+    projects = projects.filter(isPending);
+    if (_inboxFilter !== "all") projects = projects.filter((p) => p.status === _inboxFilter);
+  }
   // Se o selecionado saiu do conjunto filtrado, reseta a seleção.
   if (selectedId && !projects.some((p) => p.id === selectedId)) selectedId = null;
   renderProjectList(projects);
@@ -482,10 +552,16 @@ function catalogChip(p) {
 // Assinatura do detalhe já renderizado — usada para NÃO re-renderizar a cada poll de 5s
 // (o que fechava seções/scorecards expandidos). Só re-renderiza quando o projeto muda.
 let _detailSig = null;
+const _lastStatus = {};   // último status conhecido por projeto (detecção de Go-Live)
 async function showDetail(id) {
   const el = $("#projectDetail");
   const p = await api(`/api/projects/${id}`).catch(() => null);
   if (!p) { el.innerHTML = '<div class="empty">Selecione um projeto.</div>'; _detailSig = null; return; }
+  // Celebração: dispara o modal quando o projeto TRANSICIONA para delivered (não em recarga).
+  if (_lastStatus[id] && _lastStatus[id] !== "delivered" && p.status === "delivered") {
+    openGoLiveModal(p);
+  }
+  _lastStatus[id] = p.status;
   // Persistência: mesma id + mesma versão/estado/estágio → mantém o DOM (expansões abertas).
   const sig = `${id}:${p.updated_at || ""}:${p.status}:${p.current_stage || ""}`;
   if (sig === _detailSig && el.dataset.pid === id) return;
@@ -548,6 +624,8 @@ async function showDetail(id) {
     ${pipelineStepper(p)}
     <div class="kv mono">Tokens: ${tokens.toLocaleString("pt-BR")} · Custo: $${(p.cost_usd || 0).toFixed(4)}</div>
     ${catalogChip(p)}
+    ${p.status === "delivered"
+      ? `<h4 class="detail-h">🎁 Sua entrega</h4>${deliverables(p)}` : ""}
     ${p.block_reason ? `<div class="extract" style="border-color:rgba(251,191,36,.4)">⚠ ${p.block_reason}</div>` : ""}
     ${p.status === "awaiting_decision" ? decisionBar(p.id) : ""}
     ${bcEval ? scorecardHtml("Relevância do Business Case", bcEval) : ""}
@@ -571,24 +649,92 @@ async function showDetail(id) {
     const rec = recs?.[row.dataset.scorecard]?.[row.dataset.cid];
     if (rec) row.dataset.recommendation = rec;
   });
+  wireDeliverableCard(el);   // liga Abrir app / baixar ZIP quando a entrega aparece no detalhe
+}
+
+// ---- Modal de celebração no Go-Live ----
+function openGoLiveModal(p) {
+  const modal = $("#goliveModal");
+  if (!modal) return;
+  $("#goliveSub").innerHTML = `<b>${_esc(p.name || p.id)}</b> passou por todas as 12 estações e `
+    + "está pronta para uso. Abra a aplicação, baixe o código ou leia a documentação.";
+  const act = (label, href, cls) => href
+    ? `<a class="btn-primary ${cls || ""}" href="${_esc(href)}" target="_blank" rel="noopener">${label}</a>` : "";
+  $("#goliveActions").innerHTML =
+    act("🚀 Abrir aplicação", p.app_url) + act("⬇ Baixar código", p.source_url, "ghost")
+    + act("📖 Documentação", p.docs_url, "ghost")
+    + `<button type="button" class="link-btn" data-golive-close>Continuar aqui</button>`;
+  modal.hidden = false;
+  $("#goliveClose")?.focus();
+  if (!prefersReducedMotion()) _confetti();
+}
+function closeGoLiveModal() {
+  const modal = $("#goliveModal");
+  if (modal) modal.hidden = true;
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#goliveClose,[data-golive-close]")
+      || e.target.id === "goliveModal") closeGoLiveModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#goliveModal")?.hidden) closeGoLiveModal();
+});
+
+// Confete leve em canvas (respeita prefers-reduced-motion no chamador).
+function _confetti() {
+  const cv = $("#confettiCanvas");
+  if (!cv || !cv.getContext) return;
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  const ctx = cv.getContext("2d");
+  const colors = ["#7c86ff", "#22d3ee", "#c084fc", "#34d399", "#fbbf24", "#fb7185"];
+  const parts = Array.from({ length: 140 }, () => ({
+    x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.5,
+    r: 4 + Math.random() * 5, c: colors[Math.floor(Math.random() * colors.length)],
+    vy: 2 + Math.random() * 3, vx: -1 + Math.random() * 2, a: Math.random() * Math.PI,
+  }));
+  const t0 = performance.now();
+  (function frame(t) {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    parts.forEach((p) => {
+      p.y += p.vy; p.x += p.vx; p.a += 0.1;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 1.6);
+    });
+    if (t - t0 < 2600 && !$("#goliveModal")?.hidden) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, cv.width, cv.height);
+  })(t0);
 }
 
 // ---- Visão do processo em execução (stepper dos 12 agentes) ----
-function stageLabel(s) { return s.replace(/^\d+-/, "").replace(/-/g, " "); }
+function stageLabel(s) {
+  return AGENT_LABELS[s] || s.replace(/^\d+-/, "").replace(/-/g, " ");
+}
 
+// Trilha de 12 estações com nomes humanos + destaque da estação atual e legenda de progresso.
 function pipelineStepper(p) {
   const idx = STAGES.indexOf(p.current_stage);
   const attention = p.status === "blocked" || p.status === "awaiting_decision"
     || p.status === "failed" || p.status === "needs_input";
-  return `<div class="stepper">${STAGES.map((s, i) => {
+  const done = p.status === "delivered";
+  const doneCount = done ? 12 : Math.max(0, idx);
+  const caption = done
+    ? "✓ Entregue · 12/12 estações"
+    : (idx >= 0
+        ? `Estação atual: <b>${stageLabel(STAGES[idx])}</b> · ${doneCount}/12`
+        : "Aguardando início");
+  const steps = STAGES.map((s, i) => {
     let cls = "pending";
-    if (p.status === "delivered") cls = "done";
+    if (done) cls = "done";
     else if (i < idx) cls = "done";
     else if (i === idx) cls = attention ? "attention" : "current";
-    return `<div class="step ${cls}" title="${s}">
+    return `<div class="step ${cls}" title="${stageLabel(s)} (${s})" aria-label="${stageLabel(s)}">
       <span class="step-dot"></span><span class="step-label">${stageLabel(s)}</span>
     </div>`;
-  }).join("")}</div>`;
+  }).join("");
+  return `<div class="pipeline-progress">
+    <div class="pp-caption ${attention ? "warn" : done ? "ok" : ""}">${caption}</div>
+    <div class="stepper" role="list">${steps}</div>
+  </div>`;
 }
 
 function scoreColor(s) { return s >= 80 ? "var(--ok)" : s >= 60 ? "var(--warn)" : "var(--err)"; }
@@ -616,6 +762,10 @@ function scorecardHtml(title, card) {
       <span class="sc-total" style="color:${scoreColor(card.total)}">${card.total}/100
         <span class="badge ${ok ? "delivered" : "blocked"}">${ok ? "aprovado" : "abaixo do corte"}</span></span>
     </summary>
+    <div class="gauge" title="Nota ${card.total}/100 · corte 80%">
+      <span class="gauge-fill" style="width:${card.total}%;background:${scoreColor(card.total)}"></span>
+      <span class="gauge-mark" aria-hidden="true"></span>
+    </div>
     <div class="sc-class">${card.classification || ""}</div>
     ${rows}
   </details>`;
@@ -902,10 +1052,30 @@ function wireDeliverableCard(d) {
   });
 }
 
+// Aba "Meus downloads" (usuário): entregas próprias (delivered) com abrir/ZIP/docs.
+async function loadMyDownloads(el) {
+  const mine = (await api("/api/projects").catch(() => [])).filter((p) => p.status === "delivered");
+  if (!mine.length) {
+    el.innerHTML = '<div class="empty-illus"><div class="ei-emoji">📦</div>'
+      + '<p class="empty-hint">Você ainda não tem entregas para baixar. Quando um projeto for '
+      + 'concluído, o app publicado, o ZIP do código e a documentação aparecem aqui.</p></div>';
+    return;
+  }
+  el.innerHTML = "";
+  for (const p of mine) {
+    const d = document.createElement("div");
+    d.className = "deliverable";
+    d.innerHTML = `<h3>${_esc(p.name || p.id)}</h3><div class="meta">${_esc(p.id)}</div>${deliverables(p)}`;
+    wireDeliverableCard(d);
+    el.appendChild(d);
+  }
+}
+
 // Zona A — Vitrine (o que o visitante vê).
 async function loadShowcase() {
   const el = $("#catalogShowcase");
   if (!el) return;
+  if (!_isAdmin && _consumeView === "downloads") return loadMyDownloads(el);
   const items = await api("/api/catalog").catch(() => []);
   if (!items.length) {
     el.innerHTML = '<p class="empty-hint">Nenhuma aplicação na vitrine.</p>';
@@ -1288,6 +1458,7 @@ function refreshActive() {
   if (t === "track") return loadProjects();
   if (t === "home") return loadHome();
   if (t === "pipeline") return loadPipeline();
+  if (t === "help") return loadHelp();
   refreshTokenMeter();
   if (t === "ops") return loadOps();
   if (t === "adminProjects") return loadAdminProjects();
@@ -1626,23 +1797,55 @@ function countByCat(projects) {
   projects.forEach((p) => { c[statusCat(p.status)]++; });
   return c;
 }
-function catCards(counts) {
-  return CAT_KEYS.map((k) =>
-    `<div class="stat cat-${k}"><div class="stat-v">${counts[k]}</div>
-      <div class="stat-l">${CAT_LABEL[k]}</div></div>`).join("");
+// KPIs coloridos. Com `navMap` (cat→rota), cada card vira botão navegável.
+function catCards(counts, navMap) {
+  return CAT_KEYS.map((k) => {
+    const inner = `<div class="stat-v">${counts[k]}</div><div class="stat-l">${CAT_LABEL[k]}</div>`;
+    return navMap && navMap[k]
+      ? `<button class="stat cat-${k}" data-nav="${navMap[k]}" title="Ver ${CAT_LABEL[k]}">${inner}</button>`
+      : `<div class="stat cat-${k}">${inner}</div>`;
+  }).join("");
+}
+
+// Barra de progresso compacta das 12 estações + rótulo humano da estação atual.
+function miniProgress(p) {
+  const idx = STAGES.indexOf(p.current_stage);
+  const done = p.status === "delivered";
+  const pct = done ? 100 : Math.round((Math.max(0, idx) / STAGES.length) * 100);
+  const label = done ? "✓ Entregue · 12/12"
+    : (idx >= 0 ? `${stageLabel(STAGES[idx])} · ${Math.max(0, idx)}/12` : "Aguardando início");
+  const cat = statusCat(p.status);
+  return `<div class="mini-prog"><div class="mp-bar cat-${cat}"><span style="width:${pct}%"></span></div>
+    <div class="mp-label">${label}</div></div>`;
+}
+
+// Empty state acolhedor (ilustração + copy + CTA opcional).
+function emptyState(emoji, title, sub, ctaLabel, ctaRoute) {
+  const cta = ctaLabel ? `<button class="btn-primary" data-nav="${ctaRoute}">${ctaLabel}</button>` : "";
+  return `<div class="empty-illus"><div class="ei-emoji" aria-hidden="true">${emoji}</div>
+    <div class="ei-title">${_esc(title)}</div><p class="empty-hint">${_esc(sub)}</p>${cta}</div>`;
 }
 function catBadges(counts) {
   return CAT_KEYS.filter((k) => counts[k]).map((k) =>
     `<span class="cat-dot cat-${k}" title="${CAT_LABEL[k]}">${counts[k]}</span>`).join("");
 }
 
-// ---- Início (usuário) ----
+// ---- Início (usuário) — dashboard com hero dinâmico, KPIs clicáveis e progresso ----
 async function loadHome() {
   const projects = await api("/api/projects").catch(() => []);
   refreshTokenMeter(projects);
-  $("#homeCounts").innerHTML = catCards(countByCat(projects));
+  const counts = countByCat(projects);
   const tokens = projects.reduce((a, p) => a + projTokens(p), 0);
   const cost = projects.reduce((a, p) => a + (p.cost_usd || 0), 0);
+  $("#homeHero").innerHTML = projects.length
+    ? `<h2 class="home-hero-title">Aqui está o seu resumo 👋</h2>
+       <p class="home-hero-sub"><b>${counts.running}</b> em construção · <b>${counts.success}</b>
+         entregue(s) · <b>${counts.interrupted}</b>
+         ${counts.interrupted === 1 ? "pendência" : "pendências"}</p>`
+    : `<h2 class="home-hero-title">Vamos transformar a sua ideia em software?</h2>
+       <p class="home-hero-sub">Envie um business case e acompanhe a construção estação por estação.</p>`;
+  $("#homeCounts").innerHTML = catCards(counts, {
+    success: "app/track", fail: "app/track", interrupted: "app/inbox", running: "app/track" });
   $("#homeTokens").innerHTML =
     `<div class="home-token-card">
        <div class="htc-v">${tokens.toLocaleString("pt-BR")} <small>tokens usados</small>
@@ -1651,16 +1854,29 @@ async function loadHome() {
          em tempo real.</div>
      </div>`;
   $("#homeList").innerHTML = projects.length
-    ? projects.map((p) => {
-        const cat = statusCat(p.status);
-        return `<button class="home-card cat-${cat}" data-open-track="${_esc(p.id)}">
-          <div class="hc-top"><span class="hc-name">${_esc(p.name || p.id)}</span>
-            <span class="badge ${p.status}">${statusLabel(p.status)}</span></div>
-          <div class="hc-meta">${projTokens(p).toLocaleString("pt-BR")} tokens
-            · $${(p.cost_usd || 0).toFixed(4)}</div>
-        </button>`;
-      }).join("")
-    : '<p class="empty-hint">Nenhum projeto ainda. Submeta um em <b>Nova submissão</b> (topo).</p>';
+    ? projects.map((p) => `<div class="home-row cat-${statusCat(p.status)}"
+        data-open-track="${_esc(p.id)}" tabindex="0" role="button"
+        aria-label="Abrir ${_esc(p.name || p.id)}">
+        <div class="hr-top"><span class="hr-name">${_esc(p.name || p.id)}</span>
+          <span class="badge ${p.status}">${statusLabel(p.status)}</span></div>
+        ${miniProgress(p)}
+        <div class="hr-meta">${projTokens(p).toLocaleString("pt-BR")} tokens
+          · $${(p.cost_usd || 0).toFixed(4)}</div>
+      </div>`).join("")
+    : emptyState("📭", "Nenhum projeto ainda",
+        "Envie seu primeiro business case e acompanhe cada estação da construção.",
+        "✚ Nova submissão", "app/submit");
+}
+
+// ---- Como funciona (usuário) — mapa das 12 estações ----
+function loadHelp() {
+  const el = $("#helpAgents");
+  if (!el) return;
+  el.innerHTML = STAGES.map((s, i) => `<div class="agent-node">
+    <span class="an-num">${s.slice(0, 2)}</span>
+    <span class="an-name">${stageLabel(s)}</span>
+    ${i < STAGES.length - 1 ? '<span class="an-arrow" aria-hidden="true">→</span>' : ""}
+  </div>`).join("");
 }
 
 // ---- Pipeline (usuário) — fila de vários projetos ----
@@ -1691,6 +1907,29 @@ async function loadOps() {
   if (sig !== _opsSig) { _opsSig = sig; renderOpsDoughnut(counts); renderOpsLine(projects); }
   const s = await api("/api/monitoring/summary?scope=global&period=all").catch(() => null);
   $("#opsProductivity").innerHTML = renderAgentTable(s && s.consumption && s.consumption.agents);
+  $("#opsAlerts").innerHTML = renderOpsAlerts(counts, s && s.consumption);
+}
+
+// Faixa de alertas operacionais: atenção necessária, orçamento e fila.
+function renderOpsAlerts(counts, consumption) {
+  const alerts = [];
+  if (counts.interrupted)
+    alerts.push({ lvl: "warn", txt: `${counts.interrupted} projeto(s) precisam de atenção `
+      + "(bloqueados / aguardando decisão / precisa de input).", nav: "admin/ops" });
+  if (counts.fail)
+    alerts.push({ lvl: "err", txt: `${counts.fail} projeto(s) falharam — verifique a auditoria.`,
+      nav: "admin/audit" });
+  const pd = (consumption?.pct_daily || 0) * 100;
+  if (pd >= 80)
+    alerts.push({ lvl: "err", txt: `Orçamento diário em ${Math.round(pd)}% `
+      + `($${(consumption.cost_today || 0).toFixed(2)} de $${consumption.daily_budget}).`,
+      nav: "admin/finops" });
+  if (counts.running)
+    alerts.push({ lvl: "info", txt: `${counts.running} projeto(s) em execução na fila.` });
+  if (!alerts.length)
+    return '<div class="alert alert-ok">✓ Tudo tranquilo — nenhum alerta operacional.</div>';
+  return alerts.map((a) => `<div class="alert alert-${a.lvl}"`
+    + `${a.nav ? ` data-nav="${a.nav}" role="button" tabindex="0"` : ""}>${a.txt}</div>`).join("");
 }
 
 function renderOpsDoughnut(counts) {
@@ -1773,11 +2012,42 @@ function renderAgentTable(agents) {
     <th class="num">Latência méd.</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-// ---- Projetos (admin) — por usuário + custo ----
+// ---- Projetos (admin) — visões Por usuário / Por status / Por custo ----
+function renderByStatus(projects) {
+  const byCat = { success: [], fail: [], interrupted: [], running: [] };
+  projects.forEach((p) => byCat[statusCat(p.status)].push(p));
+  const groups = CAT_KEYS.filter((k) => byCat[k].length).map((k) => {
+    const list = byCat[k];
+    const cost = list.reduce((a, p) => a + (p.cost_usd || 0), 0);
+    return `<div class="user-group">
+      <div class="user-group-head"><span class="cat-dot cat-${k}">${list.length}</span>
+        <b>${CAT_LABEL[k]}</b><span class="ug-cost">$${cost.toFixed(4)}</span></div>
+      <table class="mon-table"><thead><tr><th>Projeto</th><th>Usuário</th>
+        <th class="num">Tokens</th><th class="num">Custo</th></tr></thead>
+        <tbody>${list.map((p) => `<tr><td>${_esc(p.name || p.id)}</td><td>${_esc(userOf(p))}</td>
+          <td class="num">${projTokens(p).toLocaleString("pt-BR")}</td>
+          <td class="num">$${(p.cost_usd || 0).toFixed(4)}</td></tr>`).join("")}</tbody></table>
+    </div>`;
+  });
+  return groups.join("") || '<p class="empty-hint">Nenhum projeto ainda.</p>';
+}
+function renderByCost(projects) {
+  const sorted = [...projects].sort((a, b) => (b.cost_usd || 0) - (a.cost_usd || 0));
+  if (!sorted.length) return '<p class="empty-hint">Nenhum projeto ainda.</p>';
+  const rows = sorted.map((p) => `<tr><td>${_esc(p.name || p.id)}</td><td>${_esc(userOf(p))}</td>
+    <td><span class="badge ${p.status}">${statusLabel(p.status)}</span></td>
+    <td class="num">${projTokens(p).toLocaleString("pt-BR")}</td>
+    <td class="num">$${(p.cost_usd || 0).toFixed(4)}</td></tr>`).join("");
+  return `<div class="user-group"><table class="mon-table"><thead><tr><th>Projeto</th>
+    <th>Usuário</th><th>Status</th><th class="num">Tokens</th><th class="num">Custo ↓</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
 async function loadAdminProjects() {
   if (!_isAdmin) return;
   const projects = await api("/api/projects").catch(() => []);
-  $("#adminProjectsByUser").innerHTML = renderByUser(projects, true);
+  $("#adminProjectsByUser").innerHTML = _adminProjView === "status" ? renderByStatus(projects)
+    : _adminProjView === "cost" ? renderByCost(projects)
+    : renderByUser(projects, true);
 }
 
 // ---- Auditoria & Governança (admin) — por agente e por modelo ----
@@ -1810,18 +2080,29 @@ async function loadAdminAudit() {
     : '<p class="empty-hint">Sem eventos de auditoria com modelo ainda.</p>';
 }
 
-// ---- Qualidade (admin) — scorecards do Intake ----
-let _qualSig = null;
+// ---- Qualidade (admin) — scorecards do Intake, filtrável por "abaixo de 80%" ----
+let _qualSig = null, _qualDetails = [], _qualBelowOnly = false;
 async function loadQuality() {
   if (!_isAdmin) return;
   const projects = await api("/api/projects").catch(() => []);
   const sig = projects.map((p) => `${p.id}:${p.updated_at || ""}:${p.status}`).join("|");
-  if (sig === _qualSig) return;
-  _qualSig = sig;
-  const details = await Promise.all(projects.map((p) => api(`/api/projects/${p.id}`).catch(() => null)));
-  const rows = details.filter(Boolean).map((p) => {
+  if (sig !== _qualSig) {
+    _qualSig = sig;
+    _qualDetails = (await Promise.all(
+      projects.map((p) => api(`/api/projects/${p.id}`).catch(() => null)))).filter(Boolean);
+  }
+  renderQualityTable();
+}
+function _below80(p) {
+  const it = p.intake || {};
+  return (it.value_score != null && it.value_score < 80)
+    || (it.clarity_score != null && it.clarity_score < 80);
+}
+function renderQualityTable() {
+  const list = _qualBelowOnly ? _qualDetails.filter(_below80) : _qualDetails;
+  const pct = (v) => (v != null ? v + "%" : "—");
+  const rows = list.map((p) => {
     const it = p.intake || {};
-    const pct = (v) => (v != null ? v + "%" : "—");
     return `<tr>
       <td>${_esc(p.name || p.id)}</td>
       <td><span class="badge ${p.status}">${statusLabel(p.status)}</span></td>
@@ -1834,8 +2115,13 @@ async function loadQuality() {
     ? `<table class="mon-table"><thead><tr><th>Projeto</th><th>Status</th>
         <th class="num">Business Case</th><th class="num">Jornada</th>
         <th class="num">BC válido</th></tr></thead><tbody>${rows}</tbody></table>`
-    : '<p class="empty-hint">Nenhum projeto avaliado ainda.</p>';
+    : `<p class="empty-hint">${_qualBelowOnly
+        ? "Nenhum projeto abaixo de 80% 🎉" : "Nenhum projeto avaliado ainda."}</p>`;
 }
+$("#qualBelow")?.addEventListener("change", (e) => {
+  _qualBelowOnly = e.target.checked;
+  renderQualityTable();
+});
 
 // Boot: descobre a sessão e só então decide entre portal e tela de login.
 // Se autenticado, o router aplica a rota (respeitando deep-link) ou a home do perfil.

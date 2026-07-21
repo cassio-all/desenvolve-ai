@@ -126,6 +126,15 @@
           o código-fonte e a sua documentação.</p>
       </div>
 
+      <ol class="wizard-steps" aria-label="Passos da submissão">
+        <li class="wz-step"><span class="wz-num">1</span>
+          <span class="wz-txt"><b>Conte sua ideia</b><small>business case + restrições</small></span></li>
+        <li class="wz-step"><span class="wz-num">2</span>
+          <span class="wz-txt"><b>Mostre a interface</b><small>exemplos e navegação</small></span></li>
+        <li class="wz-step"><span class="wz-num">3</span>
+          <span class="wz-txt"><b>Envie e acompanhe</b><small>as 12 estações constroem</small></span></li>
+      </ol>
+
       <form id="submitForm" class="submit-card border-beam blur-fade" style="--d:.12s">
         <div class="dropzones">
           <label class="dropzone" data-cat="business_case_files">
@@ -334,10 +343,29 @@
         <div class="help-step"><b>1. Submeta</b><p>Envie seu business case (texto/arquivos),
           exemplos de interface e restrições em <b>Nova submissão</b>.</p></div>
         <div class="help-step"><b>2. Acompanhe</b><p>O Intake avalia relevância e jornada; se
-          aprovado, os 12 agentes constroem a solução. Veja o pipeline, os scorecards e decida
+          aprovado, os 12 agentes constroem a solução. Veja o progresso, os scorecards e decida
           quando precisar (<b>Pendências</b>).</p></div>
         <div class="help-step"><b>3. Consuma</b><p>Ao concluir, abra a aplicação publicada, baixe
-          o código-fonte (ZIP) e leia a documentação em <b>Consumo</b>.</p></div>
+          o código-fonte (ZIP) e leia a documentação em <b>Entregas</b>.</p></div>
+      </div>
+
+      <h3 class="mon-h">As 12 estações da construção</h3>
+      <div id="helpAgents" class="agent-map"></div>
+
+      <h3 class="mon-h">Perguntas frequentes</h3>
+      <div class="faq">
+        <details class="faq-item"><summary>Preciso escrever código?</summary>
+          <p>Não. Você descreve o problema, o público e o valor esperado; as 12 estações fazem
+            discovery, arquitetura, engenharia, testes e deploy por você.</p></details>
+        <details class="faq-item"><summary>O que acontece se o Intake reprovar?</summary>
+          <p>Se o business case ou a jornada ficarem abaixo do corte de 80%, o projeto pausa em
+            <b>Pendências</b> com recomendações do que complementar. Você ajusta e reenvia.</p></details>
+        <details class="faq-item"><summary>Quando eu decido algo?</summary>
+          <p>Se você desmarcar a nota de corte automática, o Intake apresenta a análise e você
+            decide se o desenvolvimento continua. Decisões aparecem em <b>Pendências</b>.</p></details>
+        <details class="faq-item"><summary>O que recebo no fim?</summary>
+          <p>A aplicação publicada (link), o código-fonte em ZIP e a documentação — tudo em
+            <b>Entregas</b>.</p></details>
       </div>
     </section>
 
@@ -353,8 +381,7 @@
 
     <!-- ===================== INÍCIO / MEUS PROJETOS (usuário — dashboard) ===================== -->
     <section id="home" class="panel">
-      <h2 class="section-title">Início · Meus projetos</h2>
-      <p class="section-sub">Resumo dos seus casos de uso e do consumo disponível.</p>
+      <div id="homeHero" class="home-hero"></div>
       <div id="homeCounts" class="stat-row"></div>
       <div id="homeTokens" class="home-tokens"></div>
       <h3 class="mon-h">Seus projetos</h3>
@@ -377,6 +404,7 @@
       <h2 class="section-title">Painel operacional</h2>
       <p class="section-sub">Casos de uso por usuário, resultados e consumo — a operação da fábrica
         em uma tela.</p>
+      <div id="opsAlerts" class="alert-strip"></div>
       <div id="opsCounts" class="stat-row"></div>
       <div class="ops-charts">
         <div class="chart-card">
@@ -417,9 +445,25 @@
       <h2 class="section-title">Qualidade</h2>
       <p class="section-sub">Scorecards de qualidade dos projetos: relevância do business case e
         clareza da jornada (do Intake).</p>
+      <label class="quality-filter">
+        <input type="checkbox" id="qualBelow" /> Mostrar só <b>abaixo de 80%</b>
+      </label>
       <div id="qualityList" class="quality-list"></div>
     </section>
     </main>
+  </div>
+
+  <!-- ===================== Modal de celebração (Go-Live) ===================== -->
+  <div id="goliveModal" class="modal-overlay" hidden role="dialog" aria-modal="true"
+    aria-labelledby="goliveTitle">
+    <canvas id="confettiCanvas" class="confetti" aria-hidden="true"></canvas>
+    <div class="modal-card border-beam">
+      <button type="button" class="modal-close" id="goliveClose" aria-label="Fechar">✕</button>
+      <div class="golive-emoji" aria-hidden="true">🎉</div>
+      <h2 id="goliveTitle" class="gradient-text">Sua aplicação está no ar!</h2>
+      <p class="golive-sub" id="goliveSub"></p>
+      <div class="golive-actions" id="goliveActions"></div>
+    </div>
   </div>
 
   <footer class="footer">Desenvolve A.I. · Verumnex LTDA · modo <span id="modeTag">…</span></footer>

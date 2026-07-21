@@ -1,0 +1,64 @@
+{
+  "portal": "Desenvolve A.I. — portal da fábrica",
+  "router": "hash (#/app/* usuário, #/admin/* admin)",
+  "generated_from": "frontend/app.js (ROUTES, USER_MENU, ADMIN_MENU, renderCtxTabs)",
+  "entry": { "user": "app/projects", "admin": "admin/ops" },
+  "guards": {
+    "admin_only_routes": [
+      "admin/ops", "admin/projects", "admin/quality", "admin/finops",
+      "admin/showcase", "admin/rag", "admin/audit", "admin/users", "admin/config"
+    ],
+    "on_denied": "redirect → app/projects + toast \"Área restrita a administradores.\"",
+    "auth": "login obrigatório em todo o portal (body.is-anon esconde o shell)"
+  },
+  "legacy_redirects": {
+    "submit": "app/submit", "track": "app/track", "consume": "app/consume",
+    "monitoring": "admin/finops", "finops": "admin/finops", "admin": "admin/rag",
+    "users": "admin/users"
+  },
+  "agent_stations": {
+    "01-intake": "Validação da ideia", "02-project-manager": "Planejamento",
+    "03-uiux": "Experiência", "04-business-analyst": "Requisitos de negócio",
+    "05-solution-architect": "Arquitetura", "06-data-architect": "Dados",
+    "07-api-designer": "Contratos", "08-frontend-dev": "Interface",
+    "09-backend-dev": "Back-end", "10-qa-tester": "Qualidade",
+    "11-devsecops": "Deploy", "12-reviewer": "Aprovação final"
+  },
+  "routes": [
+    { "id": "app/projects", "panel": "home", "profile": "user", "label": "Meus projetos",
+      "ctx_tabs": ["Visão geral→app/projects", "Pipeline→app/pipeline", "Histórico→app/track"],
+      "transitions": ["app/submit", "app/track", "app/inbox", "app/pipeline"] },
+    { "id": "app/submit", "panel": "submit", "profile": "user", "label": "Nova submissão (só topbar)",
+      "ctx_tabs": [], "transitions": ["app/track (900ms pós-envio)"] },
+    { "id": "app/track", "panel": "track", "profile": "user", "label": "Acompanhamento",
+      "ctx_tabs": ["Visão geral", "Pipeline", "Artefatos", "Decisões", "Custo (scroll-to-section)"],
+      "transitions": ["golive-modal (ao entregar)"] },
+    { "id": "app/pipeline", "panel": "pipeline", "profile": "user", "label": "Pipeline (fila)",
+      "ctx_tabs": ["Visão geral", "Pipeline", "Histórico"], "transitions": ["app/submit"] },
+    { "id": "app/inbox", "panel": "track", "profile": "user", "label": "Pendências",
+      "filter": "pending (blocked|needs_input|awaiting_decision)",
+      "ctx_tabs": ["Todas", "Aguardando decisão", "Precisa de input"], "badge": "conta pendências (some com 0)" },
+    { "id": "app/consume", "panel": "consume", "profile": "user", "label": "Entregas",
+      "ctx_tabs": ["Vitrine", "Meus downloads"], "transitions": [] },
+    { "id": "app/help", "panel": "help", "profile": "user", "label": "Como funciona",
+      "ctx_tabs": [], "transitions": [] },
+
+    { "id": "admin/ops", "panel": "ops", "profile": "admin", "label": "Painel operacional",
+      "ctx_tabs": ["Custo→admin/finops", "Auditoria→admin/audit", "Qualidade→admin/quality"],
+      "widgets": ["alert-strip", "KPIs", "doughnut", "line", "produtividade agente", "casos por usuário"] },
+    { "id": "admin/projects", "panel": "adminProjects", "profile": "admin", "label": "Projetos (todos)",
+      "ctx_tabs": ["Por usuário", "Por status", "Por custo"] },
+    { "id": "admin/quality", "panel": "quality", "profile": "admin", "label": "Qualidade",
+      "ctx_tabs": [], "widgets": ["scorecards Intake", "filtro abaixo de 80%"] },
+    { "id": "admin/finops", "panel": "monitoring", "profile": "admin", "label": "Monitoramento & FinOps",
+      "ctx_tabs": ["Global", "Por projeto", "Por agente"] },
+    { "id": "admin/showcase", "panel": "consume", "profile": "admin", "label": "Consumo / Vitrine",
+      "ctx_tabs": [], "curation": true },
+    { "id": "admin/rag", "panel": "admin", "profile": "admin", "label": "Bases RAG",
+      "ctx_tabs": ["Coleção", "Busca", "Ingest"] },
+    { "id": "admin/audit", "panel": "adminAudit", "profile": "admin", "label": "Auditoria & Governança",
+      "ctx_tabs": [], "widgets": ["por agente", "por modelo (entrada/saída/custo)"] },
+    { "id": "admin/users", "panel": "users", "profile": "admin", "label": "Usuários", "ctx_tabs": [] },
+    { "id": "admin/config", "panel": "config", "profile": "admin", "label": "Configuração", "ctx_tabs": [] }
+  ]
+}
