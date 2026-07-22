@@ -21,8 +21,8 @@
 
   <!-- Barra superior -->
   <header class="topbar blur-fade">
-    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu"
-      title="Menu">☰</button>
+    <button type="button" class="nav-toggle" id="navToggle" data-i18n-aria-label="nav.menu"
+      data-i18n-title="nav.menu" aria-label="Menu" title="Menu">☰</button>
     <a class="brand" href="#">
       <span class="logo">⬡</span>
       <span class="brand-text">Desenvolve <b class="gradient-text">A.I.</b></span>
@@ -32,10 +32,22 @@
     <nav class="ctx-tabs" id="ctxTabs" aria-label="Ações da área"></nav>
 
     <div class="topbar-right">
+      <!-- Seletor de idioma — discreto, sempre visível (login e portal).
+           Detecção automática por navigator.language; troca manual persiste em localStorage. -->
+      <label class="lang-select" title="Idioma / Language / Idioma">
+        <span class="visually-hidden" data-i18n="lang.label">Idioma</span>
+        <select id="langSelect" data-i18n-aria-label="lang.label" aria-label="Idioma">
+          <option value="pt-BR">PT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+      </label>
+
       <!-- Medidor de consumo de tokens — discreto -->
-      <div class="token-meter" id="tokenMeter" title="Consumo de tokens desta demonstração">
+      <div class="token-meter" id="tokenMeter" data-i18n-title="tm.title"
+        title="Consumo de tokens desta demonstração">
         <span class="tm-dot" id="tmDot"></span>
-        <span class="tm-value"><span id="tmTokens">0</span> <small>tokens</small></span>
+        <span class="tm-value"><span id="tmTokens">0</span> <small data-i18n="tm.tokens">tokens</small></span>
         <span class="tm-sep">·</span>
         <span class="tm-cost">$<span id="tmCost">0.00</span></span>
       </div>
@@ -46,7 +58,8 @@
           <span class="user-name" id="userName"></span>
           <span class="user-role" id="userRole"></span>
         </span>
-        <button type="button" class="link-btn" id="logoutBtn" title="Encerrar sessão">Sair</button>
+        <button type="button" class="link-btn" id="logoutBtn" data-i18n-title="nav.logout.title"
+          data-i18n="nav.logout" title="Encerrar sessão">Sair</button>
       </div>
     </div>
   </header>
@@ -56,58 +69,59 @@
   <section id="authGate" class="auth-gate">
     <div class="auth-card border-beam blur-fade">
       <div class="auth-head">
-        <h1>Transforme uma <span class="gradient-text">boa ideia</span> em software.</h1>
-          <p>Envie sua ideia através de business case, exemplos com desenho de como imagina a interface com navegação e restrições. Deixe que cuidamos de tudo desde o
+        <h1 data-i18n-html="auth.hero.title.html">Transforme uma <span class="gradient-text">boa ideia</span> em software.</h1>
+          <p data-i18n="auth.hero.desc">Envie sua ideia através de business case, exemplos com desenho de como imagina a interface com navegação e restrições. Deixe que cuidamos de tudo desde o
             discovery, arquitetura, engenharia, testes até deploy, e devolvemos a sua aplicação publicada,
            o código-fonte e a sua documentação.</p>
-          <h2 class="gradient-text">Bem-vindo</h2>
-          <p class="auth-sub">Acesse para submeter e acompanhar seus projetos.</p>
+          <h2 class="gradient-text" data-i18n="auth.welcome">Bem-vindo</h2>
+          <p class="auth-sub" data-i18n="auth.sub">Acesse para submeter e acompanhar seus projetos.</p>
       </div>
 
-      <div class="auth-switch" role="tablist" aria-label="Login ou cadastro">
+      <div class="auth-switch" role="tablist" data-i18n-aria-label="auth.switch.aria" aria-label="Login ou cadastro">
         <button type="button" class="auth-tab active" id="tabLogin" role="tab"
-          aria-selected="true" aria-controls="loginForm">Entrar</button>
+          aria-selected="true" aria-controls="loginForm" data-i18n="auth.tab.login">Entrar</button>
         <button type="button" class="auth-tab" id="tabRegister" role="tab"
-          aria-selected="false" aria-controls="registerForm">Criar conta</button>
+          aria-selected="false" aria-controls="registerForm" data-i18n="auth.tab.register">Criar conta</button>
       </div>
 
       <!-- Login -->
       <form id="loginForm" class="auth-form" novalidate>
         <label class="auth-field">
-          <span>E-mail</span>
+          <span data-i18n="auth.field.email">E-mail</span>
           <input type="email" id="loginEmail" name="email" autocomplete="email"
-            required placeholder="voce@exemplo.com" />
+            required data-i18n-placeholder="auth.ph.email" placeholder="voce@exemplo.com" />
         </label>
         <label class="auth-field">
-          <span>Senha</span>
+          <span data-i18n="auth.field.password">Senha</span>
           <input type="password" id="loginPassword" name="password"
-            autocomplete="current-password" required placeholder="Sua senha" />
+            autocomplete="current-password" required data-i18n-placeholder="auth.ph.loginPassword" placeholder="Sua senha" />
         </label>
         <p class="auth-error" id="loginError" role="alert" hidden></p>
-        <button type="submit" class="btn-primary" id="loginSubmit">Entrar</button>
+        <button type="submit" class="btn-primary" id="loginSubmit" data-i18n="auth.btn.login">Entrar</button>
       </form>
 
       <!-- Registro -->
       <form id="registerForm" class="auth-form" novalidate hidden>
         <label class="auth-field">
-          <span>Nome</span>
+          <span data-i18n="auth.field.name">Nome</span>
           <input type="text" id="regName" name="display_name" autocomplete="name"
-            placeholder="Seu nome" />
+            data-i18n-placeholder="auth.ph.name" placeholder="Seu nome" />
         </label>
         <label class="auth-field">
-          <span>E-mail</span>
+          <span data-i18n="auth.field.email">E-mail</span>
           <input type="email" id="regEmail" name="email" autocomplete="email"
-            required placeholder="voce@exemplo.com" />
+            required data-i18n-placeholder="auth.ph.email" placeholder="voce@exemplo.com" />
         </label>
         <label class="auth-field">
-          <span>Senha</span>
+          <span data-i18n="auth.field.password">Senha</span>
           <input type="password" id="regPassword" name="password"
             autocomplete="new-password" required minlength="8"
+            data-i18n-placeholder="auth.ph.regPassword"
             placeholder="Ao menos 8 caracteres, com letras e números" />
-          <small class="auth-hint">Use ao menos 8 caracteres, combinando letras e números.</small>
+          <small class="auth-hint" data-i18n="auth.hint.password">Use ao menos 8 caracteres, combinando letras e números.</small>
         </label>
         <p class="auth-error" id="registerError" role="alert" hidden></p>
-        <button type="submit" class="btn-primary" id="registerSubmit">Criar conta e entrar</button>
+        <button type="submit" class="btn-primary" id="registerSubmit" data-i18n="auth.btn.register">Criar conta e entrar</button>
       </form>
     </div>
   </section>
@@ -123,20 +137,20 @@
     <!-- ===================== SUBMISSÃO ===================== -->
     <section id="submit" class="panel active">
       <div class="hero blur-fade" style="--d:.08s">
-        <span class="eyebrow">✦ Inteligência · Governança de custos · Entrega Automática</span>
+        <span class="eyebrow" data-i18n="submit.eyebrow">✦ Inteligência · Governança de custos · Entrega Automática</span>
         <!-- <h1>Transforme uma <span class="gradient-text">boa ideia</span> em software.</h1>
         <p>Envie sua ideia através de business case, exemplos com desenho de como imagina a interface com navegação e restrições. Deixe que cuidamos de tudo desde o
           discovery, arquitetura, engenharia, testes até deploy, e devolvemos a sua aplicação publicada,
           o código-fonte e a sua documentação.</p>-->
       </div>
 
-      <ol class="wizard-steps" aria-label="Passos da submissão">
+      <ol class="wizard-steps" data-i18n-aria-label="submit.wizard.aria" aria-label="Passos da submissão">
         <li class="wz-step"><span class="wz-num">1</span>
-          <span class="wz-txt"><b>Conte sua ideia</b><small>business case + restrições</small></span></li>
+          <span class="wz-txt"><b data-i18n="submit.wz1.t">Conte sua ideia</b><small data-i18n="submit.wz1.s">business case + restrições</small></span></li>
         <li class="wz-step"><span class="wz-num">2</span>
-          <span class="wz-txt"><b>Mostre a interface</b><small>exemplos e navegação</small></span></li>
+          <span class="wz-txt"><b data-i18n="submit.wz2.t">Mostre a interface</b><small data-i18n="submit.wz2.s">exemplos e navegação</small></span></li>
         <li class="wz-step"><span class="wz-num">3</span>
-          <span class="wz-txt"><b>Envie e acompanhe</b><small>as 12 estações constroem</small></span></li>
+          <span class="wz-txt"><b data-i18n="submit.wz3.t">Envie e acompanhe</b><small data-i18n="submit.wz3.s">as 12 estações constroem</small></span></li>
       </ol>
 
       <form id="submitForm" class="submit-card border-beam blur-fade" style="--d:.12s">
@@ -145,43 +159,43 @@
             <input type="file" multiple hidden
               accept=".pptx,.ppt,.docx,.doc,.txt,.md,.pdf,.rtf,.odt,.csv" />
             <div class="dz-icon">📄</div>
-            <div class="dz-title">Business Case</div>
-            <div class="dz-hint">PPTX, DOCX, TXT, PDF…</div>
+            <div class="dz-title" data-i18n="submit.dz.bc.title">Business Case</div>
+            <div class="dz-hint" data-i18n="submit.dz.bc.hint">PPTX, DOCX, TXT, PDF…</div>
             <ul class="dz-files"></ul>
           </label>
 
           <label class="dropzone" data-cat="interface_files">
             <input type="file" multiple hidden accept="image/*,.pdf,.pptx,.ppt,.fig,.sketch" />
             <div class="dz-icon">🎨</div>
-            <div class="dz-title">Exemplos de Interface</div>
-            <div class="dz-hint">Imagens, PDF, PPT</div>
+            <div class="dz-title" data-i18n="submit.dz.ui.title">Exemplos de Interface</div>
+            <div class="dz-hint" data-i18n="submit.dz.ui.hint">Imagens, PDF, PPT</div>
             <ul class="dz-files"></ul>
           </label>
 
           <label class="dropzone" data-cat="constraint_files">
             <input type="file" multiple hidden accept="*/*" />
             <div class="dz-icon">📐</div>
-            <div class="dz-title">Informações adicionais, Restrições & Especificações</div>
-            <div class="dz-hint">Qualquer arquivo: docs, specs, código-fonte, ZIP…</div>
+            <div class="dz-title" data-i18n="submit.dz.cons.title">Informações adicionais, Restrições & Especificações</div>
+            <div class="dz-hint" data-i18n="submit.dz.cons.hint">Qualquer arquivo: docs, specs, código-fonte, ZIP…</div>
             <ul class="dz-files"></ul>
           </label>
         </div>
 
         <div class="fields">
           <label class="field">
-            <span>Business case em texto <em>(opcional, complementa os arquivos)</em></span>
-            <textarea name="business_case_text" rows="4"
+            <span data-i18n-html="submit.field.bc.html">Business case em texto <em>(opcional, complementa os arquivos)</em></span>
+            <textarea name="business_case_text" rows="4" data-i18n-placeholder="submit.ph.bc"
               placeholder="Descreva o problema, o público, o valor esperado e o resultado."></textarea>
           </label>
           <div class="field-row">
             <label class="field">
-              <span>Navegação / UX <em>(opcional — se deixar em branco, o Design desenha o fluxo a partir do seu business case)</em></span>
-              <textarea name="navigation_spec" rows="3"
+              <span data-i18n-html="submit.field.nav.html">Navegação / UX <em>(opcional — se deixar em branco, o Design desenha o fluxo a partir do seu business case)</em></span>
+              <textarea name="navigation_spec" rows="3" data-i18n-placeholder="submit.ph.nav"
                 placeholder="- Login&#10;- Nova solicitação&#10;- Acompanhamento&#10;(ou deixe vazio e nós desenhamos)"></textarea>
             </label>
             <label class="field">
-              <span>Referências — links, vídeos, áudios <em>(um por linha)</em></span>
-              <textarea name="references" rows="3"
+              <span data-i18n-html="submit.field.refs.html">Referências — links, vídeos, áudios <em>(um por linha)</em></span>
+              <textarea name="references" rows="3" data-i18n-placeholder="submit.ph.refs"
                 placeholder="https://figma.com/...&#10;https://youtu.be/...&#10;https://docs..."></textarea>
             </label>
           </div>
@@ -190,7 +204,7 @@
         <label class="option-check">
           <input type="checkbox" name="auto_cutoff" checked />
           <span class="oc-box" aria-hidden="true"></span>
-          <span class="oc-text">
+          <span class="oc-text" data-i18n-html="submit.autocut.html">
             <b>Nota de corte automática (80%)</b>. A Nossa solução avalia a relevância do
             <b>Business Case</b> e a <b>Jornada do usuário</b>. Se marcado, nossa inteligência
             segue e complementam as experiências quando ambos atingem 80%. Se desmarcado,
@@ -200,10 +214,10 @@
 
         <div class="submit-row">
 
-          <p class="privacy">🔒 Texto TBD de termos e condições</p>
+          <p class="privacy" data-i18n="submit.privacy">🔒 Texto TBD de termos e condições</p>
 
           <button type="submit" class="btn-primary shine">
-            <span>Submeter à sua ideia</span> <span class="arrow">→</span>
+            <span data-i18n="submit.btn">Submeter à sua ideia</span> <span class="arrow">→</span>
           </button>
         </div>
         <div id="submitResult" class="result"></div>
@@ -212,8 +226,8 @@
 
     <!-- ===================== ACOMPANHAMENTO ===================== -->
     <section id="track" class="panel">
-      <h2 class="section-title">Acompanhamento</h2>
-      <p class="section-sub">Avaliação do Caso de uso fornecido e experiência, estágio do pipeline e consumo em tempo real.</p>
+      <h2 class="section-title" data-i18n="track.title">Acompanhamento</h2>
+      <p class="section-sub" data-i18n="track.sub">Avaliação do Caso de uso fornecido e experiência, estágio do pipeline e consumo em tempo real.</p>
       <div class="track-layout">
         <div id="projectList" class="list"></div>
         <div id="projectDetail" class="detail"></div>
@@ -222,8 +236,8 @@
 
     <!-- ===================== CONSUMO ===================== -->
     <section id="consume" class="panel">
-      <h2 class="section-title">Consumo</h2>
-      <p class="section-sub">Vitrine das aplicações publicadas: abra a app (runtime sob demanda),
+      <h2 class="section-title" data-i18n="consume.title">Consumo</h2>
+      <p class="section-sub" data-i18n="consume.sub">Vitrine das aplicações publicadas: abra a app (runtime sob demanda),
         baixe o ZIP do código e leia a documentação.</p>
 
       <!-- Zona A: Vitrine (aplicações publicadas) -->
@@ -236,73 +250,73 @@
 
     <!-- ===================== MONITORAMENTO ===================== -->
     <section id="monitoring" class="panel">
-      <h2 class="section-title">Monitoramento</h2>
-      <p class="section-sub">Observabilidade dos agentes: consumo (FinOps), dashboard de métricas
+      <h2 class="section-title" data-i18n="mon.title">Monitoramento</h2>
+      <p class="section-sub" data-i18n="mon.sub">Observabilidade dos agentes: consumo (FinOps), dashboard de métricas
         e catálogo completo — escopo global ou por solução.</p>
 
       <div class="mon-controls">
-        <label class="mon-field">Escopo
+        <label class="mon-field" data-i18n="mon.scope">Escopo
           <select id="monScope">
-            <option value="global">Global</option>
-            <option value="project">Por solução</option>
+            <option value="global" data-i18n="mon.scope.global">Global</option>
+            <option value="project" data-i18n="mon.scope.project">Por solução</option>
           </select>
         </label>
-        <label class="mon-field" id="monProjectWrap" hidden>Solução
+        <label class="mon-field" id="monProjectWrap" data-i18n="mon.project" hidden>Solução
           <select id="monProject"></select>
         </label>
-        <label class="mon-field">Intervalo
+        <label class="mon-field" data-i18n="mon.period">Intervalo
           <select id="monPeriod">
-            <option value="all">Tudo</option>
-            <option value="today">Hoje</option>
-            <option value="7d">7 dias</option>
-            <option value="30d">30 dias</option>
+            <option value="all" data-i18n="mon.period.all">Tudo</option>
+            <option value="today" data-i18n="mon.period.today">Hoje</option>
+            <option value="7d" data-i18n="mon.period.7d">7 dias</option>
+            <option value="30d" data-i18n="mon.period.30d">30 dias</option>
           </select>
         </label>
         <label class="mon-toggle">
           <input type="checkbox" id="monLiveOnly" />
-          <span>Somente métricas <b>live</b></span>
+          <span data-i18n-html="mon.liveOnly.html">Somente métricas <b>live</b></span>
         </label>
       </div>
 
-      <h3 class="mon-h">Consumo (FinOps)</h3>
+      <h3 class="mon-h" data-i18n="mon.h.finops">Consumo (FinOps)</h3>
       <div id="monConsumption" class="cards"></div>
 
-      <h3 class="mon-h">Consumo por agente</h3>
+      <h3 class="mon-h" data-i18n="mon.h.byAgent">Consumo por agente</h3>
       <div id="monAgents" class="mon-table-wrap"></div>
 
-      <h3 class="mon-h">Dashboard mínimo <small class="mon-legend">
+      <h3 class="mon-h"><span data-i18n="mon.h.dashboard">Dashboard mínimo</span> <small class="mon-legend">
         <span class="mbadge live">live</span>
         <span class="mbadge instrumented">instrumented</span>
         <span class="mbadge planned">planned</span></small></h3>
       <div id="monDashboard" class="metric-grid"></div>
 
-      <h3 class="mon-h">Catálogo de métricas</h3>
+      <h3 class="mon-h" data-i18n="mon.h.catalog">Catálogo de métricas</h3>
       <div id="monCatalog" class="mon-catalog"></div>
     </section>
 
     <!-- ===================== ADMINISTRAÇÃO ===================== -->
     <section id="admin" class="panel">
-      <h2 class="section-title">Administração</h2>
-      <p class="section-sub">Manutenção do conteúdo das bases de conhecimento (RAG) dos agentes —
+      <h2 class="section-title" data-i18n="admin.title">Administração</h2>
+      <p class="section-sub" data-i18n="admin.sub">Manutenção do conteúdo das bases de conhecimento (RAG) dos agentes —
         criar, editar, excluir e ingerir documentos.</p>
 
       <div class="admin-layout">
         <aside class="admin-side">
-          <label class="mon-field">Coleção
+          <label class="mon-field" data-i18n="admin.collection">Coleção
             <select id="admCollection"></select>
           </label>
           <div id="admCount" class="kv mono"></div>
           <input id="admSearch" class="admin-search" type="search"
-            placeholder="Buscar no texto…" />
+            data-i18n-placeholder="admin.search.ph" placeholder="Buscar no texto…" />
           <div class="admin-side-actions">
-            <button type="button" id="admRefresh" class="link-btn">↻ Atualizar</button>
-            <button type="button" id="admNew" class="link-btn primary">＋ Novo</button>
+            <button type="button" id="admRefresh" class="link-btn" data-i18n="admin.refresh">↻ Atualizar</button>
+            <button type="button" id="admNew" class="link-btn primary" data-i18n="admin.new">＋ Novo</button>
           </div>
-          <p class="admin-hint">Ingerir arquivo (.md, .txt, .pdf, .docx…):</p>
+          <p class="admin-hint" data-i18n="admin.ingestHint">Ingerir arquivo (.md, .txt, .pdf, .docx…):</p>
           <label class="admin-upload">
             <input type="file" id="admFile" multiple hidden
               accept=".md,.txt,.pdf,.docx,.pptx,.rst,.csv,.json,.yaml,.yml" />
-            <span>📎 Selecionar arquivo(s)</span>
+            <span data-i18n="admin.selectFiles">📎 Selecionar arquivo(s)</span>
           </label>
           <div id="admUploadName" class="admin-hint"></div>
         </aside>
@@ -319,20 +333,20 @@
 
     <!-- ===================== USUÁRIOS (gestão, admin) ===================== -->
     <section id="users" class="panel">
-      <h2 class="section-title">Usuários</h2>
-      <p class="section-sub">Gestão de contas do portal — criar, promover a admin, desativar
+      <h2 class="section-title" data-i18n="users.title">Usuários</h2>
+      <p class="section-sub" data-i18n="users.sub">Gestão de contas do portal — criar, promover a admin, desativar
         e remover. Somente administradores.</p>
 
       <form id="userCreateForm" class="user-create">
-        <input type="text" id="ucName" placeholder="Nome" autocomplete="off" />
-        <input type="email" id="ucEmail" placeholder="E-mail" autocomplete="off" required />
-        <input type="password" id="ucPassword" placeholder="Senha (8+, letras e números)"
+        <input type="text" id="ucName" data-i18n-placeholder="users.ph.name" placeholder="Nome" autocomplete="off" />
+        <input type="email" id="ucEmail" data-i18n-placeholder="users.ph.email" placeholder="E-mail" autocomplete="off" required />
+        <input type="password" id="ucPassword" data-i18n-placeholder="users.ph.password" placeholder="Senha (8+, letras e números)"
           autocomplete="new-password" required />
-        <select id="ucRole" aria-label="Papel">
-          <option value="user">Usuário</option>
-          <option value="admin">Administrador</option>
+        <select id="ucRole" data-i18n-aria-label="users.role.aria" aria-label="Papel">
+          <option value="user" data-i18n="users.role.user">Usuário</option>
+          <option value="admin" data-i18n="users.role.admin">Administrador</option>
         </select>
-        <button type="submit" class="btn-primary" id="ucSubmit">Criar</button>
+        <button type="submit" class="btn-primary" id="ucSubmit" data-i18n="users.create">Criar</button>
       </form>
       <p class="auth-error" id="userError" role="alert" hidden></p>
 
@@ -341,45 +355,45 @@
 
     <!-- ===================== AJUDA / COMO FUNCIONA (usuário) ===================== -->
     <section id="help" class="panel">
-      <h2 class="section-title">Como funciona</h2>
-      <p class="section-sub">Da ideia ao software publicado, em três passos.</p>
+      <h2 class="section-title" data-i18n="help.title">Como funciona</h2>
+      <p class="section-sub" data-i18n="help.sub">Da ideia ao software publicado, em três passos.</p>
       <div class="help-steps">
-        <div class="help-step"><b>1. Submeta</b><p>Envie seu business case (texto/arquivos),
+        <div class="help-step" data-i18n-html="help.s1.html"><b>1. Submeta</b><p>Envie seu business case (texto/arquivos),
           exemplos de interface e restrições em <b>Nova submissão</b>.</p></div>
-        <div class="help-step"><b>2. Acompanhe</b><p>O Intake avalia relevância e jornada; se
+        <div class="help-step" data-i18n-html="help.s2.html"><b>2. Acompanhe</b><p>O Intake avalia relevância e jornada; se
           aprovado, os 12 agentes constroem a solução. Veja o progresso, os scorecards e decida
           quando precisar (<b>Pendências</b>).</p></div>
-        <div class="help-step"><b>3. Consuma</b><p>Ao concluir, abra a aplicação publicada, baixe
+        <div class="help-step" data-i18n-html="help.s3.html"><b>3. Consuma</b><p>Ao concluir, abra a aplicação publicada, baixe
           o código-fonte (ZIP) e leia a documentação em <b>Entregas</b>.</p></div>
       </div>
 
-      <h3 class="mon-h">As 12 estações da construção</h3>
+      <h3 class="mon-h" data-i18n="help.stations">As 12 estações da construção</h3>
       <div id="helpAgents" class="agent-map"></div>
 
-      <h3 class="mon-h">Perguntas frequentes</h3>
+      <h3 class="mon-h" data-i18n="help.faq.title">Perguntas frequentes</h3>
       <div class="faq">
-        <details class="faq-item"><summary>Preciso escrever código?</summary>
-          <p>Não. Você descreve o problema, o público e o valor esperado; as 12 estações fazem
+        <details class="faq-item"><summary data-i18n="help.faq.q1">Preciso escrever código?</summary>
+          <p data-i18n="help.faq.a1">Não. Você descreve o problema, o público e o valor esperado; as 12 estações fazem
             discovery, arquitetura, engenharia, testes e deploy por você.</p></details>
-        <details class="faq-item"><summary>O que acontece se o Intake reprovar?</summary>
-          <p>Se o business case ou a jornada ficarem abaixo do corte de 80%, o projeto pausa em
+        <details class="faq-item"><summary data-i18n="help.faq.q2">O que acontece se o Intake reprovar?</summary>
+          <p data-i18n-html="help.faq.a2.html">Se o business case ou a jornada ficarem abaixo do corte de 80%, o projeto pausa em
             <b>Pendências</b> com recomendações do que complementar. Você ajusta e reenvia.</p></details>
-        <details class="faq-item"><summary>Quando eu decido algo?</summary>
-          <p>Se você desmarcar a nota de corte automática, o Intake apresenta a análise e você
+        <details class="faq-item"><summary data-i18n="help.faq.q3">Quando eu decido algo?</summary>
+          <p data-i18n-html="help.faq.a3.html">Se você desmarcar a nota de corte automática, o Intake apresenta a análise e você
             decide se o desenvolvimento continua. Decisões aparecem em <b>Pendências</b>.</p></details>
-        <details class="faq-item"><summary>O que recebo no fim?</summary>
-          <p>A aplicação publicada (link), o código-fonte em ZIP e a documentação — tudo em
+        <details class="faq-item"><summary data-i18n="help.faq.q4">O que recebo no fim?</summary>
+          <p data-i18n-html="help.faq.a4.html">A aplicação publicada (link), o código-fonte em ZIP e a documentação — tudo em
             <b>Entregas</b>.</p></details>
       </div>
     </section>
 
     <!-- ===================== CONFIGURAÇÃO (admin) ===================== -->
     <section id="config" class="panel">
-      <h2 class="section-title">Configuração</h2>
-      <p class="section-sub">Orçamento (FinOps), limites de concorrência e política de
+      <h2 class="section-title" data-i18n="config.title">Configuração</h2>
+      <p class="section-sub" data-i18n="config.sub">Orçamento (FinOps), limites de concorrência e política de
         roteamento/execução da fábrica — aplicado em tempo real e persistido.</p>
       <form id="configForm" class="config-form">
-        <p class="section-sub">Carregando…</p>
+        <p class="section-sub" data-i18n="config.loading">Carregando…</p>
       </form>
     </section>
 
@@ -394,63 +408,63 @@
 
     <!-- ===================== PIPELINE (usuário — fila de projetos) ===================== -->
     <section id="pipeline" class="panel">
-      <h2 class="section-title">Pipeline de projetos</h2>
-      <p class="section-sub">Acompanhe e gerencie vários projetos em cadeia — submeta novos casos
+      <h2 class="section-title" data-i18n="pipeline.title">Pipeline de projetos</h2>
+      <p class="section-sub" data-i18n="pipeline.sub">Acompanhe e gerencie vários projetos em cadeia — submeta novos casos
         e veja o estágio de cada um.</p>
       <div class="pipeline-actions">
-        <button type="button" class="btn-primary" data-nav="app/submit">✚ Nova submissão</button>
+        <button type="button" class="btn-primary" data-nav="app/submit" data-i18n="pipeline.new">✚ Nova submissão</button>
       </div>
       <div id="pipelineList" class="pipeline-list"></div>
     </section>
 
     <!-- ===================== PAINEL OPERACIONAL (admin) ===================== -->
     <section id="ops" class="panel">
-      <h2 class="section-title">Painel operacional</h2>
-      <p class="section-sub">Casos de uso por usuário, resultados e consumo — a operação da fábrica
+      <h2 class="section-title" data-i18n="ops.title">Painel operacional</h2>
+      <p class="section-sub" data-i18n="ops.sub">Casos de uso por usuário, resultados e consumo — a operação da fábrica
         em uma tela.</p>
       <div id="opsAlerts" class="alert-strip"></div>
       <div id="opsCounts" class="stat-row"></div>
       <div class="ops-charts">
         <div class="chart-card">
-          <h3 class="mon-h">Resultado dos projetos</h3>
+          <h3 class="mon-h" data-i18n="ops.h.result">Resultado dos projetos</h3>
           <div class="chart-wrap"><canvas id="opsDoughnut"></canvas></div>
         </div>
         <div class="chart-card">
-          <h3 class="mon-h">Tokens por usuário <small class="mon-legend">(série por projeto)</small></h3>
+          <h3 class="mon-h" data-i18n-html="ops.h.tokensByUser.html">Tokens por usuário <small class="mon-legend">(série por projeto)</small></h3>
           <div class="chart-wrap"><canvas id="opsLine"></canvas></div>
         </div>
       </div>
-      <h3 class="mon-h">Produtividade por agente/modelo</h3>
+      <h3 class="mon-h" data-i18n="ops.h.productivity">Produtividade por agente/modelo</h3>
       <div id="opsProductivity" class="mon-table-wrap"></div>
-      <h3 class="mon-h">Casos de uso por usuário</h3>
+      <h3 class="mon-h" data-i18n="ops.h.byUser">Casos de uso por usuário</h3>
       <div id="opsByUser" class="ops-users"></div>
     </section>
 
     <!-- ===================== PROJETOS (admin — por usuário + custo) ===================== -->
     <section id="adminProjects" class="panel">
-      <h2 class="section-title">Projetos · todos</h2>
-      <p class="section-sub">Projetos consolidados por usuário, com o custo de cada execução.</p>
+      <h2 class="section-title" data-i18n="adminProjects.title">Projetos · todos</h2>
+      <p class="section-sub" data-i18n="adminProjects.sub">Projetos consolidados por usuário, com o custo de cada execução.</p>
       <div id="adminProjectsByUser" class="ops-users"></div>
     </section>
 
     <!-- ===================== AUDITORIA & GOVERNANÇA (admin) ===================== -->
     <section id="adminAudit" class="panel">
-      <h2 class="section-title">Auditoria & Governança</h2>
-      <p class="section-sub">Consumo e governança por <b>agente</b> e por <b>modelo</b> —
+      <h2 class="section-title" data-i18n="audit.title">Auditoria & Governança</h2>
+      <p class="section-sub" data-i18n-html="audit.sub.html">Consumo e governança por <b>agente</b> e por <b>modelo</b> —
         entradas, saídas e custo.</p>
-      <h3 class="mon-h">Por agente</h3>
+      <h3 class="mon-h" data-i18n="audit.h.byAgent">Por agente</h3>
       <div id="auditByAgent" class="mon-table-wrap"></div>
-      <h3 class="mon-h">Por modelo</h3>
+      <h3 class="mon-h" data-i18n="audit.h.byModel">Por modelo</h3>
       <div id="auditByModel" class="mon-table-wrap"></div>
     </section>
 
     <!-- ===================== QUALIDADE (admin) ===================== -->
     <section id="quality" class="panel">
-      <h2 class="section-title">Qualidade</h2>
-      <p class="section-sub">Scorecards de qualidade dos projetos: relevância do business case e
+      <h2 class="section-title" data-i18n="quality.title">Qualidade</h2>
+      <p class="section-sub" data-i18n="quality.sub">Scorecards de qualidade dos projetos: relevância do business case e
         clareza da jornada (do Intake).</p>
       <label class="quality-filter">
-        <input type="checkbox" id="qualBelow" /> Mostrar só <b>abaixo de 80%</b>
+        <input type="checkbox" id="qualBelow" /> <span data-i18n-html="quality.filter.html">Mostrar só <b>abaixo de 80%</b></span>
       </label>
       <div id="qualityList" class="quality-list"></div>
     </section>
@@ -462,16 +476,23 @@
     aria-labelledby="goliveTitle">
     <canvas id="confettiCanvas" class="confetti" aria-hidden="true"></canvas>
     <div class="modal-card border-beam">
-      <button type="button" class="modal-close" id="goliveClose" aria-label="Fechar">✕</button>
+      <button type="button" class="modal-close" id="goliveClose" data-i18n-aria-label="golive.close" aria-label="Fechar">✕</button>
       <div class="golive-emoji" aria-hidden="true">🎉</div>
-      <h2 id="goliveTitle" class="gradient-text">Sua aplicação está no ar!</h2>
+      <h2 id="goliveTitle" class="gradient-text" data-i18n="golive.title">Sua aplicação está no ar!</h2>
       <p class="golive-sub" id="goliveSub"></p>
       <div class="golive-actions" id="goliveActions"></div>
     </div>
   </div>
 
-  <footer class="footer">Desenvolve A.I. · Verumnex LTDA · modo <span id="modeTag">…</span></footer>
+  <footer class="footer">Desenvolve A.I. · Verumnex LTDA · <span data-i18n="footer.mode">modo</span> <span id="modeTag">…</span></footer>
 
+  <!-- i18n (carga SÍNCRONA, antes do app.js): dicionários → runtime → app.
+       Assim `t()` já existe na avaliação dos consts de topo do app.js e o HTML
+       estático nasce traduzido (sem flash de PT para leitores EN/ES). -->
+  <script src="/i18n/pt-BR.js"></script>
+  <script src="/i18n/en.js"></script>
+  <script src="/i18n/es.js"></script>
+  <script src="/i18n/index.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>
