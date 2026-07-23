@@ -32,14 +32,45 @@ Em ambos os modos o 03 materializa `artifacts/navigation-graph.json` (entry, scr
 transitions, happy_path) — **fonte da navegação** para 05/07/08. Sem grafo válido, o 03
 bloqueia (`needs_input`) e a engenharia não segue.
 
+### Dual-gate de fidelidade (Journey Fidelity — ADR-005)
+
+Além do modo de navegação, o Intake aplica um **dual-gate** para não transformar um texto que
+não é produto numa aplicação falsa:
+
+1. **Natureza da demanda** (`intake/classifier.py`): classifica a submissão em
+   `product_bc | academic_case | news_pr | ambiguous` e grava `artifacts/intake-classification.json`.
+   - `academic_case` / `news_pr` → **`needs_more_info`** (não segue 02+): não é business case de produto.
+   - `ambiguous` **e** BC abaixo do corte → `needs_more_info` com checklist (não reescrever como produto).
+2. **Soft-gate de jornada** (modo `designed`): a jornada precisa ser **derivável** — persona/ator
+   + ≥3 passos de fluxo, **ou** `navigation_spec` fornecida, **ou** entidades de domínio
+   (`data_spec`) das quais o 03 desenha o fluxo. Sem nenhuma evidência → `needs_more_info` com
+   lacuna acionável. Um BC forte com domínio declarado (NAV-OPT-001) continua passando.
+
+`user_provided` continua avaliado como antes (2º scorecard). Contratos, schemas alvo e o mapa de
+fases (0→7) estão em [`docs/adr/ADR-005-journey-fidelity-gates.md`](adr/ADR-005-journey-fidelity-gates.md)
+(Status: Proposed; fases 2–7 em andamento).
+
 ## Gates
 
 - **01 Intake**: se `decision == needs_more_info`, **bloqueia** o pipeline (→ END) e
-  devolve as lacunas ao solicitante. No modo `designed`, a navegação não conta como lacuna.
+  devolve as lacunas ao solicitante. Bloqueia por **natureza** (não-produto/ambíguo), por
+  **jornada não derivável** (modo `designed`) ou por nota abaixo do corte. No modo `designed`,
+  a navegação vazia não conta como lacuna — mas a ausência de qualquer evidência de jornada, sim.
 - **03 UX/UI**: bloqueia (`needs_input`) se o grafo de navegação for inválido (sem entry,
-  < 2 telas, sem transições ou happy_path vazio).
+  < 2 telas, sem transições ou happy_path vazio) **ou** se a jornada não passar os gates
+  **G-UX 1..6** (personas, paths happy/alternate|exception/recovery, telas completas).
 - **12 Reviewer**: só aprova o **Go-Live** se QA passou e o deploy foi publicado; caso
-  contrário, marca pendências.
+  contrário, marca pendências. Distingue entrega **estrutural** de entrega **fiel ao domínio**
+  (ADR-005 C5) e expõe `delivery_state`:
+  - `delivered_faithful` — estrutural **e** fiel (jornada/código realmente fiéis ao domínio);
+  - `delivered_demo` — estrutural, porém **não-fiel** (scaffold offline determinístico); nunca
+    anuncia "Go-Live aprovado" como sucesso de produto (badge âmbar no portal);
+  - `failed` — gates estruturais reprovados.
+
+  **Offline** (`FACTORY_OFFLINE=true`, sem provedor): FE/BE são scaffolds determinísticos →
+  `non_faithful_demo` → `delivered_demo`. **Online** (estágio B agêntico do 03, Fase 6): a
+  jornada é proposta pelo modelo e, se passar os mesmos gates determinísticos, habilita
+  `delivered_faithful`. O `delivery_state` é estável na API (`GET /api/projects/{id}`).
 
 ## Memória por agente
 

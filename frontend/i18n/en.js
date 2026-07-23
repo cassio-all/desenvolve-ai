@@ -92,6 +92,18 @@
     "status.awaiting_decision": "awaiting your decision",
     "status.delivered": "delivered",
     "status.failed": "failed/rejected",
+    // ---- Honest delivery state (ADR-005 C5) ----
+    "delivery.demo": "demo (not faithful)",
+    "delivery.demo.hint": "Structural demo — journey/code not faithful to the domain",
+    "golive.title.demo": "Structural demo ready",
+    "golive.sub.demo": "went through the 12 stations as a structural demo. The journey and code are a scaffold — not faithful to the domain. Open it to explore the structure.",
+    // ---- Human domain confirmation (ADR-005 C6) ----
+    "confirm.title": "Confirm the domain",
+    "confirm.hint": "Confidence is low. Confirm the entities and flow so Design can build a faithful journey.",
+    "confirm.entities": "Entities (comma-separated):",
+    "confirm.happy": "Suggested main flow",
+    "confirm.submit": "Confirm domain and continue",
+    "confirm.needEntities": "Enter at least one entity.",
 
     // ---- Result categories ----
     "cat.success": "Success",

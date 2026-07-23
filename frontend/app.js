@@ -483,7 +483,7 @@ function renderProjectList(projects) {
     div.innerHTML =
       `<h3>${p.name}</h3>
        <div class="meta">${p.id} · ${tokens.toLocaleString("pt-BR")} tokens · $${(p.cost_usd || 0).toFixed(4)}</div>
-       <div style="margin-top:8px"><span class="badge ${p.status}">${statusLabel(p.status)}</span></div>`;
+       <div style="margin-top:8px">${statusBadge(p)}</div>`;
     div.onclick = () => { selectedId = p.id; showDetail(p.id); renderProjectList(projects); };
     el.appendChild(div);
   });
@@ -531,6 +531,59 @@ function statusLabel(s) {
   const val = t(key);
   return val === key ? s : val;   // status desconhecido → mostra o próprio código
 }
+
+// Estado de entrega honesto (ADR-005 C5): campo estável exposto pela API.
+function deliveryState(p) {
+  return p.delivery_state || (p.review && p.review.delivery_state) || null;
+}
+
+// Badge do projeto: 'delivered' fiel ao domínio é verde; demonstração estrutural não-fiel
+// (scaffold offline) é âmbar e diz "demo", nunca "Go-Live aprovado" como sucesso de produto.
+function statusBadge(p) {
+  if (p.status === "delivered" && deliveryState(p) === "delivered_demo") {
+    return `<span class="badge demo" title="${_esc(t("delivery.demo.hint"))}">`
+      + `${_esc(t("delivery.demo"))}</span>`;
+  }
+  return `<span class="badge ${p.status}">${statusLabel(p.status)}</span>`;
+}
+
+// Painel de confirmação humana de domínio (ADR-005 C6): aparece quando a confiança é baixa
+// (entidades sem evidência forte ou navegação híbrida). O usuário confirma entidades e o
+// happy path sugeridos; a confirmação promove as entidades a canônicas e retoma o pipeline.
+function domainConfirmPanel(p) {
+  const dc = p.domain_confirmation;
+  if (!dc || dc.already_confirmed) return "";
+  const ents = (dc.suggested_entities || []).map((e) => e.name).join(", ");
+  const happy = (dc.suggested_happy_path || []).join(" → ") || "—";
+  const reasons = (dc.reasons || []).map((r) => `<li>${_esc(r)}</li>`).join("");
+  return `<div class="confirm-panel">
+    <h4>🧩 ${_esc(t("confirm.title"))}</h4>
+    <p class="kv">${_esc(t("confirm.hint"))}</p>
+    ${reasons ? `<ul class="confirm-reasons">${reasons}</ul>` : ""}
+    <label class="confirm-field">${_esc(t("confirm.entities"))}
+      <input id="confirmEntities-${p.id}" class="confirm-input" value="${_esc(ents)}"
+        placeholder="pedido, cliente, item"></label>
+    <div class="kv">${_esc(t("confirm.happy"))}: <b>${_esc(happy)}</b></div>
+    <button type="button" class="btn-primary" onclick="confirmDomain('${p.id}')">
+      ${_esc(t("confirm.submit"))}</button>
+  </div>`;
+}
+
+async function confirmDomain(id) {
+  const input = document.getElementById(`confirmEntities-${id}`);
+  const entities = (input?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!entities.length) { alert(t("confirm.needEntities")); return; }
+  const cur = await api(`/api/projects/${id}`).catch(() => null);
+  const happy = (cur && cur.domain_confirmation && cur.domain_confirmation.suggested_happy_path) || [];
+  try {
+    await api(`/api/projects/${id}/confirm-domain`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entities, happy_path: happy }),
+    });
+    showDetail(id);
+  } catch (err) { alert((err && err.message) || "erro"); }
+}
+window.confirmDomain = confirmDomain;
 
 // Chip de curadoria (só delivered): indica se o projeto está na vitrine e atalha para a
 // aba Consumo. catalog_visible ausente é tratado como visível (default do backend).
@@ -611,7 +664,7 @@ async function showDetail(id) {
   }
 
   el.innerHTML = `
-    <h3>${p.name} <span class="badge ${p.status}">${statusLabel(p.status)}</span> ${verdict}</h3>
+    <h3>${p.name} ${statusBadge(p)} ${verdict}</h3>
     <div class="kv">${p.id}</div>
     ${intake ? `<div class="kv">Nome sugerido: <b>${intake.suggested_name || "—"}</b> ·
        Business Case <b>${intake.value_score ?? "—"}%</b> · Jornada <b>${intake.clarity_score ?? "—"}%</b>
@@ -622,6 +675,7 @@ async function showDetail(id) {
     ${p.status === "delivered"
       ? `<h4 class="detail-h">🎁 Sua entrega</h4>${deliverables(p)}` : ""}
     ${p.block_reason ? `<div class="extract" style="border-color:rgba(251,191,36,.4)">⚠ ${p.block_reason}</div>` : ""}
+    ${domainConfirmPanel(p)}
     ${p.status === "awaiting_decision" ? decisionBar(p.id) : ""}
     ${bcEval ? scorecardHtml("Relevância do Business Case", bcEval) : ""}
     ${uxEval?.deferred
@@ -651,8 +705,16 @@ async function showDetail(id) {
 function openGoLiveModal(p) {
   const modal = $("#goliveModal");
   if (!modal) return;
-  $("#goliveSub").innerHTML = `<b>${_esc(p.name || p.id)}</b> passou por todas as 12 estações e `
-    + "está pronta para uso. Abra a aplicação, baixe o código ou leia a documentação.";
+  // ADR-005 C5: demo estrutural não é "Go-Live fiel" — copy e celebração honestas.
+  const demo = deliveryState(p) === "delivered_demo";
+  const titleEl = $("#goliveTitle");
+  const emojiEl = modal.querySelector(".golive-emoji");
+  if (titleEl) titleEl.textContent = demo ? t("golive.title.demo") : t("golive.title");
+  if (emojiEl) emojiEl.textContent = demo ? "🧩" : "🎉";
+  $("#goliveSub").innerHTML = demo
+    ? `<b>${_esc(p.name || p.id)}</b> ${_esc(t("golive.sub.demo"))}`
+    : `<b>${_esc(p.name || p.id)}</b> passou por todas as 12 estações e `
+      + "está pronta para uso. Abra a aplicação, baixe o código ou leia a documentação.";
   const act = (label, href, cls) => href
     ? `<a class="btn-primary ${cls || ""}" href="${_esc(href)}" target="_blank" rel="noopener">${label}</a>` : "";
   $("#goliveActions").innerHTML =
@@ -661,7 +723,7 @@ function openGoLiveModal(p) {
     + `<button type="button" class="link-btn" data-golive-close>Continuar aqui</button>`;
   modal.hidden = false;
   $("#goliveClose")?.focus();
-  if (!prefersReducedMotion()) _confetti();
+  if (!demo && !prefersReducedMotion()) _confetti();
 }
 function closeGoLiveModal() {
   const modal = $("#goliveModal");
@@ -1854,7 +1916,7 @@ async function loadHome() {
         data-open-track="${_esc(p.id)}" tabindex="0" role="button"
         aria-label="${_esc(p.name || p.id)}">
         <div class="hr-top"><span class="hr-name">${_esc(p.name || p.id)}</span>
-          <span class="badge ${p.status}">${statusLabel(p.status)}</span></div>
+          ${statusBadge(p)}</div>
         ${miniProgress(p)}
         <div class="hr-meta">${projTokens(p).toLocaleString("pt-BR")} tokens
           · $${(p.cost_usd || 0).toFixed(4)}</div>
@@ -1881,7 +1943,7 @@ async function loadPipeline() {
   $("#pipelineList").innerHTML = projects.length
     ? projects.map((p) => `<div class="pipeline-item">
         <div class="pi-head"><b>${_esc(p.name || p.id)}</b>
-          <span class="badge ${p.status}">${statusLabel(p.status)}</span></div>
+          ${statusBadge(p)}</div>
         ${pipelineStepper(p)}
         <div class="pi-meta">${projTokens(p).toLocaleString("pt-BR")} tokens
           · $${(p.cost_usd || 0).toFixed(4)}</div>
@@ -1976,7 +2038,7 @@ function renderByUser(projects, withCost) {
     const cost = list.reduce((a, p) => a + (p.cost_usd || 0), 0);
     const rows = list.map((p) => `<tr>
       <td>${_esc(p.name || p.id)}</td>
-      <td><span class="badge ${p.status}">${statusLabel(p.status)}</span></td>
+      <td>${statusBadge(p)}</td>
       <td class="num">${projTokens(p).toLocaleString("pt-BR")}</td>
       ${withCost ? `<td class="num">$${(p.cost_usd || 0).toFixed(4)}</td>` : ""}
     </tr>`).join("");
@@ -2030,7 +2092,7 @@ function renderByCost(projects) {
   const sorted = [...projects].sort((a, b) => (b.cost_usd || 0) - (a.cost_usd || 0));
   if (!sorted.length) return `<p class="empty-hint">${_esc(t("empty.noProjects"))}</p>`;
   const rows = sorted.map((p) => `<tr><td>${_esc(p.name || p.id)}</td><td>${_esc(userOf(p))}</td>
-    <td><span class="badge ${p.status}">${statusLabel(p.status)}</span></td>
+    <td>${statusBadge(p)}</td>
     <td class="num">${projTokens(p).toLocaleString("pt-BR")}</td>
     <td class="num">$${(p.cost_usd || 0).toFixed(4)}</td></tr>`).join("");
   return `<div class="user-group"><table class="mon-table"><thead><tr><th>${_esc(t("col.project"))}</th>
@@ -2100,7 +2162,7 @@ function renderQualityTable() {
     const it = p.intake || {};
     return `<tr>
       <td>${_esc(p.name || p.id)}</td>
-      <td><span class="badge ${p.status}">${statusLabel(p.status)}</span></td>
+      <td>${statusBadge(p)}</td>
       <td class="num" style="color:${it.value_score != null ? scoreColor(it.value_score) : "inherit"}">${pct(it.value_score)}</td>
       <td class="num" style="color:${it.clarity_score != null ? scoreColor(it.clarity_score) : "inherit"}">${pct(it.clarity_score)}</td>
       <td class="num">${it.is_business_case ? "✓" : "—"}</td>

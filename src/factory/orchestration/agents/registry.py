@@ -36,8 +36,16 @@ from factory.data.synthetic import build_seed_bundle, infer_entities
 from factory.docs.generator import build_docs, docs_cite_domain
 from factory.domain import vocab
 from factory.intake import CUTOFF, evaluate_submission
+from factory.intake.classifier import (
+    CLASS_AMBIGUOUS,
+    CLASS_NEWS,
+    NON_PRODUCT_CLASSES,
+    classify_submission,
+    journey_evidence,
+)
 from factory.memory.agent_memory import AgentMemory
 from factory.models.schemas import NAV_MODE_DESIGNED, NAV_MODE_USER, infer_navigation_mode
+from factory.orchestration import ux_journey
 from factory.orchestration.agents.base import AgentSpec, _artifacts_index, workspace
 from factory.orchestration.state import FactoryState
 from factory.specs.generator import generate_specs, validate_specs_inputs
@@ -134,6 +142,31 @@ def _extract_info(business_case: str) -> dict:
     }
 
 
+def _nature_gaps(nature: str, journey: dict, blocked_status: str | None,
+                 bc_ok: bool) -> list[str]:
+    """Lacunas acionáveis de natureza/jornada (ADR-005). Só quando a decisão bloqueia."""
+    if not blocked_status:
+        return []
+    if nature in NON_PRODUCT_CLASSES:
+        label = "artigo/PR (notícia)" if nature == CLASS_NEWS else "case acadêmico"
+        return [
+            f"[NATUREZA] Texto classificado como {label} — não é um business case de produto. "
+            "Reescreva como proposta de produto: problema/oportunidade, personas, jornada "
+            "(passos), escopo/MVP e critérios de aceite."
+        ]
+    if nature == CLASS_AMBIGUOUS and not bc_ok:
+        return [
+            "[NATUREZA] Business case vago/ambíguo. Informe: personas/atores, jornada com "
+            "≥3 passos, escopo (MVP) e entregáveis de software."
+        ]
+    if not journey.get("derivable"):
+        return [
+            "[JORNADA] Sem evidência para desenhar a jornada. Informe personas + os passos "
+            "principais (≥3), OU a navegação/telas, OU as entidades de domínio (data_spec)."
+        ]
+    return []
+
+
 def _intake_builder(state: FactoryState) -> tuple:
     """Avalia os DOIS pontos do Intake — relevância do Business Case e navegabilidade/
     jornada — com scorecards de 100 pontos, corte em 80%, explicação por critério e
@@ -159,18 +192,43 @@ def _intake_builder(state: FactoryState) -> tuple:
     suggested_name = (_suggest_name(bc_text) if bc_total >= 60
                       else "Business case incompleto")
 
-    # Decisão conforme o checkbox (nota de corte automática) e override do usuário.
+    # Dual-gate de fidelidade (ADR-005): natureza da demanda + jornada derivável.
+    classification = classify_submission(s)
+    nature = classification["classification"]
+    is_non_product = nature in NON_PRODUCT_CLASSES        # artigo/PR ou case acadêmico
+    is_ambiguous = nature == CLASS_AMBIGUOUS
+    journey = journey_evidence(s)
+
+    # Decisão conforme natureza, checkbox (nota de corte automática) e override do usuário.
     blocked_status: str | None = None
     if user_approved:
         decision = "approved"                                  # usuário decidiu seguir
+    elif is_non_product:
+        # Texto que não é business case de produto NÃO segue o pipeline (não vira app falsa).
+        decision = "needs_more_info"
+        blocked_status = "blocked"
     elif auto_cutoff:
-        decision = "approved" if both_ok else "needs_more_info"
-        blocked_status = None if both_ok else "blocked"
+        if is_ambiguous and not is_business_case:
+            # Vago E sem substância de BC → checklist (não reescrever como produto).
+            # Um BC que já passou o corte de relevância recebe o benefício da dúvida.
+            decision = "needs_more_info"
+            blocked_status = "blocked"
+        elif not both_ok:
+            decision = "needs_more_info"
+            blocked_status = "blocked"
+        elif nav_deferred and not journey["derivable"]:
+            decision = "needs_more_info"                       # soft-gate de jornada (designed)
+            blocked_status = "blocked"
+        else:
+            decision = "approved"
     else:
         decision = "awaiting_user_decision"                    # usuário decide manualmente
         blocked_status = "awaiting_decision"
 
-    gaps = ([f"[BC] {c['name']} ({c['score']})" for c in bc["criteria"] if c["score"] < 60]
+    # Lacunas acionáveis: natureza/jornada primeiro, depois critérios abaixo do corte.
+    nature_gaps = _nature_gaps(nature, journey, blocked_status, is_business_case)
+    gaps = (nature_gaps
+            + [f"[BC] {c['name']} ({c['score']})" for c in bc["criteria"] if c["score"] < 60]
             + [f"[UX] {c['name']} ({c['score']})" for c in ux["criteria"] if c["score"] < 60])
 
     content = {
@@ -189,6 +247,14 @@ def _intake_builder(state: FactoryState) -> tuple:
         # Avaliação completa (critérios, pesos, explicações e referências RAG).
         "business_case_evaluation": bc,
         "navigability_evaluation": ux,
+        # Dual-gate de fidelidade (ADR-005 C1/D2): natureza da demanda + jornada derivável.
+        "classification": nature,
+        "classification_confidence": classification["confidence"],
+        "classification_signals": {
+            "found": classification["signals_found"],
+            "missing": classification["signals_missing"],
+        },
+        "journey_evidence": journey,
         "decision": decision,
         "gaps": gaps,
         "extracted": _extract_info(bc_text),
@@ -209,22 +275,50 @@ def _intake_builder(state: FactoryState) -> tuple:
         f"NAVEGAÇÃO/UX:\n{nav_block}\n\n"
         "Escreva um parecer executivo curto explicando os pontos fortes e as lacunas."
     )
-    summary = (f"BC {bc_total}% ({bc['classification']}), "
+    nature_tag = "" if nature == "product_bc" else f", natureza={nature}"
+    summary = (f"BC {bc_total}% ({bc['classification']}){nature_tag}, "
                f"Navegação {ux_display} → {decision}")
+
+    # Blocker mais fiel: quando bloqueia por natureza, cita a natureza (não a nota do corte).
+    if decision == "needs_more_info":
+        if is_non_product:
+            blockers = [f"Submissão classificada como {nature} — não é um business case de produto"]
+        elif is_ambiguous:
+            blockers = ["Business case vago/ambíguo — falta personas, jornada e escopo"]
+        elif nav_deferred and not journey["derivable"]:
+            blockers = ["Jornada não derivável — sem personas/passos, navegação ou entidades"]
+        else:
+            blockers = [f"Business Case {bc_total}% < corte {CUTOFF}%"]
+    else:
+        blockers = []
 
     # Handoff-contract tipado (01 → 02): pacote rico + rastreabilidade, tudo não fornecido
     # marcado como inferência. Vai no estado (via __state__) e também como arquivo auditável.
     handoff = build_handoff_contract(
         state["project_id"], s, decision=decision, suggested_name=suggested_name,
-        entities=infer_entities(s), navigation_mode=navigation_mode,
+        entities=infer_entities(s), entity_candidates=infer_entities(s, rich=True),
+        navigation_mode=navigation_mode,
         recommended_skills=list(_CATALOG_SKILLS),
-        blockers=([f"Business Case {bc_total}% < corte {CUTOFF}%"]
-                  if decision == "needs_more_info" else []),
+        blockers=blockers,
         pending_validations=gaps,
     )
     content["__state__"] = {"handoff_contract": handoff.model_dump()}
-    files = {"artifacts/handoff-contract.json":
-             json.dumps(handoff.model_dump(), ensure_ascii=False, indent=2)}
+    classification_doc = {
+        "project_id": state["project_id"],
+        "classification": nature,
+        "confidence": classification["confidence"],
+        "signals_found": classification["signals_found"],
+        "signals_missing": classification["signals_missing"],
+        "genre_signals": classification["genre_signals"],
+        "journey_evidence": journey,
+        "decision": decision,
+    }
+    files = {
+        "artifacts/handoff-contract.json":
+            json.dumps(handoff.model_dump(), ensure_ascii=False, indent=2),
+        "artifacts/intake-classification.json":
+            json.dumps(classification_doc, ensure_ascii=False, indent=2),
+    }
     return prompt, content, files, summary
 
 
@@ -236,9 +330,17 @@ def _intake_gate(state: FactoryState, content: dict) -> tuple[bool, str]:
     nav_txt = ("Navegação adiada ao Design" if content.get("navigation_deferred")
                else f"Navegação {ux_total}%")
     if decision == "needs_more_info":
+        nature = content.get("classification")
+        gaps_txt = "; ".join(content.get("gaps", [])[:6])
+        # Bloqueio por natureza/jornada: liderar com o motivo real (não a nota do corte).
+        if nature in NON_PRODUCT_CLASSES:
+            return True, (f"Submissão classificada como '{nature}' — não é um business case de "
+                          f"produto e não segue o pipeline. Lacunas: {gaps_txt}")
+        if nature == CLASS_AMBIGUOUS:
+            return True, ("Business case vago/ambíguo — não segue como produto sem esclarecer. "
+                          f"Lacunas: {gaps_txt}")
         return True, (f"Nota de corte automática ({content.get('cutoff', 80)}%) não atingida "
-                      f"— Business Case {bc_total}%, {nav_txt}. "
-                      "Lacunas: " + "; ".join(content.get("gaps", [])[:6]))
+                      f"— Business Case {bc_total}%, {nav_txt}. Lacunas: {gaps_txt}")
     if decision == "awaiting_user_decision":
         return True, ("Nota de corte automática desmarcada — aguardando sua decisão após a "
                       f"análise. Business Case {bc_total}%, {nav_txt}.")
@@ -554,17 +656,81 @@ def _uiux_builder(state: FactoryState) -> tuple:
     nav = s.get("navigation_spec", "")
     mode = s.get("navigation_mode") or infer_navigation_mode(nav)
     entities = infer_entities(s)
-    # designed → fluxo de domínio (03 é a fonte); user_provided → normaliza a spec do usuário.
-    nav_source = _designed_nav_from_domain(entities) if mode == NAV_MODE_DESIGNED else nav
+    bc_text = s.get("business_case", "")
+
+    # ADR-005 D8 — estágio B agentic (online): quando a navegação é omitida (designed) e há
+    # provedor, o modelo PROPÕE a jornada, validada pelos MESMOS gates G-UX (sem enfraquecê-los).
+    # Falha/schema inválido → fallback ao composer determinístico (offline). O modelo nunca
+    # escreve código FE/BE — só o documento de jornada.
+    settings = get_settings()
+    agentic: dict | None = None
+    if (mode == NAV_MODE_DESIGNED and not settings.factory_offline
+            and getattr(settings, "factory_agentic_ux", False)):
+        try:
+            from factory.orchestration.router import ModelRouter  # noqa: PLC0415
+            res = ux_journey.agentic_journey(s, entities, router=ModelRouter(),
+                                             project_id=state["project_id"])
+            agentic = res if res.get("source") == "agentic" else None
+        except Exception:  # noqa: BLE001 — qualquer falha do estágio B → composer offline
+            agentic = None
+
+    if agentic:
+        # Telas de ENGENHARIA (com api_calls) a partir dos nomes de tela propostos pelo modelo,
+        # preservando o consumo por 05/07/08. Personas/paths/gate vêm do documento do modelo.
+        nav_source = "\n".join(sc["name"] for sc in agentic["journey"]["screens"])
+        ux_source = "agentic"
+    else:
+        # designed → fluxo de domínio (03 é a fonte); user_provided → normaliza a spec do usuário.
+        nav_source = _designed_nav_from_domain(entities) if mode == NAV_MODE_DESIGNED else nav
+        ux_source = "offline_fallback" if (mode == NAV_MODE_DESIGNED
+                                           and not settings.factory_offline
+                                           and getattr(settings, "factory_agentic_ux", False)) \
+            else "offline"
+
     screens, user_flow = _build_ux_journey(nav_source, entities)
     graph = _build_navigation_graph(screens, user_flow, mode)
     # Compat: jornada legada (lista de {step, screen, interaction}) que agentes 05/08/docs leem.
     journey = [{"step": i + 1, "screen": sc["name"], "interaction": "click/submit"}
                for i, sc in enumerate(screens)]
+
+    # ADR-005 C2/C3: personas, paths tipados (happy/alternate|exception/recovery), traceability
+    # por tela e gates G-UX — sem alterar screens/grafo (fonte de 05/07/08).
+    primary_entity = entities[0] if entities else "registro"
+    personas = agentic["journey"]["personas"] if agentic else ux_journey.extract_personas(bc_text)
+    for sc in screens:
+        sc.setdefault("traceability", {
+            "persona": personas[0]["id"] if personas else "usuario",
+            "entity": _slug(primary_entity),
+            "evidence": ("jornada proposta pelo modelo (03 agentic)" if agentic else
+                         "navegação fornecida (user_provided)" if mode == NAV_MODE_USER else
+                         "fluxo de domínio derivado do business case (designed)"),
+        })
+    if agentic:
+        journey_doc = agentic["journey"]          # documento do modelo (já passou os gates)
+        paths = agentic["journey"]["paths"]
+        ux_gates = agentic["gates"]
+    else:
+        paths = ux_journey.compose_paths(screens, personas, primary_entity)
+        journey_doc = {
+            "navigation_mode": mode,
+            "personas": personas,
+            "entities": list(entities),
+            "primary_entity": _slug(primary_entity),
+            "screens": screens,
+            "paths": paths,
+            "user_flow": user_flow,
+            "navigation_graph": graph,
+        }
+        ux_gates = ux_journey.evaluate_ux_gates(journey_doc)
+
     content = {
         "user_journey": journey,
         "screens": screens,
         "user_flow": user_flow,
+        "personas": personas,
+        "paths": paths,
+        "ux_gates": ux_gates,
+        "ux_source": ux_source,
         "navigation_mode": mode,
         "navigation_source": mode,
         "navigation_graph": graph,
@@ -575,8 +741,10 @@ def _uiux_builder(state: FactoryState) -> tuple:
     }
     project_name = _project_name(state)
     # Artefatos estruturados — fonte da verdade do front-end e da navegação (NAV-OPT-001).
-    journey_doc = {"screens": screens, "user_flow": user_flow}
+    candidates = ux_journey.build_journey_candidates(s, list(entities))
     files = {
+        "artifacts/03-journey-candidates.json":
+            json.dumps(candidates, ensure_ascii=False, indent=2),
         "artifacts/03-ux-journey.json": json.dumps(journey_doc, ensure_ascii=False, indent=2),
         "artifacts/navigation-graph.json": json.dumps(graph, ensure_ascii=False, indent=2),
         "specs/ui-navigation.md": _render_ui_navigation_md(project_name, graph, mode),
@@ -588,19 +756,30 @@ def _uiux_builder(state: FactoryState) -> tuple:
               "Adote como referência de design os repositórios (via MCP), com preferência "
               f"ao efeito premium do Magic UI: {DESIGN_REFERENCES}.")
     n_actions = sum(len(sc["primary_actions"]) for sc in screens)
+    gux = "G-UX ok" if ux_gates["passed"] else f"G-UX {len(ux_gates['gaps'])} gaps"
     summary = (f"navegação {mode}: {len(screens)} telas, {n_actions} ações, "
-               f"grafo {'válido' if not _validate_nav_graph(graph) else 'INVÁLIDO'}")
+               f"{len(personas)} personas, grafo "
+               f"{'válido' if not _validate_nav_graph(graph) else 'INVÁLIDO'}, {gux}")
     return prompt, content, files, summary
 
 
 def _uiux_gate(state: FactoryState, content: dict) -> tuple[bool, str]:
-    """Gate do 03: sem grafo de navegação válido a engenharia (05/07/08) NÃO segue."""
+    """Gate do 03: sem grafo de navegação válido OU sem jornada que passe os gates G-UX
+    (personas, paths happy/alternate|exception/recovery, telas completas), a engenharia
+    (05/07/08) NÃO segue. Falha lista gaps acionáveis (não só 'grafo inválido')."""
     problems = _validate_nav_graph(content.get("navigation_graph") or {})
-    if not problems:
-        return False, ""
-    content["blocked_status"] = "needs_input"
-    return True, ("Design não produziu um grafo de navegação válido — "
-                  + "; ".join(problems) + ". Informe telas/fluxo ou revise o business case.")
+    if problems:
+        content["blocked_status"] = "needs_input"
+        return True, ("Design não produziu um grafo de navegação válido — "
+                      + "; ".join(problems) + ". Informe telas/fluxo ou revise o business case.")
+    # G-UX 1..6 (ADR-005): só avalia quando o 03 emitiu o veredito (content de teste sintético
+    # sem `ux_gates` cai apenas na validação de grafo acima).
+    gates = content.get("ux_gates")
+    if isinstance(gates, dict) and gates.get("passed") is False:
+        content["blocked_status"] = "needs_input"
+        return True, ("Jornada não passou nos gates de UX (G-UX). Gaps: "
+                      + "; ".join(gates.get("gaps", [])[:6]))
+    return False, ""
 
 
 # --------------------------------------------------------------------------- #
@@ -2116,18 +2295,32 @@ def _reviewer_builder(state: FactoryState) -> tuple:
     findings = [f.model_dump() for f in make_findings(failed, round_no)]
 
     go_live = not blocking
+    # ADR-005 C5 — estados de entrega honestos: separa entrega ESTRUTURAL (scaffold sobe) de
+    # entrega FIEL ao domínio (jornada/código realmente fiéis, não scaffold offline).
+    structural_ok = go_live
+    domain_faithful = structural_ok and faithful
+    if not structural_ok:
+        delivery_state = "failed"
+    elif domain_faithful:
+        delivery_state = "delivered_faithful"
+    else:
+        delivery_state = "delivered_demo"
+    go_live_faithful = delivery_state == "delivered_faithful"
     residual_risk = ("alto" if blocking
                      else "médio" if (not faithful or weighted < 85)
                      else "baixo")
     if not go_live:
         decision = "reprovado — pendências"
-    elif faithful:
-        decision = "GO-LIVE aprovado"
+    elif domain_faithful:
+        decision = "GO-LIVE aprovado (fiel ao domínio)"
     else:
-        decision = "GO-LIVE aprovado (demonstração não-fiel — scaffold offline)"
+        # Demo: NÃO anunciar "Go-Live aprovado" como sucesso de produto (mantém 'não-fiel').
+        decision = ("Entrega de demonstração — estrutural, não-fiel ao domínio "
+                    "(scaffold offline); sem Go-Live fiel")
 
     review = _render_review_report(state, checklist, scores, weighted, go_live, blocking,
-                                   residual_risk, references, applied_frameworks)
+                                   residual_risk, references, applied_frameworks,
+                                   delivery_state=delivery_state)
     files = {**docs_tree, "app/docs/review-report.md": review}
     content = {
         "checklist": checklist,
@@ -2138,6 +2331,11 @@ def _reviewer_builder(state: FactoryState) -> tuple:
         "findings": findings,          # findings tipados (roteáveis) p/ o loop de remediação
         "go_live": go_live,
         "faithful": faithful,
+        # ADR-005 C5 — estados de entrega honestos (estáveis para API/portal).
+        "structural_ok": structural_ok,
+        "domain_faithful": domain_faithful,
+        "delivery_state": delivery_state,
+        "go_live_faithful": go_live_faithful,
         "mandatory_fidelity": obrigatorios,
         "decision": decision,
         "applied_frameworks": applied_frameworks,
@@ -2160,17 +2358,27 @@ def _reviewer_builder(state: FactoryState) -> tuple:
     return prompt, content, files, summary
 
 
+_DELIVERY_LABEL = {
+    "delivered_faithful": "GO-LIVE aprovado (fiel ao domínio)",
+    "delivered_demo": "Demonstração estrutural (delivered_demo) — jornada/código não-fiel",
+    "failed": "REPROVADO",
+}
+
+
 def _render_review_report(state: FactoryState, checklist: dict, scores: dict, weighted: float,
                          go_live: bool, blocking: list, residual_risk: str,
-                         references: list, applied_frameworks: list) -> str:
-    """Relatório de revisão (rubrica ponderada + evidência + decisão de Go-Live + refs citadas)."""
+                         references: list, applied_frameworks: list,
+                         delivery_state: str = "") -> str:
+    """Relatório de revisão (rubrica ponderada + evidência + estado de entrega + refs citadas)."""
     s = _sub(state)
     name = s.get("name", "Aplicação")
+    label = _DELIVERY_LABEL.get(delivery_state,
+                                "GO-LIVE aprovado" if go_live else "REPROVADO")
     lines = [
         f"# Relatório de Revisão — {name}\n",
         "> Gerado pelo agente **12 Reviewer**, fundamentado na base de conhecimento de avaliação",
         "> de agentes (RAG) — LLM-as-judge, eval de agentes, NIST AI RMF, OWASP LLM/Agentic.\n",
-        f"## Decisão: **{'GO-LIVE aprovado' if go_live else 'REPROVADO'}** "
+        f"## Decisão: **{label}** "
         f"· rubrica {weighted}/100 · risco residual **{residual_risk}**\n",
         "## 1. Checklist de entrega"]
     lines += [f"- {'✅' if v else '❌'} {k}" for k, v in checklist.items()]

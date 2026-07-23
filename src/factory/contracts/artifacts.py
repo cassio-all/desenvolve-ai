@@ -45,9 +45,10 @@ ARTIFACT_CONTRACTS: dict[str, dict[str, Any]] = {
         "non_empty": ["required_skills"],
         "desc": "coordena as ondas; 03/04 dependem do plano do PM."},
     "ux-design": {
-        "required": ["screens", "user_journey", "navigation_graph"],
-        "non_empty": ["screens", "user_journey"],
-        "desc": "04 lê screens; 05 lê user_journey; 07/08 leem o grafo/telas."},
+        "required": ["screens", "user_journey", "navigation_graph", "personas", "paths"],
+        "non_empty": ["screens", "user_journey", "personas"],
+        "desc": "04 lê screens; 05 lê user_journey/personas; 07/08 leem grafo/telas/paths "
+                "(ADR-005: jornada fiel com personas e caminhos tipados)."},
     "business-analysis": {
         "required": ["actors", "kpis", "business_rules", "jobs_to_be_done", "pain_points"],
         "non_empty": ["actors", "business_rules"],

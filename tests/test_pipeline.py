@@ -141,6 +141,12 @@ def test_qa_executed_and_reviewer_marks_non_faithful_offline():
     assert "não-fiel" in rev["decision"]
     assert rev["mandatory_fidelity"]["backend_implementa_openapi"] is True
     assert rev["mandatory_fidelity"]["front_distinto_da_fabrica"] is True
+    # ADR-005 C5 — estados de entrega honestos: estrutural ok, mas NÃO fiel ao domínio.
+    assert rev["structural_ok"] is True
+    assert rev["domain_faithful"] is False
+    assert rev["delivery_state"] == "delivered_demo"
+    assert rev["go_live_faithful"] is False
+    assert "GO-LIVE aprovado" not in rev["decision"]        # demo não anuncia go-live fiel
 
 
 def test_generated_ci_is_honest():

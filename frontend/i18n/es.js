@@ -92,6 +92,18 @@
     "status.awaiting_decision": "esperando tu decisión",
     "status.delivered": "entregado",
     "status.failed": "falló/rechazado",
+    // ---- Estado de entrega honesto (ADR-005 C5) ----
+    "delivery.demo": "demostración (no fiel)",
+    "delivery.demo.hint": "Demo estructural — recorrido/código no fiel al dominio",
+    "golive.title.demo": "Demostración estructural lista",
+    "golive.sub.demo": "pasó por las 12 estaciones como demostración estructural. El recorrido y el código son un scaffold — no fieles al dominio. Ábrela para explorar la estructura.",
+    // ---- Confirmación humana de dominio (ADR-005 C6) ----
+    "confirm.title": "Confirma el dominio",
+    "confirm.hint": "La confianza es baja. Confirma las entidades y el flujo para que Diseño construya un recorrido fiel.",
+    "confirm.entities": "Entidades (separadas por comas):",
+    "confirm.happy": "Flujo principal sugerido",
+    "confirm.submit": "Confirmar dominio y continuar",
+    "confirm.needEntities": "Indica al menos una entidad.",
 
     // ---- Categorías de resultado ----
     "cat.success": "Éxito",

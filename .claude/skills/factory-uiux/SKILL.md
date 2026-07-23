@@ -49,10 +49,28 @@ design system e conteúdo.
 | `hybrid` | Parcial | Marcar origem: `user_provided` \| `normalized` \| `inferred` \| `newly_designed` |
 
 ## Arquivos obrigatórios de navegação
+- `artifacts/03-journey-candidates.json` — personas, entidades e verbos de fluxo (estágio A)
+- `artifacts/03-ux-journey.json` — jornada rica: `personas`, `screens` (com `traceability`),
+  `paths` tipados (`happy`/`alternate`|`exception`/`recovery`), `navigation_graph`
 - `artifacts/navigation-graph.json`
 - `specs/ui-navigation.md`
 
 Grafo inválido (órfãs, transições quebradas) bloqueia engenharia.
+
+## Gates G-UX (determinísticos, ADR-005)
+O runtime valida a jornada com `factory.orchestration.ux_journey.evaluate_ux_gates` **antes**
+da engenharia. Falha → `needs_input` com gaps acionáveis (não apenas "grafo inválido"):
+
+| Gate | Exige |
+|---|---|
+| G-UX-1 | ≥1 persona (pode ser provisória) |
+| G-UX-2 | ≥1 happy path com ≥3 passos |
+| G-UX-3 | ≥1 caminho `alternate`/`exception` distinto do happy |
+| G-UX-4 | ≥1 caminho `recovery` |
+| G-UX-5 | 0 telas órfãs; a tela de entrada inicia o happy path |
+| G-UX-6 | cada tela do MVP com `purpose` + `primary_actions` + `error_states` |
+
+Nunca gerar CRUD genérico sem `traceability` (persona/entidade/evidência) para o domínio real.
 
 ## Quality gates
 | Gate | Nome | Exige (essencial) |

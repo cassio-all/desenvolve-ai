@@ -72,6 +72,8 @@ class IntakePackage(BaseModel):
     business_rules: list[Datum] = Field(default_factory=list)
     nfrs: list[Datum] = Field(default_factory=list)
     data_entities: list[str] = Field(default_factory=list)
+    # Entidades tipadas com proveniência (ADR-005 C4): {name, confidence, source, evidence}.
+    data_entity_candidates: list[dict[str, Any]] = Field(default_factory=list)
     integrations: list[str] = Field(default_factory=list)
     security: list[str] = Field(default_factory=list)
     constraints: list[str] = Field(default_factory=list)
@@ -206,6 +208,7 @@ def build_handoff_contract(
     decision: str,
     suggested_name: str = "",
     entities: list[str] | None = None,
+    entity_candidates: list[dict[str, Any]] | None = None,
     navigation_mode: str = "",
     demand_type: str = "new_software",
     recommended_skills: list[str] | None = None,
@@ -221,6 +224,7 @@ def build_handoff_contract(
     nav = str(submission.get("navigation_spec", "") or "")
     refs = submission.get("references") or []
     entities = entities or []
+    entity_candidates = entity_candidates or []
     recommended_skills = recommended_skills or []
 
     problem = _first_sentence(bc)
@@ -236,6 +240,7 @@ def build_handoff_contract(
         journeys=scope,
         scope_in=scope,
         data_entities=entities,
+        data_entity_candidates=entity_candidates,
         requirements=[
             Datum(value=o, classification=Classification.inferred, confidence=0.4,
                   source="business_case")

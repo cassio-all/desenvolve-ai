@@ -39,7 +39,10 @@ com um provedor simulado, e toda a governança (tokens, orçamento, auditoria) c
 ## Fluxo
 
 1. **Submeta** um projeto no portal (business case + esboços + specs de navegação/dados).
-2. O **Intake** valida valor e clareza; o **PM** garante que as skills existem (ou as cria).
+2. O **Intake** valida valor e clareza e aplica um **dual-gate de fidelidade** (ADR-005):
+   classifica a natureza da demanda (`product_bc | academic_case | news_pr | ambiguous`) e
+   exige uma jornada derivável. Um **artigo/PR ou case acadêmico para no Intake** com lacunas
+   claras — não vira uma aplicação falsa. O **PM** garante que as skills existem (ou as cria).
 3. Os agentes de **discovery** (UX, BA), **arquitetura** (Solução, Dados, API) e
    **engenharia** (Front, Back) produzem artefatos, revisados por **QA**.
 4. **DevSecOps** monta o CI/CD e publica o link local; o **Reviewer** decide o **Go-Live**.
@@ -58,8 +61,11 @@ específicas), a partir dos artefatos estruturados do pipeline (`03-ux-journey.j
   funcional e testada (QA executa contrato + regras). É marcada `non_faithful_demo`: o
   **Reviewer não concede Go-Live "fiel"**, apenas *"demonstração não-fiel (scaffold offline)"*.
 
-Nunca há "Go-Live" fingindo fidelidade: offline entrega uma demonstração honestamente
-rotulada. Contrato de artefatos e plano em [`docs/agentic-codegen-plan.md`](docs/agentic-codegen-plan.md).
+Nunca há "Go-Live" fingindo fidelidade: o Reviewer expõe `delivery_state`
+(`delivered_faithful` × `delivered_demo` × `failed`) e o portal usa um badge âmbar para a demo
+não-fiel. Contrato de artefatos e plano em [`docs/agentic-codegen-plan.md`](docs/agentic-codegen-plan.md);
+gates de fidelidade da jornada em [`docs/adr/ADR-005-journey-fidelity-gates.md`](docs/adr/ADR-005-journey-fidelity-gates.md)
+(exemplos de submissão em [`docs/examples/journey-fidelity-submissions.md`](docs/examples/journey-fidelity-submissions.md)).
 
 ## Documentação
 

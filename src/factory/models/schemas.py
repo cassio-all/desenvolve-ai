@@ -20,11 +20,30 @@ class ProjectStatus(str, Enum):
 # Modo de navegação (NAV-OPT-001): a navegação é OPCIONAL na submissão.
 NAV_MODE_USER = "user_provided"      # o usuário forneceu o fluxo/telas
 NAV_MODE_DESIGNED = "designed"       # omitido → o Design (agente 03) desenha o fluxo
+NAV_MODE_HYBRID = "hybrid"           # parcial → parte fornecida, parte desenhada/inferida (ADR-005 C6)
+
+# Origem de cada elemento da navegação/jornada (ADR-005 C6 — usada no modo hybrid).
+NAV_ORIGIN_USER = "user_provided"
+NAV_ORIGIN_NORMALIZED = "normalized"
+NAV_ORIGIN_INFERRED = "inferred"
+NAV_ORIGIN_NEWLY_DESIGNED = "newly_designed"
 
 
-def infer_navigation_mode(navigation_spec: str | None) -> str:
-    """Deriva o modo de navegação da submissão: preenchida → user_provided; vazia → designed."""
-    return NAV_MODE_USER if (navigation_spec or "").strip() else NAV_MODE_DESIGNED
+def infer_navigation_mode(navigation_spec: str | None, *, detect_hybrid: bool = False) -> str:
+    """Deriva o modo de navegação da submissão.
+
+    Padrão (retrocompatível): preenchida → `user_provided`; vazia → `designed`.
+    Com `detect_hybrid=True` (ADR-005 C6): navegação **parcial** (com intenção, porém esparsa
+    demais para ser um fluxo completo — < 2 telas) → `hybrid` (o 03 completa e o usuário confirma).
+    """
+    text = (navigation_spec or "").strip()
+    if not text:
+        return NAV_MODE_DESIGNED
+    if detect_hybrid:
+        lines = [ln for ln in text.splitlines() if ln.strip()]
+        if len(lines) < 2:
+            return NAV_MODE_HYBRID
+    return NAV_MODE_USER
 
 
 class Submission(BaseModel):
@@ -118,6 +137,17 @@ class CatalogUpdate(BaseModel):
     visible: bool | None = None
     featured: bool | None = None
     order: int | None = None
+
+
+class DomainConfirmationRequest(BaseModel):
+    """Confirmação humana de domínio (ADR-005 C6): entidades e happy path aprovados pelo usuário.
+
+    As entidades confirmadas viram **canônicas** (proveniência `user_confirmed`) na inferência.
+    """
+
+    entities: list[str] = Field(default_factory=list, description="Entidades canônicas confirmadas")
+    happy_path: list[str] = Field(default_factory=list, description="Passos do happy path aprovados")
+    resume: bool = Field(default=True, description="Retomar o pipeline após confirmar")
 
 
 # ---- Identidade / autenticação do portal (ADR-004) ----

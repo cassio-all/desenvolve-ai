@@ -116,6 +116,9 @@ make api
 | `401` no portal | API Key errada | Ajuste `FACTORY_API_KEY` no `.env` = valor no portal. |
 | `store_fallback_memory` no log | Postgres inacessível | `make up` e confira `POSTGRES_DSN`. |
 | Projeto fica `blocked` | Intake pediu mais info | Veja `block_reason`; melhore o business case/navegação. |
+| `needs_more_info` por natureza | Texto é artigo/PR ou case acadêmico, não um BC de produto (ADR-005) | Reescreva como proposta de produto (problema, personas, jornada ≥3 passos, escopo, aceite). Veja `intake-classification.json`. |
+| Parou pedindo confirmação de domínio | Baixa confiança (entidades sem evidência / nav híbrida) | Confirme entidades + happy path no portal (`POST /confirm-domain`). |
+| Badge âmbar "demonstração (não-fiel)" | Entrega `delivered_demo` (scaffold offline) | Esperado offline; para fidelidade rode online (`FACTORY_OFFLINE=false` + chave). |
 | Reviewer reprova Go-Live | QA falhou ou deploy ausente | Veja o checklist no `review-report`. |
 | `app_url` 404 | Front do app não gerado | Confirme que o agente 08 rodou (projeto não bloqueado). |
 

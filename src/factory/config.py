@@ -82,6 +82,11 @@ class Settings(BaseSettings):
     # POR PROJETO (derivado dos artefatos 03/04/06/07) marcado como non_faithful_demo.
     factory_agentic_code: bool = True
 
+    # Quando true E online (com provedor), o agente 03 PROPÕE a jornada via modelo (estágio B),
+    # validada pelos MESMOS gates G-UX 1..6. Offline/sem chave usa o composer determinístico
+    # (Fase 3). O modelo nunca escreve código FE/BE — só o documento de jornada. (ADR-005 D8)
+    factory_agentic_ux: bool = True
+
     @property
     def data_dir(self) -> str:
         return "data"

@@ -93,6 +93,18 @@
     "status.awaiting_decision": "aguardando sua decisão",
     "status.delivered": "entregue",
     "status.failed": "falhou/rejeitado",
+    // ---- Estado de entrega honesto (ADR-005 C5) ----
+    "delivery.demo": "demonstração (não-fiel)",
+    "delivery.demo.hint": "Demo estrutural — jornada/código não-fiel ao domínio",
+    "golive.title.demo": "Demonstração estrutural pronta",
+    "golive.sub.demo": "passou pelas 12 estações como demonstração estrutural. A jornada e o código são um scaffold — não-fiéis ao domínio. Abra para explorar a estrutura.",
+    // ---- Confirmação humana de domínio (ADR-005 C6) ----
+    "confirm.title": "Confirme o domínio",
+    "confirm.hint": "A confiança está baixa. Confirme as entidades e o fluxo para o Design desenhar uma jornada fiel.",
+    "confirm.entities": "Entidades (separadas por vírgula):",
+    "confirm.happy": "Fluxo principal sugerido",
+    "confirm.submit": "Confirmar domínio e continuar",
+    "confirm.needEntities": "Informe ao menos uma entidade.",
 
     // ---- Categorias de resultado ----
     "cat.success": "Sucesso",

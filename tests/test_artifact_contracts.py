@@ -31,7 +31,9 @@ def test_kind_sem_contrato_nao_gera_erro():
 def test_check_inputs_separa_ausente_de_invalido():
     idx = {
         "ux-design": {"screens": [{"name": "Login"}], "user_journey": [{"step": 1}],
-                      "navigation_graph": {"nodes": []}},
+                      "navigation_graph": {"nodes": []},
+                      "personas": [{"id": "usuario"}],
+                      "paths": [{"type": "happy", "steps": ["a", "b", "c"]}]},
         "data-architecture": {"entities": []},                       # presente, mas inválido
     }
     # 04 depende de skills-plan (ausente) e ux-design (válido).
@@ -49,6 +51,7 @@ def test_ux_design_exige_screens_e_jornada():
     errs = validate_artifact("ux-design", incompleto)
     assert any("screens" in e for e in errs)
     assert any("user_journey" in e for e in errs)
+    assert any("personas" in e for e in errs)     # ADR-005: jornada exige personas
 
 
 def test_producer_of_cobre_todos_os_kinds_com_contrato():

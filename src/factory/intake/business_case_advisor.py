@@ -87,7 +87,7 @@ _BC_SECTIONS: dict[str, dict[str, str]] = {
             "Benefícios esperados (benchmark de digitalização de processos similares no mercado): "
             "redução de custo operacional estimada em 25–35%; produtividade com tempo de ciclo "
             "de dias para horas; qualidade com erros abaixo de 5%; e melhora de satisfação "
-            "(NPS/eNPS interno). Em termos financeiros, projetamos economia anual da ordem de "
+            "(NPS/eNPS interno). Em termos de retorno, projetamos economia anual da ordem de "
             "R$ centenas de milhares conforme o volume atual, além de ganho de tempo da equipe."
         ),
     },
@@ -417,6 +417,46 @@ def _rewrite_navigation(
     return "\n".join(parts).strip() + "\n"
 
 
+def _nature_only_advice(
+    project_id: str, project: dict[str, Any], intake: dict[str, Any],
+    classification: str, *, persist: bool = True,
+) -> dict[str, Any]:
+    """Advice para material não-produto (ADR-005): NÃO fabrica um "produto falso" — devolve
+    só as lacunas de natureza. `ready_for_submission=False` sinaliza que o texto precisa ser
+    reescrito como proposta de produto antes de reenviar."""
+    label = "artigo/PR (notícia)" if classification == "news_pr" else "case acadêmico"
+    gaps = [g for g in (intake.get("gaps") or []) if isinstance(g, str)]
+    advice = {
+        "project_id": project_id,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "status": project.get("status"),
+        "classification": classification,
+        "is_product": False,
+        "ready_for_submission": False,
+        "summary": (
+            f"O material foi classificado como {label} — não é um business case de produto. "
+            "O advisor não o reescreve como produto; informe os itens abaixo e reenvie."
+        ),
+        "adapted_business_case": "",
+        "adapted_navigation_spec": "",
+        "nature_gaps": gaps or [
+            "Reescreva como proposta de produto: problema/oportunidade, personas, jornada "
+            "(passos), escopo/MVP e critérios de aceite."
+        ],
+        "criterion_suggestions": [],
+        "market_benchmarks": [],
+        "complements_by_criterion": {"business_case": {}, "navigability": {}},
+        "references_by_criterion": {"business_case": {}, "navigability": {}},
+    }
+    if persist:
+        mem = AgentMemory("01-intake", project_id)
+        mem.save(_ADVICE_KEY, advice)
+        art_path = _workspace(project_id) / "artifacts" / "business-case-advice.json"
+        art_path.parent.mkdir(parents=True, exist_ok=True)
+        art_path.write_text(json.dumps(advice, ensure_ascii=False, indent=2), encoding="utf-8")
+    return advice
+
+
 def build_business_case_advice(
     project_id: str,
     *,
@@ -436,6 +476,11 @@ def build_business_case_advice(
             break
     if not intake:
         raise ValueError("avaliação do intake ainda não disponível")
+
+    # ADR-005: artigo/PR ou case acadêmico não vira "produto falso" — só lacunas de natureza.
+    classification = str(intake.get("classification") or "").strip()
+    if classification in ("academic_case", "news_pr"):
+        return _nature_only_advice(project_id, project, intake, classification, persist=persist)
 
     cutoff = float(intake.get("cutoff") or CUTOFF)
     bc_card = intake.get("business_case_evaluation") or {}
@@ -581,7 +626,17 @@ def apply_advice_and_prepare_resubmit(project_id: str) -> dict[str, Any]:
         raise ValueError("projeto não está em um estado que aceite adequação automática")
 
     advice = build_business_case_advice(project_id, persist=True)
+    if not advice.get("ready_for_submission", True):
+        raise ValueError(
+            "material classificado como não-produto — reescreva como business case de produto "
+            "antes de reenviar (o advisor não fabrica um produto falso)")
     submission = store.memory_get("_system", project_id, "submission") or {}
+    # ADR-005 C4: preserva o BC ORIGINAL (só na 1ª adequação) para a inferência de domínio não
+    # se contaminar com o texto adaptado (advisor). O adapted vira o corpus de submissão.
+    submission.setdefault(
+        "business_case_original",
+        submission.get("business_case") or project.get("business_case") or "")
+    submission["business_case_adapted"] = advice["adapted_business_case"]
     submission["business_case"] = advice["adapted_business_case"]
     submission["navigation_spec"] = advice["adapted_navigation_spec"]
     # Reconciliar o modo: se a navegação seguiu vazia (designed), o modo permanece designed

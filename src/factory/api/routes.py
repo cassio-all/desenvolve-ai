@@ -51,6 +51,7 @@ from factory.models.schemas import (
     AdminCreateUserRequest,
     AdminUpdateUserRequest,
     CatalogUpdate,
+    DomainConfirmationRequest,
     infer_navigation_mode,
 )
 from factory.security.passwords import hash_password
@@ -259,6 +260,11 @@ def _intake_summary(artifacts: list[dict]) -> dict | None:
                 "suggested_name": c.get("suggested_name"),
                 "value_score": c.get("value_score"),
                 "clarity_score": c.get("clarity_score"),
+                # Dual-gate de fidelidade (ADR-005): natureza da demanda + jornada derivável.
+                "classification": c.get("classification"),
+                "classification_confidence": c.get("classification_confidence"),
+                "classification_signals": c.get("classification_signals"),
+                "journey_evidence": c.get("journey_evidence"),
                 "gaps": c.get("gaps", []),
                 "extracted": c.get("extracted", {}),
                 # Scorecards completos (critérios, pesos, motivos e referências RAG).
@@ -266,6 +272,47 @@ def _intake_summary(artifacts: list[dict]) -> dict | None:
                 "navigability_evaluation": c.get("navigability_evaluation"),
             }
     return None
+
+
+def _review_summary(artifacts: list[dict]) -> dict | None:
+    """Estado de entrega honesto (ADR-005 C5), do artefato review-report mais recente."""
+    for a in reversed(artifacts):
+        if a.get("kind") == "review-report":
+            c = a.get("content", {})
+            return {
+                "decision": c.get("decision"),
+                "go_live": c.get("go_live"),
+                "go_live_faithful": c.get("go_live_faithful"),
+                "faithful": c.get("faithful"),
+                "structural_ok": c.get("structural_ok"),
+                "domain_faithful": c.get("domain_faithful"),
+                # delivered_faithful | delivered_demo | failed
+                "delivery_state": c.get("delivery_state"),
+                "residual_risk": c.get("residual_risk"),
+                "rubric_weighted_pct": c.get("rubric_weighted_pct"),
+            }
+    return None
+
+
+def _confirmation_summary(project_id: str, project: dict, artifacts: list[dict]) -> dict | None:
+    """Payload de confirmação humana de domínio (ADR-005 C6), só quando faz sentido:
+    projeto parado, natureza de produto e confiança baixa (entidades sem evidência forte ou
+    navegação híbrida). Para não-produto/ambíguo, corrige-se o BC — não se confirma domínio."""
+    if project.get("status") not in ("blocked", "awaiting_decision", "needs_input"):
+        return None
+    intake = _intake_summary(artifacts) or {}
+    if intake.get("classification") not in (None, "product_bc"):
+        return None
+    submission = get_store().memory_get("_system", project_id, "submission") or {}
+    if not submission.get("business_case"):
+        return None
+    from factory.orchestration import ux_journey  # lazy: só em projetos pendentes
+    conf = ux_journey.journey_confidence(submission)
+    if not conf["needs_confirmation"]:
+        return None
+    payload = ux_journey.build_confirmation_payload(submission)
+    payload["already_confirmed"] = bool(submission.get("domain_confirmed"))
+    return payload
 
 
 @router.get("/projects/{project_id}", dependencies=[_OWNER])
@@ -276,11 +323,17 @@ async def get_project(project_id: str) -> dict:
         raise HTTPException(404, "projeto não encontrado")
     artifacts = store.list_artifacts(project_id)
     mem = AgentMemory("01-intake", project_id)
+    review = _review_summary(artifacts)
     return {
         **project,
         "artifacts": artifacts,
         "audit": store.list_audit(project_id),
         "intake": _intake_summary(artifacts),
+        "review": review,
+        # Campo estável para o portal escolher o badge (verde/âmbar/…), sem parsear artefatos.
+        "delivery_state": (review or {}).get("delivery_state"),
+        # Confirmação humana de domínio (ADR-005 C6) — null quando não aplicável.
+        "domain_confirmation": _confirmation_summary(project_id, project, artifacts),
         "complements": load_complements(mem, _CRITERIA_IDS),
         "finops": {"cost_project": FinOps().cost_project(project_id)},
     }
@@ -318,6 +371,44 @@ async def user_decision(project_id: str, background: BackgroundTasks,
     store.memory_put("_system", project_id, "submission", submission)
     background.add_task(run, project_id)
     return {"project_id": project_id, "status": "running"}
+
+
+@router.post("/projects/{project_id}/confirm-domain", dependencies=[_OWNER])
+async def confirm_domain(project_id: str, background: BackgroundTasks,
+                         req: DomainConfirmationRequest) -> dict:
+    """Confirmação humana de domínio (ADR-005 C6): promove entidades a canônicas e, opcionalmente,
+    fixa o happy path, então retoma o pipeline. Emite auditoria `domain_confirmed_by_user`.
+
+    Só se aplica a projetos parados aguardando input (baixa confiança / jornada híbrida).
+    """
+    store = get_store()
+    project = store.get_project(project_id)
+    if not project:
+        raise HTTPException(404, "projeto não encontrado")
+    if project.get("status") not in ("blocked", "awaiting_decision", "needs_input", "failed"):
+        raise HTTPException(409, "projeto não está aguardando confirmação de domínio")
+    entities = [e.strip() for e in (req.entities or []) if e and e.strip()]
+    if not entities:
+        raise HTTPException(400, "informe ao menos uma entidade confirmada")
+
+    submission = store.memory_get("_system", project_id, "submission") or {}
+    # Fase 2: `confirmed_entities` tem proveniência `user_confirmed` (confiança 1.0) → canônica.
+    submission["confirmed_entities"] = entities
+    happy = [s.strip() for s in (req.happy_path or []) if s and s.strip()]
+    if happy:
+        submission["confirmed_happy_path"] = happy
+    submission["domain_confirmed"] = True
+    submission["user_approved"] = True                 # confirmação humana destrava o pipeline
+    store.memory_put("_system", project_id, "submission", submission)
+
+    AuditTrail().log_event("domain_confirmed_by_user", project_id=project_id,
+                           agent_id="03-uiux", status="ok",
+                           detail={"entities": entities, "happy_path": happy})
+    if req.resume:
+        background.add_task(run, project_id)
+        return {"project_id": project_id, "status": "running", "confirmed_entities": entities}
+    return {"project_id": project_id, "status": project.get("status"),
+            "confirmed_entities": entities}
 
 
 def _latest_intake_content(project_id: str) -> dict | None:
